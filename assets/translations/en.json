@@ -591,6 +591,7 @@
   "kyc_withdrawal_method_type": "Withdrawal Method Type",
   "kyc_upi_address": "UPI Address *",
   "kyc_add_proof": "Add Proof *",
+  "kyc_add_proof_optional": "Add Proof (Optional)",
   "kyc_enter_otp": "Enter OTP *",
   "kyc_otp_sent_message": "An OTP has been sent to your email.",
   "create_account_select_account": "Select Account",
@@ -607,6 +608,8 @@
   "create_account_success_created": "Account created successfully!",
   "create_account_error": "Error",
   "create_account_success": "Success",
+  "create_account_bonus_code_label": "Bonus Code (optional)",
+  "create_account_bonus_code_hint": "Enter your bonus code",
   "choose_account_no_plans": "No plans available",
   "choose_account_title": "Choose your account",
   "deposit_payment_mode": "Payment Mode",
@@ -3171,5 +3174,15 @@
   "copy_trading_terms_accept": "I have read and accept the copy trading terms and risk disclosure",
   "copy_trading_terms_required_error": "Please accept the copy trading terms and risk disclosure.",
   "copy_trading_kyc_required": "KYC verification is required to copy a trader.",
-  "copy_trading_complete_kyc": "Complete KYC"
+  "copy_trading_complete_kyc": "Complete KYC",
+  "account_badge_pmam_pool": "PAMM Pool",
+  "account_badge_pmam_pool_tooltip": "This account is a fund manager account — it cannot be used to invest or to copy other strategies.",
+  "account_badge_pmam_investor": "PAMM Investor",
+  "account_badge_pmam_investor_tooltip": "This account is invested in a fund manager plan.",
+  "account_badge_copy_master": "Copy Master",
+  "account_badge_copy_master_tooltip": "This account is offered as a copy-trading strategy that others can copy.",
+  "account_badge_copy_follower": "Copy follower",
+  "account_badge_copy_follower_tooltip": "This account is copying a copy-trading strategy.",
+  "account_badge_demo_contest": "Contest: {name}",
+  "account_badge_demo_contest_tooltip": "This account is actively enrolled in a Demo Contest."
 }

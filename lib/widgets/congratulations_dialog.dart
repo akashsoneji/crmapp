@@ -10,11 +10,34 @@ import '../screens/home/more/finance/deposit_screen.dart';
 import '../controllers/dashboard_controller.dart';
 import '../services/account_websocket_service.dart';
 
+/// Result of a promo bonus code sent with the create call (`bonus_code` block).
+enum BonusCodeOutcome {
+  /// `credited: true` — the bonus is already on the account.
+  credited,
+
+  /// `credited: false` with an amount — accepted, credit is under review.
+  pending,
+
+  /// `credited: false`, `amount: null` — could not be applied after create.
+  notApplied;
+
+  static BonusCodeOutcome fromBlock(Map bonus) {
+    if (bonus['credited'] == true) return BonusCodeOutcome.credited;
+    return bonus['amount'] == null
+        ? BonusCodeOutcome.notApplied
+        : BonusCodeOutcome.pending;
+  }
+}
+
 class CongratulationsDialog extends StatelessWidget {
   final String accountNumber;
   final String serverName;
   final String? accountType;
   final String? leverage;
+
+  /// Server text from `bonus_code.message`, shown as it is.
+  final String? bonusMessage;
+  final BonusCodeOutcome? bonusOutcome;
 
   const CongratulationsDialog({
     Key? key,
@@ -22,7 +45,11 @@ class CongratulationsDialog extends StatelessWidget {
     required this.serverName,
     this.accountType,
     this.leverage,
+    this.bonusMessage,
+    this.bonusOutcome,
   }) : super(key: key);
+
+  bool get _hasBonusMessage => bonusMessage != null && bonusMessage!.isNotEmpty;
 
   // Helper method to refresh accounts when navigating back to dashboard
   void _refreshAccountsAndNavigateBack() {
@@ -67,7 +94,9 @@ class CongratulationsDialog extends StatelessWidget {
       child: Container(
         width: double.infinity,
         constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * 0.5,
+          // Extra room for the bonus code note so the details don't overflow.
+          maxHeight:
+              MediaQuery.sizeOf(context).height * (_hasBonusMessage ? 0.62 : 0.5),
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15.r),
@@ -136,6 +165,14 @@ class CongratulationsDialog extends StatelessWidget {
                         ),
                       ],
                     ),
+
+                    if (_hasBonusMessage) ...[
+                      SizedBox(height: 12.h),
+                      _BonusCodeNote(
+                        message: bonusMessage!,
+                        outcome: bonusOutcome ?? BonusCodeOutcome.notApplied,
+                      ),
+                    ],
 
                     SizedBox(height: 16),
 
@@ -356,6 +393,51 @@ class CongratulationsDialog extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _BonusCodeNote extends StatelessWidget {
+  const _BonusCodeNote({required this.message, required this.outcome});
+
+  final String message;
+  final BonusCodeOutcome outcome;
+
+  @override
+  Widget build(BuildContext context) {
+    final (Color color, IconData icon) = switch (outcome) {
+      BonusCodeOutcome.credited => (AppColors.success, Icons.card_giftcard_rounded),
+      BonusCodeOutcome.pending => (AppColors.primary, Icons.info_outline_rounded),
+      BonusCodeOutcome.notApplied => (AppColors.warning, Icons.warning_amber_rounded),
+    };
+    return Container(
+      key: const Key('congratulations_bonus_code_note'),
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: color.withOpacity(0.4)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 20),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              message,
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: AppColors.textPrimary,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

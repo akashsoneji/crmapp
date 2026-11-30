@@ -922,6 +922,8 @@
   "chart_label_lots": "lots",
   "completed": "completed",
   "create_account_success": "Success",
+  "create_account_bonus_code_label": "Bonus Kodu (isteğe bağlı)",
+  "create_account_bonus_code_hint": "Bonus kodunuzu girin",
   "dashboard_equity": "Equity",
   "edit_plan_bottom_sheet_save_changes": "Save changes",
   "edit_profile_personal_info": "Personal Information",
@@ -2428,5 +2430,15 @@
   "copy_trading_terms_accept": "I have read and accept the copy trading terms and risk disclosure",
   "copy_trading_terms_required_error": "Please accept the copy trading terms and risk disclosure.",
   "copy_trading_kyc_required": "KYC verification is required to copy a trader.",
-  "copy_trading_complete_kyc": "Complete KYC"
+  "copy_trading_complete_kyc": "Complete KYC",
+  "account_badge_pmam_pool": "PAMM Pool",
+  "account_badge_pmam_pool_tooltip": "This account is a fund manager account — it cannot be used to invest or to copy other strategies.",
+  "account_badge_pmam_investor": "PAMM Investor",
+  "account_badge_pmam_investor_tooltip": "This account is invested in a fund manager plan.",
+  "account_badge_copy_master": "Copy Master",
+  "account_badge_copy_master_tooltip": "This account is offered as a copy-trading strategy that others can copy.",
+  "account_badge_copy_follower": "Copy follower",
+  "account_badge_copy_follower_tooltip": "This account is copying a copy-trading strategy.",
+  "account_badge_demo_contest": "Contest: {name}",
+  "account_badge_demo_contest_tooltip": "This account is actively enrolled in a Demo Contest."
 }

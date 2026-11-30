@@ -986,11 +986,17 @@ class _KycBankScreenState extends State<KycBankScreen> {
   // Proof upload section
   Widget _buildProofUploadSection() {
     return Obx(() {
+      // Hidden / optional / required comes from the broker's proof settings.
+      if (!controller.isProofShown) return const SizedBox.shrink();
       final isCrypto = controller.accountTypeCategory == 'crypto';
-      final label =
-          isCrypto
-              ? languageService.tr('kyc_crypto_proof')
-              : languageService.tr('kyc_add_proof');
+      final String label;
+      if (!controller.isProofRequired) {
+        label = languageService.tr('kyc_add_proof_optional');
+      } else if (isCrypto) {
+        label = languageService.tr('kyc_crypto_proof');
+      } else {
+        label = languageService.tr('kyc_add_proof');
+      }
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,

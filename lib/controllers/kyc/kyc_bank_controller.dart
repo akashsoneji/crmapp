@@ -78,6 +78,14 @@ class KycBankController extends GetxController {
   final Rx<File?> proofFile = Rx<File?>(null);
   var isBankList = false.obs;
 
+  // Per-method proof-image visibility from the API, e.g.
+  // {bank: true, crypto: false, local: true, upi: true}.
+  final RxMap<String, bool> requireProofImageByMethod = <String, bool>{}.obs;
+  // False while the server has not sent require_proof_image_by_method.
+  final RxBool hasProofImageMap = false.obs;
+  // Broker switch (Financial Rules): shown upload is required vs optional.
+  final RxBool proofDocumentRequired = true.obs;
+
   // Camera controller for taking pictures
   CameraController? cameraController;
   List<CameraDescription>? cameras;
@@ -145,6 +153,20 @@ class KycBankController extends GetxController {
   }
 
   bool get requiresBankAccountValidation => accountTypeCategory == 'bank';
+
+  /// Proof upload state for the selected method (hidden / optional / required).
+  ProofUploadMode get proofUploadMode => resolveProofUploadMode(
+    method: selectedAccountType.value,
+    requireProofImageByMethod:
+        hasProofImageMap.value
+            ? Map<String, bool>.from(requireProofImageByMethod)
+            : null,
+    proofDocumentRequired: proofDocumentRequired.value,
+  );
+
+  bool get isProofShown => proofUploadMode != ProofUploadMode.hidden;
+
+  bool get isProofRequired => proofUploadMode == ProofUploadMode.required;
 
   WithdrawalMethod? get selectedWithdrawalMethod {
     final picked = selectedMethod.value;
@@ -296,6 +318,11 @@ class KycBankController extends GetxController {
         final currencyListModel = BankWithdrawleList.fromJson(response.data);
         bankWithdrawalList.value =
             currencyListModel.data?.withdrawalMethods ?? [];
+        final proofMap = currencyListModel.data?.requireProofImageByMethod;
+        requireProofImageByMethod.value = proofMap ?? {};
+        hasProofImageMap.value = proofMap != null;
+        proofDocumentRequired.value =
+            currencyListModel.data?.proofDocumentRequired ?? true;
         print('💰 Found ${currencies.length} currencies');
       } else {
         errorMessage.value =
@@ -542,7 +569,9 @@ class KycBankController extends GetxController {
 
       // Use multipart upload for file submission
       ApiResponse response;
-      if (proofFile.value != null) {
+      final canSendProof =
+          isProofShown && proofFieldNameFor(selectedAccountType.value) != null;
+      if (proofFile.value != null && canSendProof) {
         response = await _uploadWithdrawalWithFile(token!);
       } else {
         // Fallback to regular POST if no file
@@ -739,8 +768,7 @@ class KycBankController extends GetxController {
       }
     }
 
-    // Proof validation - Required for all account types
-    if (proofFile.value == null) {
+    if (isProofRequired && proofFile.value == null) {
       errorMessage.value = 'Please upload proof image';
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
@@ -813,37 +841,14 @@ class KycBankController extends GetxController {
     final params = _buildOtpRequestParams();
     params.addAll({'otp': otp.value});
 
-    // Add proof image with method-specific field name
-    String proofFieldName = _getProofFieldName();
-    if (proofFile.value != null) {
-      params[proofFieldName] = proofFile.value!.path;
-    }
-
     return params;
-  }
-
-  // Get the correct proof field name based on withdrawal method
-  String _getProofFieldName() {
-    switch (accountTypeCategory) {
-      case 'bank':
-        return 'bank_proof_img';
-      case 'upi':
-        return 'upi_proof_img';
-      case 'crypto':
-        return 'crypto_proof_img';
-      default:
-        return 'deposit_proof';
-    }
   }
 
   // Upload withdrawal request with file using multipart
   Future<ApiResponse> _uploadWithdrawalWithFile(String token) async {
     try {
       final params = _buildWithdrawalRequestParams();
-      final proofFieldName = _getProofFieldName();
-
-      // Remove the proof file path from params as it will be handled by multipart
-      params.remove(proofFieldName);
+      final proofFieldName = proofFieldNameFor(selectedAccountType.value)!;
 
       final headers = {
         'Accept': 'application/json',

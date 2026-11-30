@@ -586,6 +586,7 @@
   "kyc_withdrawal_method_type": "نوع طريقة السحب",
   "kyc_upi_address": "عنوان UPI *",
   "kyc_add_proof": "إضافة إثبات *",
+  "kyc_add_proof_optional": "إضافة إثبات (اختياري)",
   "kyc_enter_otp": "أدخل رمز التحقق *",
   "kyc_otp_sent_message": "تم إرسال رمز التحقق إلى بريدك الإلكتروني.",
   "kyc_withdrawal_title": "السحب",
@@ -639,6 +640,8 @@
   "create_account_success_created": "تم إنشاء الحساب بنجاح!",
   "create_account_error": "خطأ",
   "create_account_success": "نجح",
+  "create_account_bonus_code_label": "رمز المكافأة (اختياري)",
+  "create_account_bonus_code_hint": "أدخل رمز المكافأة",
   "create_account_leverage": "الرافعة المالية",
   "create_account_currency": "العملة",
   "create_account_create_mt5_password": "إنشاء كلمة مرور MT5",
@@ -3019,5 +3022,15 @@
   "copy_trading_terms_accept": "لقد قرأت وأوافق على شروط نسخ التداول والإفصاح عن المخاطر",
   "copy_trading_terms_required_error": "يرجى قبول شروط نسخ التداول والإفصاح عن المخاطر.",
   "copy_trading_kyc_required": "يلزم التحقق من الهوية (KYC) لنسخ متداول.",
-  "copy_trading_complete_kyc": "إكمال التحقق KYC"
+  "copy_trading_complete_kyc": "إكمال التحقق KYC",
+  "account_badge_pmam_pool": "مجمع PAMM",
+  "account_badge_pmam_pool_tooltip": "هذا الحساب حساب مدير صندوق — لا يمكن استخدامه للاستثمار أو لنسخ استراتيجيات أخرى.",
+  "account_badge_pmam_investor": "مستثمر PAMM",
+  "account_badge_pmam_investor_tooltip": "هذا الحساب مستثمر في خطة مدير صندوق.",
+  "account_badge_copy_master": "خبير النسخ",
+  "account_badge_copy_master_tooltip": "هذا الحساب معروض كاستراتيجية نسخ تداول يمكن للآخرين نسخها.",
+  "account_badge_copy_follower": "متابع النسخ",
+  "account_badge_copy_follower_tooltip": "هذا الحساب ينسخ استراتيجية نسخ تداول.",
+  "account_badge_demo_contest": "مسابقة: {name}",
+  "account_badge_demo_contest_tooltip": "هذا الحساب مسجل حاليًا في مسابقة تجريبية."
 }

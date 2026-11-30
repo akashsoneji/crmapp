@@ -118,8 +118,13 @@ class CreateTradingAccountController extends GetxController {
   }
 
   /// [termsAccepted] is true only when the chosen group has terms enabled and
-  /// the client ticked the checkbox.
-  Future<void> createAccount({bool termsAccepted = false}) async {
+  /// the client ticked the checkbox. [bonusCode] is sent only when not empty;
+  /// [onBonusCodeInvalid] gets the server message when the code is rejected.
+  Future<void> createAccount({
+    bool termsAccepted = false,
+    String? bonusCode,
+    void Function(String message)? onBonusCodeInvalid,
+  }) async {
     // Basic validation
     if (depositAmount.value.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
@@ -190,6 +195,8 @@ class CreateTradingAccountController extends GetxController {
         investorPassword: investorPassword.value,
         leverage: leverage.value.isNotEmpty ? leverage.value : null,
         termsAccepted: termsAccepted,
+        bonusCode: bonusCode,
+        onBonusCodeInvalid: onBonusCodeInvalid,
       );
 
       if (accountData != null) {
@@ -200,6 +207,8 @@ class CreateTradingAccountController extends GetxController {
             title: 'Success',
           );
         }
+
+        final bonus = _bonusCodeBlock(accountData['data']);
 
         print('accountData wehn we crete new account plese : $accountData');
 
@@ -213,6 +222,9 @@ class CreateTradingAccountController extends GetxController {
             accountType:
                 accountData['data']['account_type']?.toString() ?? 'live',
             leverage: accountData['data']['leverage']?.toString() ?? '',
+            bonusMessage: bonus?['message']?.toString(),
+            bonusOutcome:
+                bonus == null ? null : BonusCodeOutcome.fromBlock(bonus),
           ),
           barrierDismissible: false,
         );
@@ -227,6 +239,14 @@ class CreateTradingAccountController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  /// The `bonus_code` block of the create response; present only when a code
+  /// was sent. The account is created in every outcome.
+  Map? _bonusCodeBlock(dynamic data) {
+    if (data is! Map) return null;
+    final bonus = data['bonus_code'];
+    return bonus is Map ? bonus : null;
   }
 
   Future<void> createDemoAccount({bool termsAccepted = false}) async {

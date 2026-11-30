@@ -6,7 +6,8 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:http/http.dart' as http;
 
 import '../../constants/api_const.dart';
-import '../../models/bank_withdralList_model.dart' show AllowedCryptoNetwork;
+import '../../models/bank_withdralList_model.dart'
+    show AllowedCryptoNetwork, proofFieldNameFor;
 import '../../models/mt5_account.dart';
 import '../../services/api_service.dart';
 import '../../services/secure_storage_service.dart';
@@ -964,10 +965,11 @@ class WithdrawalController extends GetxController {
 
       // Use the same approach as KYC controller - always use multipart/form-data
       ApiResponse response;
-      if (withdrawalMethod.toLowerCase() == 'local' ||
+      final proofFieldName = proofFieldNameFor(withdrawalMethod);
+      if (proofFieldName == null ||
           proofImagePath == null ||
           proofImagePath.isEmpty) {
-        // For local method, use postForm (multipart without file)
+        // No document (or card): multipart without file
         response = await ApiService.postForm(
           endpoint: ApiConstants.withdrawalRequest,
           token: token,
@@ -980,7 +982,7 @@ class WithdrawalController extends GetxController {
           token: token,
           file: File(proofImagePath),
           formData: requestParams,
-          fileFieldName: _getFileFieldName(withdrawalMethod),
+          fileFieldName: proofFieldName,
         );
       }
 
@@ -1048,11 +1050,6 @@ class WithdrawalController extends GetxController {
     }
   }
 
-  // Helper method to get the correct file field name based on withdrawal method
-  String _getFileFieldName(String withdrawalMethod) {
-    // Use the same field name as KYC controller
-    return 'deposit_proof';
-  }
 
   // Build withdrawal method request parameters - Based on KYC controller logic
   Map<String, dynamic> _buildWithdrawalMethodParams({
@@ -1119,11 +1116,6 @@ class WithdrawalController extends GetxController {
           '',
       "otp": otp,
     });
-
-    // Add proof file path if provided
-    if (proofImagePath != null && proofImagePath.isNotEmpty) {
-      params['deposit_proof'] = proofImagePath;
-    }
 
     return params;
   }

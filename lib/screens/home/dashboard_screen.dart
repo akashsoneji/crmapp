@@ -1,6 +1,7 @@
 import 'package:crm_app/widgets/active_notices_banner.dart';
 import 'package:crm_app/widgets/brand_logo.dart';
 import 'package:crm_app/widgets/dashboard/dashboard_new_widgets.dart';
+import 'package:crm_app/widgets/account_enrollment_badge.dart';
 import 'package:crm_app/widgets/home/gradient_app_bar.dart';
 import 'package:crm_app/widgets/rename_account_dialog.dart';
 import 'package:flutter/foundation.dart';
@@ -401,6 +402,10 @@ class DashboardScreen extends StatelessWidget {
     final double balance =
         accountInfo?.balance ?? double.tryParse(account.balance) ?? 0.0;
     final double profit = accountInfo?.profit ?? 0.0;
+    // A new account's opening credit arrives in mt5accounts/get before the
+    // live socket has data for it.
+    final double credit =
+        accountInfo?.credit ?? double.tryParse(account.credit) ?? 0.0;
     final Color profitColor =
         profit > 0
             ? AppColors.green
@@ -418,6 +423,10 @@ class DashboardScreen extends StatelessWidget {
           account.isPrimaryAccount
               ? languageService.trf('dashboard_active', 'Active')
               : null,
+      badge:
+          account.enrollmentBadge != null
+              ? AccountEnrollmentBadge(account: account)
+              : null,
       metrics: [
         DashboardAccountMetric(
           label: languageService.tr('dashboard_equity'),
@@ -432,6 +441,11 @@ class DashboardScreen extends StatelessWidget {
           value: CurrencyFormat.amount(profit, account),
           valueColor: profitColor,
         ),
+        if (credit > 0)
+          DashboardAccountMetric(
+            label: languageService.tr('Credit'),
+            value: CurrencyFormat.amount(credit, account),
+          ),
       ],
       actions: [
         DashboardAccountAction(
@@ -501,6 +515,10 @@ class DashboardScreen extends StatelessWidget {
     AccountInfo? accountInfo,
   ) {
     final languageService = Get.find<LanguageService>();
+    // A new account's opening credit arrives in mt5accounts/get before the
+    // live socket has data for it.
+    final double credit =
+        accountInfo?.credit ?? double.tryParse(account.credit) ?? 0.0;
     return Container(
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -567,6 +585,10 @@ class DashboardScreen extends StatelessWidget {
                       color: AppColors.primary,
                     ),
                   ],
+                  if (account.enrollmentBadge != null) ...[
+                    SizedBox(width: 6),
+                    AccountEnrollmentBadge(account: account),
+                  ],
                 ],
               ),
               Column(
@@ -618,6 +640,18 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (credit > 0)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 28),
+                      child: Text(
+                        '${languageService.tr('Credit')} ${CurrencyFormat.amount(credit, account)}',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.icongrey,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ],
@@ -931,6 +965,9 @@ class AccountInfoBottomSheet extends StatelessWidget {
 
   Widget _buildContent(BuildContext context, AccountInfo? accountInfo) {
     final languageService = Get.find<LanguageService>();
+    // Falls back to mt5accounts/get while the live socket has no data yet.
+    final double credit =
+        accountInfo?.credit ?? double.tryParse(account.credit) ?? 0.0;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
@@ -1080,12 +1117,12 @@ class AccountInfoBottomSheet extends StatelessWidget {
                           : PrecisionHelper.formatMoney(accountInfo.balance))
                       : '${CurrencyFormat.symbol(account)}${account.balance} ${CurrencyFormat.code(account)}',
                 ),
-                if (accountInfo != null && accountInfo.credit > 0)
+                if (credit > 0)
                   _buildDetailRow(
                     languageService.tr('Credit'),
                     account.isCentAccount
-                        ? CurrencyFormat.amountWithCode(accountInfo.credit, account)
-                        : PrecisionHelper.formatMoney(accountInfo.credit),
+                        ? CurrencyFormat.amountWithCode(credit, account)
+                        : PrecisionHelper.formatMoney(credit),
                   ),
                 _buildDetailRow(
                   languageService.tr('dashboard_equity'),

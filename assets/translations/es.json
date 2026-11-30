@@ -618,6 +618,8 @@
   "common_total": "Total",
   "completed": "completado",
   "create_account_success": "Éxito",
+  "create_account_bonus_code_label": "Código de bono (opcional)",
+  "create_account_bonus_code_hint": "Introduce tu código de bono",
   "dashboard_equity": "Patrimonio",
   "dashboard_title": "Panel",
   "edit_plan_bottom_sheet_save_changes": "Guardar cambios",
@@ -2152,5 +2154,15 @@
   "copy_trading_terms_accept": "He leído y acepto los términos de copy trading y la divulgación de riesgos",
   "copy_trading_terms_required_error": "Acepta los términos de copy trading y la divulgación de riesgos.",
   "copy_trading_kyc_required": "Se requiere verificación KYC para copiar a un trader.",
-  "copy_trading_complete_kyc": "Completar KYC"
+  "copy_trading_complete_kyc": "Completar KYC",
+  "account_badge_pmam_pool": "Pool PAMM",
+  "account_badge_pmam_pool_tooltip": "Esta cuenta es de un gestor de fondos: no se puede usar para invertir ni para copiar otras estrategias.",
+  "account_badge_pmam_investor": "Inversor PAMM",
+  "account_badge_pmam_investor_tooltip": "Esta cuenta está invertida en un plan de un gestor de fondos.",
+  "account_badge_copy_master": "Master de copia",
+  "account_badge_copy_master_tooltip": "Esta cuenta se ofrece como estrategia de copy trading que otros pueden copiar.",
+  "account_badge_copy_follower": "Seguidor de copia",
+  "account_badge_copy_follower_tooltip": "Esta cuenta está copiando una estrategia de copy trading.",
+  "account_badge_demo_contest": "Concurso: {name}",
+  "account_badge_demo_contest_tooltip": "Esta cuenta está inscrita en un concurso demo activo."
 }

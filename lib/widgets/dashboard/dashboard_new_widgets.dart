@@ -50,6 +50,7 @@ class DashboardAccountCardNew extends StatelessWidget {
     required this.onMenu,
     this.isScratchCard = false,
     this.activeLabel,
+    this.badge,
     this.switchLabel,
     this.onSwitch,
   });
@@ -68,6 +69,9 @@ class DashboardAccountCardNew extends StatelessWidget {
 
   /// Shown as a chip when the account is the active trading account.
   final String? activeLabel;
+
+  /// Optional pill after the chips (e.g. PAMM / copy trading enrollment).
+  final Widget? badge;
 
   /// Both set → a "switch to this account" button under the actions.
   final String? switchLabel;
@@ -126,6 +130,10 @@ class DashboardAccountCardNew extends StatelessWidget {
                         if (active != null) ...[
                           SizedBox(width: 6.w),
                           _ActiveChip(label: active),
+                        ],
+                        if (badge != null) ...[
+                          SizedBox(width: 6.w),
+                          Flexible(child: badge!),
                         ],
                       ],
                     ),
