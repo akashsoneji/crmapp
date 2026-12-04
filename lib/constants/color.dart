@@ -213,6 +213,13 @@ class AppColors {
   static const Color icongrey = Color(0xFF757984);
   static const Color icongreylight = Color(0xFF919EAB7A);
 
+  // Status colours (same values as the white-label app).
+  static const Color statusGreen = Color(0xFF22C55E);
+  static const Color statusGreenDark = Color(0xFF16A34A);
+  static const Color statusYellow = Color(0xFFF59E0B);
+  static const Color statusRed = Color(0xFFEF4444);
+  static const Color statusGrey = Color(0xFF94A3B8);
+
   static Color get cardBackGround =>
       primary.withValues(alpha: isDarkMode ? 0.10 : 0.20);
 
