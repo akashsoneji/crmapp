@@ -15,6 +15,7 @@ import 'package:crm_app/widgets/custom_toast.dart';
 import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:get/get.dart' as g;
 
+import 'package:crm_app/services/language_service.dart';
 class ApiService {
   static const Duration _timeout = Duration(seconds: 30);
   /// Debug-only: enable scratch + leaderboard mock responses.
@@ -264,7 +265,7 @@ class ApiService {
       // Reset retry count on successful request
       _retryCount = 0;
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('GET', endpoint, e, t);
       return _handleError(e);
@@ -407,7 +408,7 @@ class ApiService {
       // Reset retry count on successful request
       _retryCount = 0;
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('POST', endpoint, e, t);
       return _handleError(e);
@@ -485,7 +486,7 @@ class ApiService {
       // Reset retry count on successful request
       _retryCount = 0;
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('PUT', endpoint, e, t);
       return _handleError(e);
@@ -535,7 +536,7 @@ class ApiService {
 
       _retryCount = 0;
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('PATCH', endpoint, e, t);
       return _handleError(e);
@@ -604,7 +605,7 @@ class ApiService {
       // Reset retry count on successful request
       _retryCount = 0;
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('DELETE', endpoint, e, t);
       return _handleError(e);
@@ -644,7 +645,7 @@ class ApiService {
         return _handleError(response);
       }
 
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('POST_FORM', endpoint, e, t);
       return _handleError(e);
@@ -652,7 +653,7 @@ class ApiService {
   }
 
   /// Helper method to parse API response and check status
-  static ApiResponse _parseApiResponse(String responseBody) {
+  static ApiResponse _parseApiResponse(String responseBody, {int? statusCode}) {
     try {
       final responseData = jsonDecode(responseBody);
 
@@ -714,7 +715,11 @@ class ApiService {
           print('   Has Success Field: $hasSuccessField');
           print('   Returning error with message: $message');
 
-          return ApiResponse.error(message, data: validErrorData);
+          return ApiResponse.error(
+            message,
+            data: validErrorData,
+            statusCode: statusCode,
+          );
         }
 
         // API returned status: true or success: true, return success
@@ -722,14 +727,17 @@ class ApiService {
         print('   Message: $message');
         print('   Status: $apiStatus');
         print('   Success: $apiSuccess');
-        return ApiResponse.success(responseData);
+        return ApiResponse.success(responseData, statusCode: statusCode);
       }
 
-      return ApiResponse.success(responseData);
+      return ApiResponse.success(responseData, statusCode: statusCode);
     } catch (e) {
       print('❌ Error parsing API response: $e');
       print('   Response body: $responseBody');
-      return ApiResponse.error('Failed to parse response: $e');
+      return ApiResponse.error(
+        'Failed to parse response: $e',
+        statusCode: statusCode,
+      );
     }
   }
 
@@ -854,7 +862,7 @@ class ApiService {
       case 422:
         return 'Unprocessable Entity';
       case 500:
-        return 'Internal Server Error';
+        return TranslationUtils.tr('api_service_internal_server_error');
       case 502:
         return 'Bad Gateway';
       case 503:
@@ -1029,7 +1037,7 @@ class ApiService {
       }
 
       // Show custom toast message
-      CustomToastService.showInfo(message: message, title: 'Session Expired');
+      CustomToastService.showInfo(message: message, title: TranslationUtils.tr('api_service_session_expired'));
 
       // Wait a moment for the user to see the message
       await Future.delayed(Duration(seconds: 2));
@@ -1049,8 +1057,8 @@ class ApiService {
       // Fallback: just show error message and navigate
       try {
         CustomToastService.showError(
-          message: 'Authentication failed. Please login again.',
-          title: 'Error',
+          message: TranslationUtils.tr('api_service_authentication_failed_please_login_again'),
+          title: TranslationUtils.tr('create_account_error'),
         );
         await Future.delayed(Duration(seconds: 1));
         await SecureStorageService.clearAuthData();
@@ -1177,14 +1185,14 @@ class ApiService {
 
       return ApiResponse(
         success: response.statusCode >= 200 && response.statusCode < 300,
-        message: responseData['message'] ?? 'Upload completed',
+        message: responseData['message'] ?? TranslationUtils.tr('kyc_bank_controller_upload_completed'),
         data: responseData,
       );
     } catch (e, t) {
       _logError('UPLOAD', endpoint, e, t);
       return ApiResponse(
         success: false,
-        message: 'Upload failed: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_upload_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1294,16 +1302,17 @@ class ApiService {
       final responseData = json.decode(response.body);
       file.delete();
       return ApiResponse(
+        statusCode: response.statusCode,
         success: responseData['status'] as bool,
         message:
-            responseData['message'] ?? 'Deposit request created successfully',
+            responseData['message'] ?? TranslationUtils.tr('api_service_deposit_request_created_successfully'),
         data: responseData,
       );
     } catch (e, t) {
       _logError('DepositRequest', endpoint, e, t);
       return ApiResponse(
         success: false,
-        message: 'Deposit request failed: $e',
+        message: TranslationUtils.trArgs('api_service_deposit_request_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1398,14 +1407,14 @@ class ApiService {
 
       return ApiResponse(
         success: response.statusCode >= 200 && response.statusCode < 300,
-        message: responseData['message'] ?? 'Upload completed',
+        message: responseData['message'] ?? TranslationUtils.tr('kyc_bank_controller_upload_completed'),
         data: responseData,
       );
     } catch (e, t) {
       _logError('UPLOAD_FILES', endpoint, e, t);
       return ApiResponse(
         success: false,
-        message: 'Upload failed: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_upload_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1454,7 +1463,7 @@ class ApiService {
       if (response.statusCode == 401) {
         return _handleError(response);
       }
-      return _parseApiResponse(response.body);
+      return _parseApiResponse(response.body, statusCode: response.statusCode);
     } catch (e, t) {
       _logError('POST_FORM_FILE', endpoint, e, t);
       return _handleError(e);
@@ -1511,14 +1520,14 @@ class ApiService {
       final responseData = json.decode(response.body);
       return ApiResponse(
         success: response.statusCode >= 200 && response.statusCode < 300,
-        message: responseData['message'] ?? 'Upload completed',
+        message: responseData['message'] ?? TranslationUtils.tr('kyc_bank_controller_upload_completed'),
         data: responseData,
       );
     } catch (e, t) {
       _logError('UPLOAD_NAMED_FILES', endpoint, e, t);
       return ApiResponse(
         success: false,
-        message: 'Upload failed: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_upload_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1564,12 +1573,26 @@ class ApiResponse<T> {
   final String? message;
   final T? data;
 
-  ApiResponse({required this.success, this.message, this.data});
+  /// HTTP status of the answer; null when no answer came back.
+  final int? statusCode;
 
-  factory ApiResponse.success(T data) => ApiResponse(success: true, data: data);
+  ApiResponse({
+    required this.success,
+    this.message,
+    this.data,
+    this.statusCode,
+  });
 
-  factory ApiResponse.error(String message, {T? data}) =>
-      ApiResponse(success: false, message: message, data: data);
+  factory ApiResponse.success(T data, {int? statusCode}) =>
+      ApiResponse(success: true, data: data, statusCode: statusCode);
+
+  factory ApiResponse.error(String message, {T? data, int? statusCode}) =>
+      ApiResponse(
+        success: false,
+        message: message,
+        data: data,
+        statusCode: statusCode,
+      );
 }
 
 class FileCompressionHelper {

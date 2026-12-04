@@ -12,25 +12,49 @@ import 'models/finance_channel.dart';
 import 'models/finance_v2_failure.dart';
 import 'models/finance_v2_json.dart';
 import 'models/payment_type_option.dart';
-import 'models/user_withdrawal_method.dart';
+import 'models/withdrawal_otp_sent.dart';
+import 'models/withdrawal_sources.dart';
+
+typedef FinanceV2Get =
+    Future<ApiResponse> Function({
+      required String endpoint,
+      Map<String, dynamic>? queryParameters,
+    });
+
+typedef FinanceV2Post =
+    Future<ApiResponse> Function({
+      required String endpoint,
+      Map<String, dynamic>? data,
+    });
 
 /// Calls of the quote-driven deposit and withdrawal flow (TSK-0119).
 ///
 /// Every method reads the envelope's `status`, never only the HTTP code, and
-/// returns a [FinanceV2Result]. The shared [ApiService] does not expose the
-/// HTTP status, so failures are classified from `data.error_code` and the
-/// field names (see [FinanceV2Failure.from]).
+/// returns a [FinanceV2Result]. Failures are classified from the HTTP status,
+/// `data.error_code` and the field names (see [FinanceV2Failure.from]).
 class FinanceV2Repository {
   static const String typeDeposit = 'deposit';
   static const String typeWithdrawal = 'withdrawal';
+  static const String allPaymentTypes = 'all';
 
+  final FinanceV2Get _get;
+  final FinanceV2Post _post;
   final Future<String?> Function() _readToken;
   final String _platform;
 
+  /// Set once a server older than v148 refused payment_type "all", so the
+  /// rest of the session asks once per type straight away.
+  bool _perTypeChannels = false;
+
+  /// [get] and [post] default to [ApiService]; tests pass fakes.
   FinanceV2Repository({
+    FinanceV2Get? get,
+    FinanceV2Post? post,
     Future<String?> Function()? tokenProvider,
     String? platform,
-  })  : _readToken = tokenProvider ?? SecureStorageService.getAuthToken,
+  })  : _get = get ?? ApiService.get,
+        _post = post ?? ApiService.post,
+        _readToken = tokenProvider ?? SecureStorageService.getAuthToken,
         _platform = platform ?? (Platform.isIOS ? 'ios' : 'android');
 
   /// Turns a card's deposit_api (`/deposit/cregis`, `/api/user/deposit/...`
@@ -48,7 +72,7 @@ class FinanceV2Repository {
 
   /// GET /deposit: the deposit channels the client may use.
   Future<FinanceV2Result<List<PaymentTypeOption>>> getDepositRows() async {
-    final response = await ApiService.get(endpoint: ApiConstants.depositList);
+    final response = await _get(endpoint: ApiConstants.depositList);
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
     return FinanceV2Ok(_options(_rows(_data(response), _depositRowKeys)));
   }
@@ -56,12 +80,11 @@ class FinanceV2Repository {
   /// GET /withdrawal: the payout channels. Rows without method_slug are
   /// dropped.
   Future<FinanceV2Result<List<PaymentTypeOption>>> getWithdrawalRows() async {
-    final response =
-        await ApiService.get(endpoint: ApiConstants.withdrawalRequest);
+    final response = await _get(endpoint: ApiConstants.withdrawalRequest);
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
-    final rows = _options(_rows(_data(response), _withdrawalRowKeys))
-        .where((row) => row.methodSlug.isNotEmpty)
-        .toList(growable: false);
+    final rows = _options(
+      _rows(_data(response), _withdrawalRowKeys),
+    ).where((row) => row.methodSlug.isNotEmpty).toList(growable: false);
     return FinanceV2Ok(rows);
   }
 
@@ -69,7 +92,7 @@ class FinanceV2Repository {
   Future<FinanceV2Result<List<PaymentTypeOption>>> getPaymentTypes(
     String type,
   ) async {
-    final response = await ApiService.get(
+    final response = await _get(
       endpoint: ApiConstants.financePaymentTypes,
       queryParameters: <String, dynamic>{'type': type},
     );
@@ -80,14 +103,69 @@ class FinanceV2Repository {
   }
 
   /// POST /finance/channels: the priced cards, eligible ones first. Rate
-  /// limited on the server: call it debounced, never per key.
+  /// limited on the server (20 a minute): call it when the client presses
+  /// Next, never while typing.
+  ///
+  /// [paymentType] "all" asks every type at once. A server older than v148
+  /// refuses it (422 naming payment_type); then each type of
+  /// GET /finance/payment-types is asked in its order and the cards joined.
   Future<FinanceV2Result<List<FinanceChannel>>> getChannels({
     required String type,
-    required String paymentType,
     required String amount,
     required String amountCurrency,
+    String paymentType = allPaymentTypes,
   }) async {
-    final response = await ApiService.post(
+    if (paymentType == allPaymentTypes && _perTypeChannels) {
+      return _channelsPerType(type, amount, amountCurrency);
+    }
+    final result = await _channels(type, paymentType, amount, amountCurrency);
+    final failure = result.failureOrNull;
+    if (paymentType == allPaymentTypes &&
+        failure != null &&
+        (failure.httpCode ?? 422) == 422 &&
+        failure.fieldErrors.containsKey('payment_type')) {
+      _perTypeChannels = true;
+      return _channelsPerType(type, amount, amountCurrency);
+    }
+    return result;
+  }
+
+  Future<FinanceV2Result<List<FinanceChannel>>> _channelsPerType(
+    String type,
+    String amount,
+    String amountCurrency,
+  ) async {
+    final typesResult = await getPaymentTypes(type);
+    final typesFailure = typesResult.failureOrNull;
+    if (typesFailure != null) return FinanceV2Err(typesFailure);
+
+    final paymentTypes = typesResult.valueOrNull!
+        .map((row) => row.paymentType)
+        .where((code) => code.isNotEmpty)
+        .toList(growable: false);
+    final results = await Future.wait(
+      paymentTypes.map((code) => _channels(type, code, amount, amountCurrency)),
+    );
+
+    final channels = <FinanceChannel>[
+      for (final result in results) ...?result.valueOrNull,
+    ];
+    if (channels.isEmpty) {
+      for (final result in results) {
+        final failure = result.failureOrNull;
+        if (failure != null) return FinanceV2Err(failure);
+      }
+    }
+    return FinanceV2Ok(_eligibleFirst(channels));
+  }
+
+  Future<FinanceV2Result<List<FinanceChannel>>> _channels(
+    String type,
+    String paymentType,
+    String amount,
+    String amountCurrency,
+  ) async {
+    final response = await _post(
       endpoint: ApiConstants.financeChannels,
       data: <String, dynamic>{
         'type': type,
@@ -103,10 +181,14 @@ class FinanceV2Repository {
         .map(FinanceChannel.fromJson)
         .where((channel) => channel.slug.isNotEmpty)
         .toList(growable: false);
-    return FinanceV2Ok(<FinanceChannel>[
+    return FinanceV2Ok(_eligibleFirst(channels));
+  }
+
+  static List<FinanceChannel> _eligibleFirst(List<FinanceChannel> channels) {
+    return <FinanceChannel>[
       ...channels.where((channel) => channel.eligible),
       ...channels.where((channel) => !channel.eligible),
-    ]);
+    ];
   }
 
   /// POST (multipart) to a card's deposit_api. [extraFields] are the details
@@ -157,7 +239,7 @@ class FinanceV2Repository {
   Future<FinanceV2Result<DepositMethodDetail>> getDepositMethodDetail(
     String slug,
   ) async {
-    final response = await ApiService.get(
+    final response = await _get(
       endpoint: '${ApiConstants.depositList}/$slug',
     );
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
@@ -170,7 +252,7 @@ class FinanceV2Repository {
   /// values are not returned: the id number is masked and must never be sent
   /// back.
   Future<FinanceV2Result<Set<String>>> getSavedPayerKeys() async {
-    final response = await ApiService.get(
+    final response = await _get(
       endpoint: '${ApiConstants.depositList}/payer-data',
     );
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
@@ -185,7 +267,7 @@ class FinanceV2Repository {
   Future<FinanceV2Result<DepositStatus>> getDepositByReference(
     String reference,
   ) async {
-    final response = await ApiService.get(
+    final response = await _get(
       endpoint: ApiConstants.depositByReference,
       queryParameters: <String, dynamic>{'ref': reference},
     );
@@ -196,39 +278,44 @@ class FinanceV2Repository {
     return FinanceV2Ok(DepositStatus.fromJson(data));
   }
 
-  /// GET /withdrawal/withdrawal-method/{slug}: the client's approved saved
-  /// payout methods.
-  Future<FinanceV2Result<List<UserWithdrawalMethod>>> getUserWithdrawalMethods(
+  /// GET /withdrawal/withdrawal-method/{slug}: the "Withdraw from" sources
+  /// and the client's approved saved payout accounts of that method.
+  Future<FinanceV2Result<WithdrawalSources>> getWithdrawalSources(
     String methodSlug,
   ) async {
-    final response = await ApiService.get(
+    final response = await _get(
       endpoint: '${ApiConstants.withdrawalMethods}$methodSlug',
     );
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
-    final methods = jsonMapList(
-      jsonMap(_data(response))['userWithdrawalMethods'],
-    )
-        .map(UserWithdrawalMethod.fromJson)
-        .where((method) => method.isApproved)
-        .toList(growable: false);
-    return FinanceV2Ok(methods);
+    return FinanceV2Ok(WithdrawalSources.fromJson(jsonMap(_data(response))));
   }
 
-  /// GET /withdrawal/sendOTP. The value is data.channel (mobile | email).
-  Future<FinanceV2Result<String>> sendWithdrawalOtp({
+  /// GET /withdrawal/sendOTP. [cryptoAddress] / [cryptoNetwork] go with a
+  /// pasted address (the server checks it before sending); [channel] asks
+  /// for mobile or email.
+  Future<FinanceV2Result<WithdrawalOtpSent>> sendWithdrawalOtp({
     required String mt5AccountId,
     required String amount,
+    String? cryptoAddress,
+    String? cryptoNetwork,
+    String? channel,
   }) async {
-    final response = await ApiService.get(
+    final address = cryptoAddress?.trim() ?? '';
+    final network = cryptoNetwork?.trim() ?? '';
+    final sendTo = channel?.trim() ?? '';
+    final response = await _get(
       endpoint: ApiConstants.withdrawalSendOTPRequest,
       queryParameters: <String, dynamic>{
         'mt5_account_id': mt5AccountId,
         'amount': amount,
+        if (address.isNotEmpty) 'crypto_address': address,
+        if (network.isNotEmpty) 'crypto_network': network,
+        if (sendTo.isNotEmpty) 'channel': sendTo,
       },
     );
     if (!_isOk(response)) return FinanceV2Err(_failure(response));
     return FinanceV2Ok(
-      jsonString(jsonMap(_data(response))['channel']),
+      WithdrawalOtpSent.fromJson(jsonMap(_data(response))),
       message: _message(response),
     );
   }
@@ -253,7 +340,7 @@ class FinanceV2Repository {
     final address = cryptoAddress?.trim() ?? '';
     final network = cryptoNetwork?.trim() ?? '';
 
-    final response = await ApiService.post(
+    final response = await _post(
       endpoint: ApiConstants.withdrawalSubmitRequest,
       data: <String, dynamic>{
         'withdrawal_method_slug': channelSlug,
@@ -300,10 +387,16 @@ class FinanceV2Repository {
     return code.trim().toLowerCase() == 'usd' ? 'usd' : 'local';
   }
 
+  /// [ApiService] passes a body without status/success as a success, so a
+  /// plain Laravel 429 or 422 is caught here by its HTTP status.
   bool _isOk(ApiResponse response) {
     if (!response.success) return false;
+    final httpCode = response.statusCode;
+    if (httpCode != null && httpCode >= 400) return false;
     final body = response.data;
-    return body is! Map || !body.containsKey('status') || jsonBool(body['status']);
+    return body is! Map ||
+        !body.containsKey('status') ||
+        jsonBool(body['status']);
   }
 
   /// `data` of a successful envelope.
@@ -319,7 +412,9 @@ class FinanceV2Repository {
   }
 
   /// JSON calls hand back the inner `data` of an error, the multipart upload
-  /// hands back the whole envelope; both end up as the inner object here.
+  /// hands back the whole envelope; both end up as the inner object here. A
+  /// plain error body (no status/success) comes back whole as a "success", so
+  /// its own message is used when the response has none.
   FinanceV2Failure _failure(
     ApiResponse response, {
     bool isWithdrawalSubmit = false,
@@ -327,9 +422,15 @@ class FinanceV2Repository {
     final raw = jsonMap(response.data);
     final isEnvelope = raw.containsKey('status') || raw.containsKey('success');
     final envelopeMessage = isEnvelope ? jsonString(raw['message']) : '';
+    final responseMessage = jsonString(response.message);
+    final message = envelopeMessage.isNotEmpty
+        ? envelopeMessage
+        : responseMessage.isNotEmpty
+            ? responseMessage
+            : jsonString(raw['message']);
     return FinanceV2Failure.from(
-      message:
-          envelopeMessage.isNotEmpty ? envelopeMessage : response.message,
+      httpCode: response.statusCode,
+      message: message,
       data: isEnvelope ? raw['data'] : raw,
       isWithdrawalSubmit: isWithdrawalSubmit,
     );
