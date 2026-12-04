@@ -191,7 +191,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
     try {
       return isFromKYC!
           ? KycScaffold(
-            title: 'Add Withdrawal Method',
+            title: TranslationUtils.tr('bank_list_screen_add_withdrawal_method'),
             body: Container(
               color: AppColors.whiteColor, // theme-aware
               child: Stack(
@@ -290,7 +290,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         ),
               
               title: Text(
-                'Add Withdrawal Method',
+                TranslationUtils.tr('bank_list_screen_add_withdrawal_method'),
                 style: AppTextStyles.heading.copyWith(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w600,
@@ -374,7 +374,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
                     () =>
                         controller.isLoading.value
                             ? CommonLoadingWidget(
-                              message: 'Submitting withdrawal request...',
+                              message: TranslationUtils.tr('kyc_bank_submitting'),
                               backgroundColor: AppColors.textPrimary.withValues(alpha: 0.5),
                               isFullScreen: true,
                             )
@@ -460,7 +460,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         ),
         child: Center(
           child: Text(
-            'Error loading account type field',
+            TranslationUtils.tr('kyc_bank_screen_error_loading_account_type_field'),
             style: TextStyle(color: AppColors.error),
           ),
         ),
@@ -685,7 +685,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
           controller: TextEditingController(
             text: 'USD',
           ),
-          labelText: 'Currency *',
+          labelText: TranslationUtils.tr('kyc_bank_screen_currency'),
           // suffixIcon: Padding(
           //   padding: const EdgeInsets.symmetric(horizontal: 14),
           //   child: RTLHelper.rtlIcon(
@@ -695,7 +695,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
           //   ),
           // ),
           decoration: InputDecoration(
-            labelText: 'Currency *',
+            labelText: TranslationUtils.tr('kyc_bank_screen_currency'),
             labelStyle: TextStyle(color: AppColors.textGrey),
             floatingLabelStyle: TextStyle(color: AppColors.primary),
           ),
@@ -712,7 +712,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         ),
         child: Center(
           child: Text(
-            'Error loading currency field',
+            TranslationUtils.tr('kyc_bank_screen_error_loading_currency_field'),
             style: TextStyle(color: AppColors.error),
           ),
         ),
@@ -737,7 +737,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         Container(
           padding: EdgeInsets.all(20.w),
           child: Text(
-            'Error loading form fields',
+            TranslationUtils.tr('kyc_bank_screen_error_loading_form_fields'),
             style: TextStyle(
               fontSize: 14.sp,
               color: AppColors.error,
@@ -764,7 +764,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
           Container(
             padding: EdgeInsets.all(20.w),
             child: Text(
-              'Please select an account type to see relevant fields',
+              TranslationUtils.tr('kyc_bank_screen_please_select_an_account_type_to'),
               style: TextStyle(
                 fontSize: 14.sp,
                 color: AppColors.textSecondary,
@@ -823,7 +823,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         _cryptoAddressController,
         onChanged: (value) => controller.cryptoAddress.value = value,
         keyboardType: TextInputType.text,
-        hintText: 'Enter crypto wallet address',
+        hintText: TranslationUtils.tr('kyc_bank_screen_enter_crypto_wallet_address'),
       ),
     ];
   }
@@ -909,7 +909,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
     if (networks.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'No crypto networks available for this method',
+          message: TranslationUtils.tr('kyc_bank_screen_no_crypto_networks_available_for_this'),
         );
       }
       return;
@@ -1115,10 +1115,10 @@ class _KycBankScreenState extends State<KycBankScreen> {
                       : null,
               child: Text(
                 controller.isOtpLoading.value
-                    ? 'Sending...'
+                    ? TranslationUtils.tr('kyc_bank_screen_sending')
                     : controller.isOtpCountdownActive.value
-                    ? 'Resend OTP in ${controller.getFormattedCountdown()}'
-                    : 'Resend OTP',
+                    ? TranslationUtils.trArgs('kyc_bank_screen_resend_otp_in', {'value': '${controller.getFormattedCountdown()}'})
+                    : TranslationUtils.tr('trader_transfer_resend_otp'),
                 style: TextStyle(
                   fontSize: 14.sp,
                   color:
@@ -1391,8 +1391,8 @@ class _KycBankScreenState extends State<KycBankScreen> {
                         // Show error message using AppNotificationController
                         if (Get.isRegistered<AppNotificationController>()) {
                           Get.find<AppNotificationController>().showError(
-                            message: 'Bank account numbers do not match',
-                            title: 'Validation Error',
+                            message: TranslationUtils.tr('kyc_bank_controller_bank_account_numbers_do_not_match'),
+                            title: TranslationUtils.tr('kyc_bank_screen_validation_error'),
                           );
                         }
                       }
@@ -1412,7 +1412,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
             controller.isOtpLoading.value || controller.isLoading.value
                 ? ButtonLoadingWidget(size: 20.0, color: AppColors.whiteColor)
                 : Text(
-                  controller.isOtpSent.value ? 'Submit' : 'Send OTP',
+                  controller.isOtpSent.value ? TranslationUtils.tr('common_submit') : TranslationUtils.tr('forgot_password_send_otp'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -1433,7 +1433,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
           controller: TextEditingController(
             text: controller.selectedRelationship.value,
           ),
-          labelText: 'Relationship *',
+          labelText: TranslationUtils.tr('kyc_bank_screen_relationship'),
           suffixIcon: InkWell(
             onTap: _showRelationShipBottomSheet,
             child: Padding(
@@ -1445,7 +1445,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
             ),
           ),
           decoration: InputDecoration(
-            labelText: 'Relationship *',
+            labelText: TranslationUtils.tr('kyc_bank_screen_relationship'),
             labelStyle: TextStyle(color: AppColors.textGrey),
             floatingLabelStyle: TextStyle(color: AppColors.primary),
           ),
@@ -1462,7 +1462,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
         ),
         child: Center(
           child: Text(
-            'Error loading fields',
+            TranslationUtils.tr('kyc_bank_screen_error_loading_fields'),
             style: TextStyle(color: AppColors.error),
           ),
         ),
@@ -1499,7 +1499,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
                 Padding(
                   padding: EdgeInsets.all(16.w),
                   child: Text(
-                    'Select RelationShip',
+                    TranslationUtils.tr('kyc_bank_screen_select_relationship'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1565,7 +1565,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
                     ),
                   ),
                   Text(
-                    'Select Code Type',
+                    TranslationUtils.tr('kyc_bank_screen_select_code_type'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1638,8 +1638,8 @@ class _KycBankScreenState extends State<KycBankScreen> {
       // Show error message using AppNotificationController
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to pick image from gallery. Please try again.',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_bank_screen_failed_to_pick_image_from_gallery'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -1752,8 +1752,8 @@ class _KycBankScreenState extends State<KycBankScreen> {
                   controller.ifscIbanCode.value = value;
                   controller.ifscBranchInfo.value = '';
                 },
-                labelText: 'Code',
-                hintText: isIfsc ? 'Enter IFSC code' : 'Enter IBAN code',
+                labelText: TranslationUtils.tr('kyc_bank_screen_code'),
+                hintText: isIfsc ? TranslationUtils.tr('kyc_bank_screen_enter_ifsc_code') : TranslationUtils.tr('kyc_bank_screen_enter_iban_code'),
                 suffixIcon: !isIfsc
                     ? null
                     : TextButton(
@@ -1770,7 +1770,7 @@ class _KycBankScreenState extends State<KycBankScreen> {
                             : Text(languageService.tr('kyc_bank_ifsc_verify')),
                       ),
                 decoration: InputDecoration(
-                  labelText: 'Code',
+                  labelText: TranslationUtils.tr('kyc_bank_screen_code'),
                   labelStyle: TextStyle(color: AppColors.textGrey),
                   floatingLabelStyle: TextStyle(color: AppColors.primary),
                   hintStyle: TextStyle(color: AppColors.textGrey),
@@ -2032,7 +2032,7 @@ class _CurrencySelectionBottomSheetState
             Padding(
               padding: EdgeInsets.all(16.w),
               child: Text(
-                'Select Currency',
+                TranslationUtils.tr('kyc_bank_screen_select_currency'),
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
               ),
             ),
@@ -2044,7 +2044,7 @@ class _CurrencySelectionBottomSheetState
                 style: TextStyle(color: AppColors.textPrimary),
                 onChanged: _filterCurrencies,
                 decoration: InputDecoration(
-                  hintText: 'Search currency...',
+                  hintText: TranslationUtils.tr('kyc_bank_screen_search_currency'),
                   hintStyle: TextStyle(color: AppColors.textGrey),
                   prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
                   border: OutlineInputBorder(

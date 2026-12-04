@@ -5,6 +5,7 @@ import 'package:crm_app/services/audio_service.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Model for trade request in the queue
 class TradeRequest {
   final String type; // "buy" or "1" (sell)
@@ -111,7 +112,7 @@ class OneClickTradingQueueService {
         );
       } else {
         CustomToastService.showError(
-          message: 'No trading account available',
+          message: TranslationUtils.tr('one_click_trading_queue_service_no_trading_account_available'),
           duration: const Duration(seconds: 2),
         );
       }
@@ -193,7 +194,7 @@ class OneClickTradingQueueService {
         } else {
           CustomToastService.showError(
             message:
-                '$typeText ${tradeRequest.symbol} ${tradeRequest.volume} failed: $e',
+                TranslationUtils.trArgs('one_click_trading_queue_service_failed', {'type_text': '$typeText', 'symbol': '${tradeRequest.symbol}', 'volume': '${tradeRequest.volume}', 'e': '$e'}),
             duration: const Duration(seconds: 3),
           );
         }
@@ -323,7 +324,7 @@ class OneClickTradingQueueService {
         // Show toast notification (CustomToastService handles UI thread)
         CustomToastService.showError(
           message:
-              '$typeText ${tradeRequest.symbol} ${tradeRequest.volume}: Failed to place order',
+              TranslationUtils.trArgs('one_click_trading_queue_service_failed_to_place_order', {'type_text': '$typeText', 'symbol': '${tradeRequest.symbol}', 'volume': '${tradeRequest.volume}'}),
           duration: const Duration(seconds: 3),
           position: SnackPosition.TOP,
         );

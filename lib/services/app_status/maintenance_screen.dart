@@ -5,6 +5,7 @@ import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/services/app_status/app_status_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Full-screen maintenance mode widget
 /// Shows when app is under maintenance
 class MaintenanceScreen extends StatelessWidget {
@@ -40,7 +41,7 @@ class MaintenanceScreen extends StatelessWidget {
 
               // Title
               Text(
-                'Under Maintenance',
+                TranslationUtils.tr('maintenance_screen_under_maintenance'),
                 style: AppTextStyles.heading.copyWith(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w600,
@@ -56,7 +57,7 @@ class MaintenanceScreen extends StatelessWidget {
                 return Text(
                   adminMessage.isNotEmpty
                       ? adminMessage
-                      : 'App is under maintenance please try again later',
+                      : TranslationUtils.tr('maintenance_screen_app_is_under_maintenance_please_try'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     color: AppColors.textSecondary,
@@ -97,7 +98,7 @@ class MaintenanceScreen extends StatelessWidget {
                             ),
                           )
                         : Text(
-                            'Retry',
+                            TranslationUtils.tr('navigation_retry'),
                             style: TextStyle(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w600,

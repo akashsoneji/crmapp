@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IbCombinedStructureScreen extends StatelessWidget {
   const IbCombinedStructureScreen({super.key});
 
@@ -26,7 +27,7 @@ class IbCombinedStructureScreen extends StatelessWidget {
             iconHeight: 30.h,
           ),
           title: Text(
-            'Structure',
+            TranslationUtils.tr('ib_combined_structure_screen_structure'),
             style: AppTextStyles.bodyText.copyWith(
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
@@ -42,9 +43,9 @@ class IbCombinedStructureScreen extends StatelessWidget {
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
             ),
-            tabs: const [
-              Tab(text: "My Structure"),
-              Tab(text: "Sub IB Structure"),
+            tabs:  [
+              Tab(text: TranslationUtils.tr('ib_combined_structure_screen_my_structure')),
+              Tab(text: TranslationUtils.tr('ib_combined_structure_screen_sub_ib_structure')),
             ],
           ),
         ),

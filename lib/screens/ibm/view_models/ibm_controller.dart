@@ -164,7 +164,7 @@ class IbmController extends GetxController {
       if (Get.isDialogOpen ?? false) {
         Get.back(closeOverlays: true);
       }
-      CustomToastService.showError(message: 'Error checking IBM system: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ibm_controller_error_checking_ibm_system', {'e': '$e'}));
     }
   }
 
@@ -420,7 +420,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back(closeOverlays: true);
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -457,7 +457,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back(closeOverlays: true);
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -625,7 +625,7 @@ class IbmController extends GetxController {
       if (showLoader && (Get.isDialogOpen ?? false)) {
         Get.back();
       }
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -681,7 +681,7 @@ class IbmController extends GetxController {
       if (showLoader && (Get.isDialogOpen ?? false)) {
         Get.back();
       }
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -716,7 +716,7 @@ class IbmController extends GetxController {
       if (Get.isDialogOpen ?? false) {
         Get.back();
       }
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -747,7 +747,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back(closeOverlays: true);
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -778,7 +778,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back(closeOverlays: true);
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
       return false;
     }
   }
@@ -1111,7 +1111,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back();
-      CustomToastService.showError(message: 'Error saving visibility: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ibm_controller_error_saving_visibility', {'e': '$e'}));
       return false;
     }
   }
@@ -1358,7 +1358,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back();
-      CustomToastService.showError(message: 'Error moving client: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ibm_controller_error_moving_client', {'e': '$e'}));
       return false;
     }
   }
@@ -1405,7 +1405,7 @@ class IbmController extends GetxController {
       }
     } catch (e) {
       if (Get.isDialogOpen ?? false) Get.back();
-      CustomToastService.showError(message: 'Error cancelling payout: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ibm_controller_error_cancelling_payout', {'e': '$e'}));
       return false;
     }
   }

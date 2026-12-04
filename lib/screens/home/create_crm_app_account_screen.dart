@@ -72,7 +72,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
           iconHeight: 30.h,
         ),
         title: Text(
-          'Create new ${widget.accountType} Account',
+          TranslationUtils.trArgs('create_crm_app_account_screen_create_new_account', {'account_type': '${widget.accountType}'}),
           style: AppTextStyles.heading.copyWith(color: AppColors.textPrimary),
         ),
         centerTitle: true,
@@ -116,7 +116,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
               if (widget.isDemo) ...[
                 // Title
                 Text(
-                  'Select Account',
+                  TranslationUtils.tr('create_account_select_account'),
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.icongrey,
@@ -224,7 +224,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: 'Note :',
+                        text: TranslationUtils.tr('create_crm_app_account_screen_note'),
                         style: TextStyle(
                           fontSize: 16,
                           color: AppColors.textPrimary,
@@ -233,7 +233,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
                       ),
                       TextSpan(
                         text:
-                            'Your Investor password and trading password cannot be the same.',
+                            TranslationUtils.tr('create_crm_app_account_screen_your_investor_password_and_trading'),
                         style: TextStyle(
                           fontSize: 14,
                           color: AppColors.textGrey,
@@ -495,7 +495,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
             controller.isLoading.value
                 ? ButtonLoadingWidget(size: 20.0, color: AppColors.whiteColor)
                 : Text(
-                  'Create Account',
+                  TranslationUtils.tr('register_title'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -542,7 +542,7 @@ class _CreateCrmAppAccountScreenState extends State<CreateCrmAppAccountScreen> {
                 Row(
                   children: [
                     Text(
-                      'Select $label',
+                      TranslationUtils.trArgs('create_crm_app_account_screen_select', {'label': '$label'}),
                       style: TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,

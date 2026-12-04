@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/app_notification_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // Message Model
 class ChatMessage {
   final String text;
@@ -55,13 +56,13 @@ class ChatController extends GetxController {
     // Initial bot messages
     messages.addAll([
       ChatMessage(
-        text: "Hi, there!",
+        text: TranslationUtils.tr('chat_with_us_controller_hi_there'),
         isUser: false,
         timestamp: DateTime.now().subtract(const Duration(minutes: 2)),
         sender: "App Assistant",
       ),
       ChatMessage(
-        text: "Welcome to App. How can we help you today?",
+        text: TranslationUtils.tr('chat_with_us_controller_welcome_to_app_how_can_we'),
         isUser: false,
         timestamp: DateTime.now().subtract(const Duration(minutes: 2)),
         sender: "App Assistant",
@@ -71,7 +72,7 @@ class ChatController extends GetxController {
     // User's response
     Future.delayed(const Duration(milliseconds: 500), () {
       messages.add(ChatMessage(
-        text: "Hi there!",
+        text: TranslationUtils.tr('chat_with_us_controller_hi_there_2'),
         isUser: true,
         timestamp: DateTime.now().subtract(const Duration(minutes: 1)),
       ));
@@ -79,7 +80,7 @@ class ChatController extends GetxController {
       // Bot's follow-up
       Future.delayed(const Duration(milliseconds: 1000), () {
         messages.add(ChatMessage(
-          text: "Hello, Brooklyn! Thank you for contacting App.",
+          text: TranslationUtils.tr('chat_with_us_controller_hello_brooklyn_thank_you_for_contacting'),
           isUser: false,
           timestamp: DateTime.now().subtract(const Duration(seconds: 30)),
           sender: "App Assistant",
@@ -87,7 +88,7 @@ class ChatController extends GetxController {
 
         Future.delayed(const Duration(milliseconds: 1500), () {
           messages.add(ChatMessage(
-            text: "Please select the department where you want to get assistance.",
+            text: TranslationUtils.tr('chat_with_us_screen_please_select_the_department_where_you'),
             isUser: false,
             timestamp: DateTime.now(),
             sender: "App Assistant",
@@ -145,15 +146,15 @@ class ChatController extends GetxController {
     final message = userMessage.toLowerCase();
 
     if (message.contains('help') || message.contains('assist')) {
-      return "I'm here to help! What specific issue are you facing?";
+      return TranslationUtils.tr('chat_with_us_controller_i_m_here_to_help_what');
     } else if (message.contains('account') || message.contains('balance')) {
-      return "I can help you with account-related queries. Please provide more details.";
+      return TranslationUtils.tr('chat_with_us_controller_i_can_help_you_with_account');
     } else if (message.contains('deposit') || message.contains('withdraw')) {
-      return "For transaction assistance, I can guide you through the process. What would you like to do?";
+      return TranslationUtils.tr('chat_with_us_controller_for_transaction_assistance_i_can_guide');
     } else if (message.contains('thank')) {
-      return "You're welcome! Is there anything else I can help you with?";
+      return TranslationUtils.tr('chat_with_us_controller_you_re_welcome_is_there_anything');
     } else {
-      return "Thank you for your message. Our team will get back to you shortly. Is there anything specific I can help you with right now?";
+      return TranslationUtils.tr('chat_with_us_controller_thank_you_for_your_message_our');
     }
   }
 
@@ -172,8 +173,8 @@ class ChatController extends GetxController {
   void openVoiceInput() {
     if (Get.isRegistered<AppNotificationController>()) {
       Get.find<AppNotificationController>().showInfo(
-        message: 'Voice input feature would be implemented here',
-        title: 'Voice Input',
+        message: TranslationUtils.tr('chat_with_us_controller_voice_input_feature_would_be_implemented'),
+        title: TranslationUtils.tr('chat_with_us_controller_voice_input'),
       );
     }
   }
@@ -181,8 +182,8 @@ class ChatController extends GetxController {
   void openAttachment() {
     if (Get.isRegistered<AppNotificationController>()) {
       Get.find<AppNotificationController>().showInfo(
-        message: 'File attachment feature would be implemented here',
-        title: 'Attachment',
+        message: TranslationUtils.tr('chat_with_us_controller_file_attachment_feature_would_be_impleme'),
+        title: TranslationUtils.tr('chat_with_us_controller_attachment'),
       );
     }
   }

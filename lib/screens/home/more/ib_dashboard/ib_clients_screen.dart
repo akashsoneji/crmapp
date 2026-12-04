@@ -7,6 +7,7 @@ import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:crm_app/models/ib_models.dart';
 import 'package:crm_app/widgets/common_loading_widget.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IBClientsScreen extends StatefulWidget {
   const IBClientsScreen({super.key});
 
@@ -156,7 +157,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
         backgroundColor: AppColors.tradeBackgroundCenterColor,
         elevation: 0,
         title: Text(
-          'My Clients',
+          TranslationUtils.tr('my_clients'),
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -175,7 +176,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
           if (ibController.isLoading.value) {
             return Center(
               child: CommonLoadingWidget(
-                message: 'Loading data...',
+                message: TranslationUtils.tr('ib_clients_screen_loading_data'),
                 size: 50.0,
                 color: AppColors.primary,
               ),
@@ -234,7 +235,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
             children: [
               // Master IB chip
               _buildBreadcrumbChip(
-                label: '$userFullName (You)',
+                label: TranslationUtils.trArgs('ib_clients_screen_you', {'user_full_name': '$userFullName'}),
                 icon: Icons.star,
                 isActive: ibController.clientsSelectedSubIB.value == null,
               ),
@@ -251,7 +252,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
                   ),
                   _buildBreadcrumbChip(
                     label:
-                        ibController.clientsHierarchy[i].name ?? 'Sub IB',
+                        ibController.clientsHierarchy[i].name ?? TranslationUtils.tr('ib_clients_screen_sub_ib_2'),
                     icon: Icons.people,
                     isActive:
                         i == ibController.clientsHierarchy.length - 1,
@@ -287,8 +288,8 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
                         SizedBox(width: 4.w),
                         Text(
                           ibController.clientsHierarchy.length > 1
-                              ? 'Back to Sub IB'
-                              : 'Back to Master IB',
+                              ? TranslationUtils.tr('ib_clients_screen_back_to_sub_ib')
+                              : TranslationUtils.tr('ib_clients_screen_back_to_master_ib'),
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w400,
@@ -363,25 +364,25 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
         children: [
           _buildStatCard(
             icon: Icons.people_outline,
-            label: 'Total Clients',
+            label: TranslationUtils.tr('ib_dashboard_new_screen_total_clients'),
             value: (stats.totalClients ?? 0).toString(),
             color: AppColors.blue,
           ),
           _buildStatCard(
             icon: Icons.arrow_downward,
-            label: 'Total Deposit',
+            label: TranslationUtils.tr('ib_clients_screen_total_deposit'),
             value: '\$${(stats.totalDeposited ?? 0).toStringAsFixed(2)}',
             color: AppColors.green,
           ),
           _buildStatCard(
             icon: Icons.arrow_upward,
-            label: 'Total Withdraw',
+            label: TranslationUtils.tr('ib_clients_screen_total_withdraw'),
             value: '\$${(stats.totalWithdrawal ?? 0).toStringAsFixed(2)}',
             color: AppColors.warning,
           ),
           _buildStatCard(
             icon: Icons.account_balance_wallet,
-            label: 'Available Rebate',
+            label: TranslationUtils.tr('ib_clients_screen_available_rebate'),
             value: '\$${stats.availableRebate ?? '0.00'}',
             color: AppColors.quickActionPurple,
           ),
@@ -473,7 +474,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
           ibController.setClientsSearchQuery(value);
         },
         decoration: InputDecoration(
-          hintText: 'Search clients, sub-IBs, trades...',
+          hintText: TranslationUtils.tr('ib_clients_screen_search_clients_sub_ibs_trades'),
           hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
           border: InputBorder.none,
           prefixIcon: Icon(
@@ -586,7 +587,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
     );
 
     if (filteredClients.isEmpty) {
-      return _buildEmptyState('No clients found', Icons.person_off_outlined);
+      return _buildEmptyState(TranslationUtils.tr('ibm_no_clients_found'), Icons.person_off_outlined);
     }
 
     return ListView.builder(
@@ -614,7 +615,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
 
     if (filteredSubIBs.isEmpty) {
       return _buildEmptyState(
-        'No sub-IBs found',
+        TranslationUtils.tr('ib_clients_screen_no_sub_ibs_found'),
         Icons.people_outline_outlined,
       );
     }
@@ -641,7 +642,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
     );
 
     if (filteredTrades.isEmpty) {
-      return _buildEmptyState('No trade history found', Icons.history);
+      return _buildEmptyState(TranslationUtils.tr('ib_clients_screen_no_trade_history_found'), Icons.history);
     }
 
     return ListView.builder(
@@ -773,7 +774,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
                                   borderRadius: BorderRadius.circular(4.r),
                                 ),
                                 child: Text(
-                                  'Sub-IB',
+                                  TranslationUtils.tr('ib_clients_screen_sub_ib'),
                                   style: TextStyle(
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.w400,
@@ -841,26 +842,26 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
               child: Column(
                 children: [
                   _buildDetailRow(
-                    'Account Number',
+                    TranslationUtils.tr('wallet_account_number'),
                     client.accountNumber ?? 'N/A',
                   ),
                   _buildDetailRow(
-                    'Deposit',
+                    TranslationUtils.tr('dashboard_deposit'),
                     '\$${(client.deposit ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Withdraw',
+                    TranslationUtils.tr('dashboard_withdraw'),
                     '\$${(client.withdraw ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Rebate',
+                    TranslationUtils.tr('ib_clients_screen_rebate'),
                     '\$${(client.rebate ?? 0.0).toStringAsFixed(2)}',
                   ),
                   if (client.lots != null)
-                    _buildDetailRow('Lots', client.lots!.toStringAsFixed(2)),
+                    _buildDetailRow(TranslationUtils.tr('general_lots'), client.lots!.toStringAsFixed(2)),
                   if (client.equity != null)
                     _buildDetailRow(
-                      'Equity',
+                      TranslationUtils.tr('dashboard_equity'),
                       '\$${client.equity!.toStringAsFixed(2)}',
                     ),
                 ],
@@ -992,7 +993,7 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              '${subIB.totalSubIBs ?? 0} sub-IBs',
+                              TranslationUtils.trArgs('ib_clients_screen_sub_ibs', {'total_sub_i_bs': '${subIB.totalSubIBs ?? 0}'}),
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 color: AppColors.textGrey,
@@ -1039,18 +1040,18 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
               child: Column(
                 children: [
                   _buildDetailRow(
-                    'Total Clients',
+                    TranslationUtils.tr('ib_dashboard_new_screen_total_clients'),
                     '${subIB.totalClients ?? 0}',
                   ),
                   _buildDetailRow(
-                    'Total Deposit',
+                    TranslationUtils.tr('ib_clients_screen_total_deposit'),
                     '\$${(subIB.totalDeposit ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Total Rebate',
+                    TranslationUtils.tr('ib_clients_screen_total_rebate'),
                     '\$${(subIB.totalRebate ?? 0.0).toStringAsFixed(2)}',
                   ),
-                  _buildDetailRow('Total Sub-IBs', '${subIB.totalSubIBs ?? 0}'),
+                  _buildDetailRow(TranslationUtils.tr('ib_clients_screen_total_sub_ibs'), '${subIB.totalSubIBs ?? 0}'),
                 ],
               ),
             ),
@@ -1175,13 +1176,13 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
               ),
               child: Column(
                 children: [
-                  _buildDetailRow('Client Email', trade.clientEmail ?? 'N/A'),
-                  _buildDetailRow('MT5 Account', trade.mt5Account ?? 'N/A'),
-                  _buildDetailRow('Symbol', trade.symbol ?? 'N/A'),
-                  _buildDetailRow('Type', trade.type ?? 'N/A'),
-                  _buildDetailRow('Volume', trade.volume?.toString() ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('ib_clients_screen_client_email'), trade.clientEmail ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('ib_clients_screen_mt5_account'), trade.mt5Account ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('ibm_symbol'), trade.symbol ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('common_type'), trade.type ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('trading_order_volume'), trade.volume?.toString() ?? 'N/A'),
                   _buildDetailRow(
-                    'Profit',
+                    TranslationUtils.tr('dashboard_profit'),
                     '\$${trade.profit?.toStringAsFixed(2) ?? '0.00'}',
                   ),
                 ],

@@ -14,7 +14,7 @@ class NotificationsScreen extends GetView<NotificationController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Notifications', style: AppTextStyles.screenTitle),
+        title: Text(TranslationUtils.tr('more_notifications'), style: AppTextStyles.screenTitle),
         centerTitle: true,
         backgroundColor: AppColors.background,
         elevation: 0,
@@ -56,7 +56,7 @@ class NotificationsScreen extends GetView<NotificationController> {
         if (controller.notifications.isEmpty) {
           return Center(
             child: Text(
-              'No notifications found',
+              TranslationUtils.tr('notifications_screen_no_notifications_found'),
               style: AppTextStyles.bodyText.copyWith(
                 color: AppColors.textSecondary,
                 fontSize: 16.sp,
@@ -118,7 +118,7 @@ class NotificationsScreen extends GetView<NotificationController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            item.title ?? item.type ?? 'Notification',
+                            item.title ?? item.type ?? TranslationUtils.tr('settings_tab_notification'),
                             style: AppTextStyles.cardSubtitle.copyWith(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w600,

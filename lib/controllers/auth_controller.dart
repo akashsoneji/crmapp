@@ -34,6 +34,7 @@ import 'package:crm_app/services/google_otp_service.dart';
 import 'package:crm_app/controllers/tenax_broker_selection_controller.dart';
 import 'package:crm_app/services/stream_websocket_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class AuthController extends GetxController {
   // Re-attach the single-stream websocket (pippro/pipze) to the CURRENT
   // AccountController after it has been (re-)registered. No-op for flavors
@@ -554,8 +555,8 @@ class AuthController extends GetxController {
         // _registerData.value = response.data;
 
         CustomToastService.showSuccess(
-          message: 'Registration initiated successfully',
-          title: 'Success',
+          message: TranslationUtils.tr('auth_controller_registration_initiated_successfully'),
+          title: TranslationUtils.tr('create_account_success'),
         );
 
         return true; // Return success for OTP flow
@@ -567,7 +568,7 @@ class AuthController extends GetxController {
         // Show error toast with validation details
         CustomToastService.showError(
           message: errorMessage,
-          title: 'Validation Error',
+          title: TranslationUtils.tr('kyc_bank_screen_validation_error'),
         );
 
         return false;
@@ -781,13 +782,13 @@ class AuthController extends GetxController {
           );
 
           CustomToastService.showSuccess(
-            message: 'Registration completed successfully',
-            title: 'Success',
+            message: TranslationUtils.tr('auth_controller_registration_completed_successfully'),
+            title: TranslationUtils.tr('create_account_success'),
           );
         } else {
           CustomToastService.showError(
-            message: 'Invalid response structure from server',
-            title: 'Error',
+            message: TranslationUtils.tr('auth_controller_invalid_response_structure_from_server'),
+            title: TranslationUtils.tr('create_account_error'),
           );
 
           return false;
@@ -799,7 +800,7 @@ class AuthController extends GetxController {
 
         CustomToastService.showError(
           message: errorMessage,
-          title: 'Validation Error',
+          title: TranslationUtils.tr('kyc_bank_screen_validation_error'),
         );
         return false;
       }
@@ -828,7 +829,7 @@ class AuthController extends GetxController {
 
         CustomToastService.showSuccess(
           message: _otpSentMessage.value,
-          title: 'Success',
+          title: TranslationUtils.tr('create_account_success'),
         );
 
         return true;
@@ -978,8 +979,8 @@ class AuthController extends GetxController {
 
       if (response.success && response.data != null) {
         CustomToastService.showSuccess(
-          message: 'Password reset successfully',
-          title: 'Success',
+          message: TranslationUtils.tr('auth_controller_password_reset_successfully'),
+          title: TranslationUtils.tr('create_account_success'),
         );
 
         // Navigate to login screen
@@ -1371,16 +1372,16 @@ class AuthController extends GetxController {
         print('AuthController: Delete account failed - ${response.message}');
         // Show error toast before navigation
         CustomToastService.showError(
-          title: 'Error',
-          message: response.message ?? 'Something went wrong',
+          title: TranslationUtils.tr('create_account_error'),
+          message: response.message ?? TranslationUtils.tr('general_something_went_wrong'),
         );
       }
     } catch (e) {
       // Don't show error UI after navigation - just log it
       print('AuthController: Delete account error: $e');
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to delete account',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('auth_controller_failed_to_delete_account'),
       );
     } finally {
       _setLoading(false);
@@ -1540,7 +1541,7 @@ class AuthController extends GetxController {
           if (Get.isRegistered<AppNotificationController>()) {
             Get.find<AppNotificationController>().showError(
               message: error,
-              title: 'Error',
+              title: TranslationUtils.tr('create_account_error'),
             );
             print('🔴 Fallback: AppNotificationController called successfully');
           }
@@ -1579,14 +1580,14 @@ class AuthController extends GetxController {
         return profileData;
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to load profile',
+          message: response.message ?? TranslationUtils.tr('auth_controller_failed_to_load_profile'),
         );
         return null;
       }
     } catch (e, t) {
       print('AuthController: Error getting profile: $e');
       print('AuthController: Error getting profile: $t');
-      CustomToastService.showError(message: 'Failed to load profile: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('auth_controller_failed_to_load_profile_2', {'e': '$e'}));
       return null;
     } finally {
       _isLoading.value = false;
@@ -1679,7 +1680,7 @@ class AuthController extends GetxController {
       if (response.success) {
         // Show success toast
         CustomToastService.showSuccess(
-          message: response.message ?? 'Profile updated successfully!',
+          message: response.message ?? TranslationUtils.tr('auth_controller_profile_updated_successfully'),
         );
 
         // Navigate to next page
@@ -1687,12 +1688,12 @@ class AuthController extends GetxController {
       } else {
         // Show error toast
         CustomToastService.showError(
-          message: response.message ?? 'Failed to update profile',
+          message: response.message ?? TranslationUtils.tr('auth_controller_failed_to_update_profile'),
         );
       }
     } catch (e) {
       print('AuthController: Error updating profile: $e');
-      CustomToastService.showError(message: 'Failed to update profile: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('auth_controller_failed_to_update_profile_2', {'e': '$e'}));
     } finally {
       _isLoading.value = false;
     }
@@ -1715,7 +1716,7 @@ class AuthController extends GetxController {
       final status = responseData['status'];
       final message = responseData['message'] ?? 'Something went wrong';
       if (status == true) {
-        CustomToastService.showSuccess(message: message, title: 'Success');
+        CustomToastService.showSuccess(message: message, title: TranslationUtils.tr('create_account_success'));
 
         // Go back to previous screen
         Get.toNamed(AppPages.LOGIN);
@@ -1742,7 +1743,7 @@ class AuthController extends GetxController {
 
       if (response.success && response.data != null) {
         final message = response.data?['message'] ?? 'OTP sent to your email.';
-        CustomToastService.showSuccess(message: message, title: 'Success');
+        CustomToastService.showSuccess(message: message, title: TranslationUtils.tr('create_account_success'));
 
         // Navigate to verify code screen with email
         Get.toNamed(AppPages.VERIFY_CODE, arguments: email);
@@ -1753,7 +1754,7 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       _setError('Request OTP error: $e');
-      CustomToastService.showError(message: 'Failed to send OTP: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {'e': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1774,7 +1775,7 @@ class AuthController extends GetxController {
 
       if (response.success && response.data != null) {
         final message = response.data?['message'] ?? 'OTP verified.';
-        CustomToastService.showSuccess(message: message, title: 'Success');
+        CustomToastService.showSuccess(message: message, title: TranslationUtils.tr('create_account_success'));
 
         // Navigate to create new password screen with email and otp
         Get.toNamed(
@@ -1788,7 +1789,7 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       _setError('Verify OTP error: $e');
-      CustomToastService.showError(message: 'OTP verification failed: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('create_account_screen_otp_verification_failed', {'e': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1814,7 +1815,7 @@ class AuthController extends GetxController {
       if (response.success && response.data != null) {
         final message =
             response.data?['message'] ?? 'Password reset successfully';
-        CustomToastService.showSuccess(message: message, title: 'Success');
+        CustomToastService.showSuccess(message: message, title: TranslationUtils.tr('create_account_success'));
 
         // Navigate to login screen
         Get.offAllNamed(AppPages.LOGIN);
@@ -1825,7 +1826,7 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       _setError('Reset password error: $e');
-      CustomToastService.showError(message: 'Password reset failed: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('auth_controller_password_reset_failed', {'e': '$e'}));
     } finally {
       _setLoading(false);
     }

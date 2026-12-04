@@ -109,7 +109,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
         backgroundColor: AppColors.tradeBackgroundCenterColor,
         elevation: 0,
         title: Text(
-          'IB Dashboard',
+          TranslationUtils.tr('more_dashboard'),
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -133,7 +133,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
         if (ibController.isLoading.value) {
           return Center(
             child: CommonLoadingWidget(
-              message: 'Loading dashboard...',
+              message: TranslationUtils.tr('ib_dashboard_new_screen_loading_dashboard'),
               size: 50.0,
               color: AppColors.primary,
             ),
@@ -165,14 +165,14 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
                     ),
                     SizedBox(height: 20.h),
                     _buildSectionHeader(
-                      title: 'Commission Summary',
+                      title: TranslationUtils.tr('ib_dashboard_new_screen_commission_summary'),
                       trailing: _buildPeriodDropdown(),
                     ),
                     SizedBox(height: 12.h),
                     _buildCommissionGrid(),
                     SizedBox(height: 16.h),
                     _buildSectionHeader(
-                      title: 'Overview',
+                      title: TranslationUtils.tr('portfolio_overview'),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -290,7 +290,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'My Reference Links',
+                TranslationUtils.tr('ib_dashboard_new_screen_my_reference_links'),
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w400,
@@ -355,7 +355,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
                             ),
                             SizedBox(width: 3.w),
                             Text(
-                              'Share Link',
+                              TranslationUtils.tr('invite_friend_screen_share_link'),
                               style: TextStyle(
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w400,
@@ -424,7 +424,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
       children: [
         Expanded(
           child: _buildCommissionTile(
-            label: 'My Commission',
+            label: TranslationUtils.tr('ibm_my_commission'),
             amount: myCommission,
             isPrimary: true,
           ),
@@ -432,7 +432,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
         SizedBox(width: 12.w),
         Expanded(
           child: _buildCommissionTile(
-            label: 'Sub-IB Commission',
+            label: TranslationUtils.tr('ib_dashboard_new_screen_sub_ib_commission'),
             amount: subIbCommission,
             isPrimary: false,
           ),
@@ -510,7 +510,7 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
     // 3×3 grid — order matches reference UI (left → right, top → bottom).
     return [
       _buildStatTile(
-        title: 'Total Clients',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_total_clients'),
         value: (stats.totalClients ?? 0).toString(),
         onTap:
             widget.onNavigateToTab != null
@@ -518,36 +518,36 @@ class _IbDashboardNewScreenState extends State<IbDashboardNewScreen> {
                 : null,
       ),
       _buildStatTile(
-        title: 'Total Lot',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_total_lot'),
         value: (stats.totalLots ?? 0).toStringAsFixed(2),
       ),
       _buildStatTile(
-        title: 'Total Rebate',
+        title: TranslationUtils.tr('ib_clients_screen_total_rebate'),
         value: '\$${totalRebate.toStringAsFixed(2)}',
       ),
       _buildStatTile(
-        title: 'Rebate Withdrawal',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_rebate_withdrawal'),
         value: '\$${(stats.ibWithdrawalRebate ?? 0).toStringAsFixed(2)}',
       ),
       _buildStatTile(
-        title: 'Available Rebate',
+        title: TranslationUtils.tr('ib_clients_screen_available_rebate'),
         value: '\$${availableRebate.toStringAsFixed(2)}',
         highlight: true,
       ),
       _buildStatTile(
-        title: 'Total Equity',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_total_equity'),
         value: '\$${(stats.totalEquity ?? 0).toStringAsFixed(2)}',
       ),
       _buildStatTile(
-        title: 'Total Deposit',
+        title: TranslationUtils.tr('ib_clients_screen_total_deposit'),
         value: '\$${(stats.totalDeposited ?? 0).toStringAsFixed(2)}',
       ),
       _buildStatTile(
-        title: 'Total Withdrawal',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_total_withdrawal'),
         value: '\$${(stats.totalWithdrawal ?? 0).toStringAsFixed(2)}',
       ),
       _buildStatTile(
-        title: 'Pending Request',
+        title: TranslationUtils.tr('ib_dashboard_new_screen_pending_request'),
         value: (stats.ibPendingRequests ?? 0).toString(),
         onTap:
             widget.onNavigateToTab != null && !isTraditional

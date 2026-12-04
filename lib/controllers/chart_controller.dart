@@ -77,6 +77,7 @@ import '../services/api_service.dart';
 import '../services/secure_storage_service.dart';
 import '../services/audio_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class ChartController extends GetxController {
   // ==================== OBSERVABLE STATES ====================
   final _isLoading = false.obs;
@@ -246,7 +247,7 @@ class ChartController extends GetxController {
 
       final token = await SecureStorageService.getAuthToken();
       if (token == null || token.isEmpty) {
-        errorMessage.value = 'Authentication token not found';
+        errorMessage.value = TranslationUtils.tr('chart_controller_authentication_token_not_found');
         isLoadingMT5Accounts.value = false;
         return {'success': false, 'error': 'Authentication token not found'};
       }
@@ -364,7 +365,7 @@ class ChartController extends GetxController {
         return {'success': false, 'error': errorMessage.value};
       }
     } catch (e) {
-      errorMessage.value = 'Error placing trade: $e';
+      errorMessage.value = TranslationUtils.trArgs('chart_controller_error_placing_trade', {'e': '$e'});
       print('❌ ChartController: Error placing trade: $e');
       return {'success': false, 'error': errorMessage.value};
     } finally {

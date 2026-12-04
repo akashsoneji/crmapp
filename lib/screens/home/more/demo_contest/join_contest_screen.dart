@@ -150,7 +150,7 @@ class _ContestList extends StatelessWidget {
                 );
               } else if (!c.acceptingEntries) {
                 CustomToastService.showInfo(
-                  message: 'This contest has ended.',
+                  message: TranslationUtils.tr('join_contest_screen_this_contest_has_ended'),
                 );
               } else {
                 Get.toNamed(

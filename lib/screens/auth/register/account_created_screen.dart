@@ -119,7 +119,7 @@ class AccountCreatedScreen extends StatelessWidget {
       children: [
         Text(
           // "${languageService.tr("onboarding_welcome")} ${FlavorConfig.appNameDisplay}",
-          "Welcome to ${FlavorConfig.appNameDisplay}",
+          TranslationUtils.trArgs('account_created_screen_welcome_to', {'app_name_display': '${FlavorConfig.appNameDisplay}'}),
           style: AppTextStyles.heading.copyWith(
             fontSize: 28.sp,
             fontWeight: FontWeight.w700,
@@ -183,7 +183,7 @@ class AccountCreatedScreen extends StatelessWidget {
               ),
               elevation: 0,
             ),
-            child: Text("Create Trading Account", style: AppTextStyles.button),
+            child: Text(TranslationUtils.tr('account_created_screen_create_trading_account'), style: AppTextStyles.button),
           ),
         ),
         SizedBox(height: 12.h),

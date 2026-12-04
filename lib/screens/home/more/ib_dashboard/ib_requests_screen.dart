@@ -10,6 +10,7 @@ import 'package:crm_app/controllers/ib_controller.dart';
 import 'package:crm_app/models/ib_models.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IBRequestsScreen extends StatefulWidget {
   const IBRequestsScreen({super.key});
 
@@ -101,7 +102,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
         backgroundColor: AppColors.tradeBackgroundCenterColor,
         elevation: 0,
         title: Text(
-          'IB Requests',
+          TranslationUtils.tr('ib_requests_screen_ib_requests'),
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -125,7 +126,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                 controller.ibApprovalRequests.isEmpty) {
               return Center(
                 child: CommonLoadingWidget(
-                  message: 'Loading requests...',
+                  message: TranslationUtils.tr('ib_requests_screen_loading_requests'),
                   size: 50.0,
                   color: AppColors.primary,
                 ),
@@ -234,7 +235,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
               ),
               SizedBox(height: 20.h),
               Text(
-                'No requests found',
+                TranslationUtils.tr('ib_requests_screen_no_requests_found'),
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w400,
@@ -243,7 +244,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
               ),
               SizedBox(height: 8.h),
               Text(
-                'There are no $_selectedStatus requests at the moment',
+                TranslationUtils.trArgs('ib_requests_screen_there_are_no_requests_at_the', {'selected_status': '$_selectedStatus'}),
                 style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
                 textAlign: TextAlign.center,
               ),
@@ -399,7 +400,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                 _buildInfoGrid([
                   _buildInfoItem(
                     Icons.assignment_outlined,
-                    'Plan',
+                    TranslationUtils.tr('my_copies_card_plan'),
                     assignedPlan,
                   ),
                 ]),
@@ -430,7 +431,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                   color: AppColors.whiteColor,
                 ),
                 label: Text(
-                  'Change Plan',
+                  TranslationUtils.tr('pmam_manager_detail_screen_change_plan'),
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w400,
@@ -538,7 +539,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Assign Plan',
+                          TranslationUtils.tr('ib_requests_screen_assign_plan'),
                           style: TextStyle(
                             fontSize: 20.sp,
                             fontWeight: FontWeight.w400,
@@ -568,7 +569,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Standard Group',
+                        TranslationUtils.tr('ib_requests_screen_standard_group'),
                         style: TextStyle(
                           color: AppColors.whiteColor,
                           fontWeight: FontWeight.w400,
@@ -614,7 +615,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                           child: DropdownButton<CommissionGroup>(
                             isExpanded: true,
                             value: selectedGroup,
-                            hint: const Text('Select Group'),
+                            hint:  Text(TranslationUtils.tr('ib_requests_screen_select_group')),
                             items:
                                 ibController.commissionGroups.map((group) {
                                   return DropdownMenuItem(
@@ -640,7 +641,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                       controller: reasonController,
                       maxLines: 4,
                       decoration: InputDecoration(
-                        hintText: 'Please provide a reason...',
+                        hintText: TranslationUtils.tr('ib_requests_screen_please_provide_a_reason'),
                         hintStyle: TextStyle(color: AppColors.textGrey),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
@@ -657,14 +658,14 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                       children: [
                         OutlinedButton(
                           onPressed: Get.back,
-                          child: const Text('Close'),
+                          child:  Text(TranslationUtils.tr('navigation_close')),
                         ),
                         ElevatedButton(
                           onPressed: () async {
                             if (selectedGroup == null ||
                                 reasonController.text.trim().isEmpty) {
                               CustomToastService.showError(
-                                message: 'Fill all required fields',
+                                message: TranslationUtils.tr('ib_requests_screen_fill_all_required_fields'),
                               );
                               return;
                             }
@@ -685,7 +686,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                               _loadApprovalRequests();
                             }
                           },
-                          child: Text('Submit', style: AppTextStyles.textButton.copyWith(color: AppColors.whiteColor)),
+                          child: Text(TranslationUtils.tr('common_submit'), style: AppTextStyles.textButton.copyWith(color: AppColors.whiteColor)),
                         ),
                       ],
                     ),

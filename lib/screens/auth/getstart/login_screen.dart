@@ -361,7 +361,7 @@ class _LoginScreenState extends State<LoginScreen> {
               leading: IconButton(
                 icon: const Icon(Icons.home_outlined),
                 color: AppColors.textPrimary,
-                tooltip: 'Back to home',
+                tooltip: TranslationUtils.tr('get_started_screen_back_to_home'),
                 onPressed: _restoreSessionAndExit,
               ),
             )

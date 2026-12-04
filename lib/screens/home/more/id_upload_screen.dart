@@ -21,7 +21,7 @@ class IdUploadScreen extends StatelessWidget {
           onPressed: () => Get.back(closeOverlays: true),
         ),
         title: Text(
-          'ID/Aadhar card',
+          TranslationUtils.tr('id_upload_screen_id_aadhar_card'),
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 18,
@@ -36,7 +36,7 @@ class IdUploadScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'The document you are providing must be valid at least 30 days and contain all of the following details:',
+              TranslationUtils.tr('id_upload_screen_the_document_you_are_providing_must'),
               style: TextStyle(
                 fontSize: 14,
                 color: AppColors.textGrey,
@@ -71,7 +71,7 @@ class IdUploadScreen extends StatelessWidget {
             _buildGuideline(
               icon: Icons.check_circle,
               text:
-                  'Upload a colourful full-size (4 sides visible) photo of the document',
+                  TranslationUtils.tr('id_upload_screen_upload_a_colourful_full_size_4'),
               isPositive: true,
             ),
 
@@ -80,7 +80,7 @@ class IdUploadScreen extends StatelessWidget {
             _buildGuideline(
               icon: Icons.cancel,
               text:
-                  'Do not upload selfies, screenshots and do not modify the images in graphic editors.',
+                  TranslationUtils.tr('id_upload_screen_do_not_upload_selfies_screenshots_and'),
               isPositive: false,
             ),
 
@@ -99,7 +99,7 @@ class IdUploadScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 16),
                 ),
                 child: Text(
-                  'Submit Request',
+                  TranslationUtils.tr('id_upload_screen_submit_request'),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

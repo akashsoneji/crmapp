@@ -4,6 +4,7 @@ import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/widgets/home/sheets/sheet_scaffold_new.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// One tab of [PositionsTabSwitcher]; [count] is hidden when null.
 class PositionsTabData {
   const PositionsTabData({required this.label, this.count});
@@ -633,7 +634,7 @@ class PositionsSheetHeader extends StatelessWidget {
               if (close != null)
                 SheetIconButtonNew(
                   icon: Icons.close_rounded,
-                  tooltip: 'Close',
+                  tooltip: TranslationUtils.tr('navigation_close'),
                   onPressed: close,
                 )
               else

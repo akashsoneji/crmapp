@@ -7,6 +7,7 @@ import 'package:crm_app/constants/text_styles.dart';
 
 import '../routes/app_pages.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class KycScaffold extends StatelessWidget {
   final Widget body;
   final String? title;
@@ -27,7 +28,7 @@ class KycScaffold extends StatelessWidget {
           elevation: 0,
           automaticallyImplyLeading: false, // No back arrow
           title: Text(
-            title ?? 'Verify your account',
+            title ?? TranslationUtils.tr('verify_your_account'),
             style: AppTextStyles.heading,
           ),
           centerTitle: false,
@@ -97,11 +98,11 @@ class KycScaffold extends StatelessWidget {
                 color: AppColors.primary,
               ),
               SizedBox(height: 20.h, width: 20.w),
-              Text('Verify Later?', style: AppTextStyles.black16600),
+              Text(TranslationUtils.tr('kyc_scaffold_verify_later'), style: AppTextStyles.black16600),
             ],
           ),
           content: Text(
-            'You can continue later, but you won\'t get all benefits until verification is complete',
+            TranslationUtils.tr('kyc_scaffold_you_can_continue_later_but_you'),
             style: AppTextStyles.grey14400h57,
             textAlign: TextAlign.center,
           ),
@@ -127,7 +128,7 @@ class KycScaffold extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 12.h),
                     ),
                     child: Text(
-                      'Verify\nLater',
+                      TranslationUtils.tr('kyc_scaffold_verify_later_2'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w600,
@@ -150,7 +151,7 @@ class KycScaffold extends StatelessWidget {
                     ),
                     child: Text(
                       textAlign: TextAlign.center,
-                      'Continue Verification',
+                      TranslationUtils.tr('kyc_scaffold_continue_verification'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w600,

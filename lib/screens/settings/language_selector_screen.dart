@@ -112,7 +112,7 @@ class _LanguageSelectorScreenState extends State<LanguageSelectorScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'RTL (Right-to-Left) layout is enabled for this language. The interface will automatically adjust for better readability.',
+                              TranslationUtils.tr('language_selector_screen_rtl_right_to_left_layout_is'),
                               style: AppTextStyles.subheading.copyWith(
                                 color: AppColors.primary,
                               ),
@@ -222,7 +222,7 @@ class _LanguageSelectorScreenState extends State<LanguageSelectorScreen> {
                       ),
                       if (isRTL)
                         Text(
-                          'RTL Layout',
+                          TranslationUtils.tr('rtl_wrapper_rtl'),
                           style: AppTextStyles.subheading.copyWith(
                             color: AppColors.textSecondary,
                           ),
@@ -303,8 +303,8 @@ class _LanguageSelectorScreenState extends State<LanguageSelectorScreen> {
       // Show success message
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showSuccess(
-          message: 'Language changed successfully',
-          title: 'Success',
+          message: TranslationUtils.tr('language_selector_screen_language_changed_successfully'),
+          title: TranslationUtils.tr('create_account_success'),
         );
       }
 
@@ -317,8 +317,8 @@ class _LanguageSelectorScreenState extends State<LanguageSelectorScreen> {
       // Show error message
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to change language: $e',
-          title: 'Error',
+          message: TranslationUtils.trArgs('language_selector_screen_failed_to_change_language', {'e': '$e'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -378,7 +378,7 @@ class LanguageInfoWidget extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(
-            languageInfo['isRTL'] ? 'RTL Layout' : 'LTR Layout',
+            languageInfo['isRTL'] ? TranslationUtils.tr('rtl_wrapper_rtl') : TranslationUtils.tr('rtl_wrapper_ltr'),
             style: AppTextStyles.input.copyWith(color: AppColors.textSecondary),
           ),
         ],

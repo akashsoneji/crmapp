@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../controllers/chart_controller.dart';
 import '../controllers/app_notification_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class SoundTestWidget extends StatelessWidget {
   const SoundTestWidget({Key? key}) : super(key: key);
 
@@ -11,7 +12,7 @@ class SoundTestWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sound Test'),
+        title:  Text(TranslationUtils.tr('sound_test_widget_sound_test')),
         backgroundColor: AppColors.blue,
       ),
       body: Padding(
@@ -19,8 +20,8 @@ class SoundTestWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Test Audio Playback',
+             Text(
+              TranslationUtils.tr('sound_test_widget_test_audio_playback'),
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 30),
@@ -35,14 +36,14 @@ class SoundTestWidget extends StatelessWidget {
                   // Show success message
                   if (Get.isRegistered<AppNotificationController>()) {
                     Get.find<AppNotificationController>().showSuccess(
-                      message: 'No Money Sound Test Completed',
+                      message: TranslationUtils.tr('sound_test_widget_no_money_sound_test_completed'),
                     );
                   }
                 } catch (e) {
                   // Show error message
                   if (Get.isRegistered<AppNotificationController>()) {
                     Get.find<AppNotificationController>().showError(
-                      message: 'Error: $e',
+                      message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}),
                     );
                   }
                 }
@@ -55,7 +56,7 @@ class SoundTestWidget extends StatelessWidget {
                 ),
               ),
               child:   Text(
-                'Test No Money Sound',
+                TranslationUtils.tr('sound_test_widget_test_no_money_sound'),
                 style: TextStyle(fontSize: 18, color: AppColors.whiteColor),
               ),
             ),
@@ -63,25 +64,25 @@ class SoundTestWidget extends StatelessWidget {
             const SizedBox(height: 20),
 
             // Instructions
-            const Card(
+             Card(
               child: Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Instructions:',
+                      TranslationUtils.tr('sound_test_widget_instructions'),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                     SizedBox(height: 8),
-                    Text('1. Make sure your device volume is turned up'),
-                    Text('2. Click the button above to test the sound'),
-                    Text('3. Check the console logs for debug information'),
+                    Text(TranslationUtils.tr('sound_test_widget_1_make_sure_your_device_volume')),
+                    Text(TranslationUtils.tr('sound_test_widget_2_click_the_button_above_to')),
+                    Text(TranslationUtils.tr('sound_test_widget_3_check_the_console_logs_for')),
                     Text(
-                      '4. The sound should play when you get "Not enough money" error',
+                      TranslationUtils.tr('sound_test_widget_4_the_sound_should_play_when'),
                     ),
                   ],
                 ),

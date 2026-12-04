@@ -24,6 +24,7 @@ import 'package:crm_app/widgets/pending_order/pending_order_widgets_new.dart';
 import 'pending_order_content.dart';
 import 'dart:async';
 
+import 'package:crm_app/services/language_service.dart';
 class PendingOrderScreen extends StatefulWidget {
   final String? symbol;
   final Function(int?)?
@@ -208,8 +209,8 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
       final activeAccount = accountController.activeMT5Account;
       if (activeAccount == null) {
         CustomToastService.showError(
-          title: 'Error',
-          message: 'No active account found',
+          title: TranslationUtils.tr('create_account_error'),
+          message: TranslationUtils.tr('chart_no_active_account'),
         );
         return;
       }
@@ -404,17 +405,17 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
         return;
       } else {
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
               tradingController.errorMessage.isNotEmpty
                   ? tradingController.errorMessage
-                  : 'Failed to place order',
+                  : TranslationUtils.tr('chart_order_place_failed'),
         );
       }
     } catch (e) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to place order: $e',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('chart_screen_failed_to_place_order', {'e': '$e'}),
       );
     } finally {
       // Always re-enable button after order placement completes
@@ -665,7 +666,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
                       ),
                     ),
                     Text(
-                      'Pending order · $orderType',
+                      TranslationUtils.trArgs('pending_order_screen_pending_order', {'order_type': '$orderType'}),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.label.copyWith(
@@ -680,7 +681,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Close',
+            tooltip: TranslationUtils.tr('navigation_close'),
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(
               Icons.close_rounded,
@@ -775,7 +776,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Pending Order',
+                            TranslationUtils.tr('pending_order_screen_pending_order_2'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.heading.copyWith(
@@ -853,7 +854,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
           Column(
             children: [
               Text(
-                'Bid',
+                TranslationUtils.tr('close_position_screen_bid'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -879,7 +880,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
           Column(
             children: [
               Text(
-                'Ask',
+                TranslationUtils.tr('close_position_screen_ask'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -923,7 +924,7 @@ class _PendingOrderScreenState extends State<PendingOrderScreen> {
                 border: Border.all(color: AppColors.border),
               ),
               child: AppSwitchTile(
-                title: 'Chart',
+                title: TranslationUtils.tr('chart_title'),
                 value: showChart,
                 onChanged: (value) {
                   setState(() {

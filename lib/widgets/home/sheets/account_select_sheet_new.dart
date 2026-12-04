@@ -10,6 +10,7 @@ import 'package:crm_app/models/mt5_account.dart';
 import 'package:crm_app/utils/currency_format.dart';
 import 'package:crm_app/widgets/home/sheets/sheet_scaffold_new.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// tenaxnew "Select Account" sheet: same accounts, ACTIVE marker, ID and
 /// balance as the old sheet; tapping a card switches the account.
 class AccountSelectSheetNew extends GetView<AccountSelectSheetController> {
@@ -39,7 +40,7 @@ class AccountSelectSheetNew extends GetView<AccountSelectSheetController> {
   Widget build(BuildContext context) {
     final maxListHeight = MediaQuery.sizeOf(context).height * 0.65;
     return SheetScaffoldNew(
-      title: 'Select Account',
+      title: TranslationUtils.tr('create_account_select_account'),
       trailing: SheetIconButtonNew(
         icon: Icons.close_rounded,
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
@@ -156,7 +157,7 @@ class AccountCardNew extends StatelessWidget {
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        'ID: ${account.metaAccountNumber}',
+                        TranslationUtils.trArgs('account_header_widget_id', {'meta_account_number': '${account.metaAccountNumber}'}),
                         style: AppTextStyles.label.copyWith(
                           fontSize: 12.sp,
                           color: AppColors.sheetTextMuted,

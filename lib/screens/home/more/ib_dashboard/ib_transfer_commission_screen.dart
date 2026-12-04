@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IbTransferCommissionScreen extends StatefulWidget {
   const IbTransferCommissionScreen({super.key});
 
@@ -55,7 +56,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
         elevation: 0,
         leading: const SizedBox.shrink(),
         title: Text(
-          'Transfer Commission',
+          TranslationUtils.tr('ib_transfer_commission_screen_transfer_commission'),
           style: AppTextStyles.screenTitle,
         ),
         centerTitle: true,
@@ -100,7 +101,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                               ),
                               SizedBox(height: 16.h),
                               Text(
-                                'No transfer history found',
+                                TranslationUtils.tr('ib_transfer_commission_screen_no_transfer_history_found'),
                                 style: TextStyle(
                                   color: AppColors.textSecondary,
                                   fontSize: 16.sp,
@@ -139,7 +140,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                               ? CircularProgressIndicator(color: AppColors.primary)
                               : !_controller.hasMoreHistory.value && _controller.historyData.isNotEmpty
                                   ? Text(
-                                      'No more history to show',
+                                      TranslationUtils.tr('ib_transfer_commission_screen_no_more_history_to_show'),
                                       style: TextStyle(
                                         color: AppColors.textSecondary,
                                         fontSize: 11.sp,
@@ -212,7 +213,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'TRANSFER COMMISSION',
+                        TranslationUtils.tr('ib_transfer_commission_screen_transfer_commission_2'),
                         style: TextStyle(
                           color: Colors.white.withOpacity(0.7),
                           fontSize: 12.sp,
@@ -244,7 +245,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                   Obx(() {
                     final data = _controller.initData.value;
                     return Text(
-                      'Min Transfer: \$${data?.minAmount?.toStringAsFixed(2) ?? "0.00"}',
+                      TranslationUtils.trArgs('ib_transfer_commission_screen_min_transfer', {'min_amount': '${data?.minAmount?.toStringAsFixed(2) ?? "0.00"}'}),
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.7),
                         fontSize: 12.sp,
@@ -388,7 +389,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                                       ),
                                       SizedBox(height: 16.h),
                                       Text(
-                                        'Cancel Transfer',
+                                        TranslationUtils.tr('ib_transfer_commission_screen_cancel_transfer'),
                                         style: TextStyle(
                                           color: AppColors.textPrimary,
                                           fontSize: 20.sp,
@@ -397,7 +398,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                                       ),
                                       SizedBox(height: 12.h),
                                       Text(
-                                        'Are you sure you want to cancel this transfer request? This action cannot be undone.',
+                                        TranslationUtils.tr('ib_transfer_commission_screen_are_you_sure_you_want_to'),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                           color: AppColors.textSecondary,
@@ -417,7 +418,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                                                 ),
                                               ),
                                               child: Text(
-                                                'No, Keep It',
+                                                TranslationUtils.tr('ib_transfer_commission_screen_no_keep_it'),
                                                 style: TextStyle(
                                                   color: AppColors.textGrey,
                                                   fontSize: 15.sp,
@@ -442,7 +443,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                                                 ),
                                               ),
                                               child: Text(
-                                                'Yes, Cancel',
+                                                TranslationUtils.tr('ib_transfer_commission_screen_yes_cancel'),
                                                 style: TextStyle(
                                                   color: Colors.white,
                                                   fontSize: 15.sp,
@@ -465,7 +466,7 @@ class _IbTransferCommissionScreenState extends State<IbTransferCommissionScreen>
                               color: Colors.red.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(4.r),
                             ),
-                            child: Text('Cancel', style: TextStyle(color: Colors.red, fontSize: 10.sp, fontWeight: FontWeight.bold)),
+                            child: Text(TranslationUtils.tr('ticket_cancel'), style: TextStyle(color: Colors.red, fontSize: 10.sp, fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],

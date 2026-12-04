@@ -1009,7 +1009,7 @@ class _IbmPromotionScreenState extends State<IbmPromotionScreen> {
                                         isSubmitting = false;
                                       });
                                       CustomToastService.showError(
-                                        message: 'Error: $e',
+                                        message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}),
                                       );
                                     }
                                   },
@@ -1123,7 +1123,7 @@ class _IbmPromotionScreenState extends State<IbmPromotionScreen> {
                                 Text(
                                   referenceNo.isNotEmpty
                                       ? referenceNo
-                                      : 'INDP-644',
+                                      : TranslationUtils.tr('ibm_promotion_screen_indp_644'),
                                   style: TextStyle(
                                     fontSize: 18.sp,
                                     fontWeight: FontWeight.w800,

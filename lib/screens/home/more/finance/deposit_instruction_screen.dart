@@ -104,9 +104,9 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
       titleString = widget.object['display_name']?.toString() ??
           TranslationUtils.tr('general_deposit');
     } else if (widget.object['type'].toString().toLowerCase() == 'bank') {
-      titleString = 'Bank Transfer';
+      titleString = TranslationUtils.tr('deposit_instruction_screen_bank_transfer');
     } else if (widget.object['type'].toString().toLowerCase() == 'local') {
-      titleString = 'Local Transfer';
+      titleString = TranslationUtils.tr('deposit_instruction_screen_local_transfer');
     } else if (widget.object['type'].toString().toLowerCase() == 'crypto') {
       titleString = widget.object['title']?.toString() ?? 'Crypto';
     } else {
@@ -456,8 +456,8 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 borderRadius: BorderRadius.zero,
                 side: BorderSide.none,
               ),
-              title: const Text(
-                'Instruction',
+              title:  Text(
+                TranslationUtils.tr('deposit_instruction_screen_instruction'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               childrenPadding: const EdgeInsets.all(16),
@@ -500,7 +500,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           // Bank Name
           if (bankDetail?['bank_name'] != null &&
               bankDetail!['bank_name'].toString().isNotEmpty) ...[
-            _buildBankDetailRow('Bank Name', bankDetail!['bank_name']),
+            _buildBankDetailRow(TranslationUtils.tr('bank_list_screen_bank_name'), bankDetail!['bank_name']),
             const SizedBox(height: 16),
           ],
 
@@ -508,7 +508,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           if (bankDetail?['holder_name'] != null &&
               bankDetail!['holder_name'].toString().isNotEmpty) ...[
             _buildBankDetailRow(
-              'Bank Holder Name',
+              TranslationUtils.tr('deposit_instruction_screen_bank_holder_name'),
               bankDetail!['holder_name'].toString(),
             ),
             const SizedBox(height: 16),
@@ -518,7 +518,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           if (bankDetail?['bank_account_no'] != null &&
               bankDetail!['bank_account_no'].toString().isNotEmpty) ...[
             _buildBankDetailRow(
-              'Account Number',
+              TranslationUtils.tr('wallet_account_number'),
               bankDetail!['bank_account_no'].toString(),
             ),
             const SizedBox(height: 16),
@@ -528,7 +528,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           if (bankDetail?['ifsc_iban'] != null &&
               bankDetail!['ifsc_iban'].toString().isNotEmpty) ...[
             _buildBankDetailRow(
-              'IFSC Code',
+              TranslationUtils.tr('deposit_instruction_screen_ifsc_code'),
               bankDetail!['ifsc_iban'].toString(),
             ),
             const SizedBox(height: 24),
@@ -538,7 +538,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           TextField(
             controller: transactionNumberController,
             decoration: InputDecoration(
-              hintText: 'Transaction Number',
+              hintText: TranslationUtils.tr('deposit_instruction_screen_transaction_number'),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide(color: AppColors.textGrey),
@@ -631,7 +631,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Upload file',
+                          TranslationUtils.tr('deposit_instruction_screen_upload_file'),
                           style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textGrey,
@@ -676,7 +676,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 Clipboard.setData(ClipboardData(text: value));
                 // Get.snackbar('Copied', '$label copied to clipboard');
                 CustomToastService.showSuccess(
-                  message: '$label copied to clipboard',
+                  message: TranslationUtils.trArgs('deposit_instruction_screen_label_copied_to_clipboard', {'label': '$label'}),
                   title: languageService.tr('deposit_instruction_copied'),
                 );
               },
@@ -720,7 +720,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 side: BorderSide.none,
               ),
               title:  Text(
-                'Instruction',
+                TranslationUtils.tr('deposit_instruction_screen_instruction'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600,color: AppColors.textPrimary),
               ),
               childrenPadding: const EdgeInsets.all(16),
@@ -753,7 +753,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           // QR Code Section (if available)
           if (qrCodePath != null && qrCodePath!.isNotEmpty) ...[
             Text(
-              'QR Code',
+              TranslationUtils.tr('deposit_instruction_screen_qr_code'),
               style: TextStyle(
                 fontSize: 14,
                 color: AppColors.textGrey,
@@ -769,7 +769,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           if (bankDetail?['crypto_address'] != null &&
               bankDetail!['crypto_address'].toString().isNotEmpty) ...[
             Text(
-              'Deposit Address',
+              TranslationUtils.tr('deposit_instruction_screen_deposit_address'),
               style: TextStyle(
                 fontSize: 14,
                 color: AppColors.textGrey,
@@ -805,7 +805,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         ),
                       );
                       CustomToastService.showSuccess(
-                        message: "Address copied to clipboard",
+                        message: TranslationUtils.tr('cregis_address_screen_address_copied_to_clipboard'),
                       );
                     },
                     child: Container(
@@ -864,7 +864,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Upload file',
+                          TranslationUtils.tr('deposit_instruction_screen_upload_file'),
                           style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textGrey,
@@ -1003,7 +1003,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 side: BorderSide.none,
               ),
               title:  Text(
-                'Instruction',
+                TranslationUtils.tr('deposit_instruction_screen_instruction'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600,color: AppColors.textPrimary),
               ),
               childrenPadding: const EdgeInsets.all(16),
@@ -1036,7 +1036,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           // QR Code Section (if available)
           if (qrCodePath != null && qrCodePath!.isNotEmpty) ...[
             Text(
-              'QR Code',
+              TranslationUtils.tr('deposit_instruction_screen_qr_code'),
               style: TextStyle(
                 fontSize: 14,
                 color: AppColors.textGrey,
@@ -1052,7 +1052,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           if (bankDetail?['upi_address'] != null &&
               bankDetail!['upi_address'].toString().isNotEmpty) ...[
             _buildBankDetailRow(
-              'Scan UPI',
+              TranslationUtils.tr('deposit_instruction_screen_scan_upi'),
               bankDetail!['upi_address'].toString(),
             ),
             const SizedBox(height: 16),
@@ -1102,7 +1102,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Upload file',
+                          TranslationUtils.tr('deposit_instruction_screen_upload_file'),
                           style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textGrey,
@@ -1156,7 +1156,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 side: BorderSide.none,
               ),
               title: Text(
-                'Crypto deposit',
+                TranslationUtils.tr('deposit_instruction_screen_crypto_deposit'),
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -1186,7 +1186,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
           // Network Selector
           if (_hasNetworkMap) ...[
           Text(
-            'Network',
+            TranslationUtils.tr('ibm_nav_network'),
             style: TextStyle(
               fontSize: 14,
               color: AppColors.textGrey,
@@ -1205,7 +1205,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                   border: Border.all(color: AppColors.border!),
                 ),
                 child: Text(
-                  'Loading networks...',
+                  TranslationUtils.tr('deposit_instruction_screen_loading_networks'),
                   style: TextStyle(color: AppColors.textGrey),
                 ),
               );
@@ -1224,7 +1224,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                     Expanded(
                       child: Text(
                         controller.selectedCregisNetwork.value.isEmpty
-                            ? 'Select Network'
+                            ? TranslationUtils.tr('deposit_instruction_screen_select_network')
                             : _formatNetworkName(controller.selectedCregisNetwork.value),
                         style: TextStyle(
                           fontSize: 16,
@@ -1264,7 +1264,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Only send ${_getNetworkCurrency(controller.selectedCregisNetwork.value)} on ${_formatNetworkName(controller.selectedCregisNetwork.value)}. Sending other assets may result in loss.',
+                      TranslationUtils.trArgs('deposit_instruction_screen_only_send_on_sending_other_assets', {'selected_cregis_network': '${_getNetworkCurrency(controller.selectedCregisNetwork.value)}', 'selected_cregis_network2': '${_formatNetworkName(controller.selectedCregisNetwork.value)}'}),
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.red.shade700,
@@ -1295,7 +1295,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Payment page ready',
+                          TranslationUtils.tr('deposit_instruction_screen_payment_page_ready'),
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -1304,7 +1304,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Tap Confirm to open the payment page in your browser.',
+                          TranslationUtils.tr('deposit_instruction_screen_tap_confirm_to_open_the_payment'),
                           style: TextStyle(
                             fontSize: 12,
                             color: AppColors.textGrey,
@@ -1334,7 +1334,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                 ],
 
                 Text(
-                  'Deposit Address',
+                  TranslationUtils.tr('deposit_instruction_screen_deposit_address'),
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.textGrey,
@@ -1368,7 +1368,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                             ClipboardData(text: controller.cregisDepositAddress.value),
                           );
                           CustomToastService.showSuccess(
-                            message: "Address copied to clipboard",
+                            message: TranslationUtils.tr('cregis_address_screen_address_copied_to_clipboard'),
                           );
                         },
                         child: Container(
@@ -1407,7 +1407,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Polling ended. Check Transaction History for status.',
+                        TranslationUtils.tr('deposit_instruction_screen_polling_ended_check_transaction_histo'),
                         style: TextStyle(fontSize: 13, color: Colors.orange.shade800),
                       ),
                     ),
@@ -1435,7 +1435,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Waiting for payment... polling ${controller.cregisPollingAttemptCount}/20',
+                        TranslationUtils.trArgs('deposit_instruction_screen_waiting_for_payment_polling_20', {'cregis_polling_attempt_count': '${controller.cregisPollingAttemptCount}'}),
                         style: TextStyle(fontSize: 13, color: Colors.blue.shade800),
                       ),
                     ),
@@ -1556,11 +1556,11 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                   ? ButtonLoadingWidget(size: 20.0, color: AppColors.whiteColor)
                   : Text(
                       hasCheckoutUrl
-                          ? 'Open link to payment'
+                          ? TranslationUtils.tr('deposit_instruction_screen_open_link_to_payment')
                           : hasAddress
                               ? languageService.tr("deposit_confirm_deposit")
                               : _hasNetworkMap
-                                  ? 'Generate Address'
+                                  ? TranslationUtils.tr('deposit_instruction_screen_generate_address')
                                   : languageService.tr("deposit_confirm_deposit"),
                       style: TextStyle(
                         fontSize: 14.sp,
@@ -1587,7 +1587,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
                         'bank') {
                       if (transactionNumberController.text.isEmpty) {
                         CustomToastService.showError(
-                          message: 'Please enter transaction number',
+                          message: TranslationUtils.tr('deposit_instruction_screen_please_enter_transaction_number'),
                         );
                       } else {
                         controller.submitDepositInstruction({

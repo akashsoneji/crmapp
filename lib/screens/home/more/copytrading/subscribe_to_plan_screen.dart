@@ -146,7 +146,7 @@ class _SubscribeToPlanScreenState extends State<SubscribeToPlanScreen> {
         sub.selectedAccount.value = matched;
       }
     } catch (e) {
-      _editLoadError.value = 'Load error: $e';
+      _editLoadError.value = TranslationUtils.trArgs('subscribe_to_plan_screen_load_error', {'e': '$e'});
     } finally {
       _editLoading.value = false;
     }

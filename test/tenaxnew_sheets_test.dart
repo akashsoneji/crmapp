@@ -14,6 +14,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
+import 'helpers/english_language_service.dart';
+
 class _FakeTheme extends ThemeService {
   _FakeTheme(this.dark);
 
@@ -48,7 +50,8 @@ class _FakeLanguage extends LanguageService {
   void onInit() {}
 
   @override
-  String tr(String key, [Map<String, String>? args]) => _strings[key] ?? key;
+  String tr(String key, [Map<String, String>? args]) =>
+      _strings[key] ?? EnglishLanguageService.translate(key, args);
 }
 
 class _AlertCall {

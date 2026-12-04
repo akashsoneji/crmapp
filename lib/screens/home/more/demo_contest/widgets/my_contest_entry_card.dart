@@ -4,6 +4,7 @@ import 'package:crm_app/screens/home/more/demo_contest/widgets/contest_countdown
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Card used on the "My Contest History" screen.
 class MyContestEntryCard extends StatelessWidget {
   final MyContestEntry entry;
@@ -214,7 +215,7 @@ class MyContestEntryCard extends StatelessWidget {
                       SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
-                          'Reward available: \$${entry.prizeAmount?.toStringAsFixed(0) ?? '0'}',
+                          TranslationUtils.trArgs('my_contest_entry_card_reward_available', {'prize_amount': '${entry.prizeAmount?.toStringAsFixed(0) ?? '0'}'}),
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,

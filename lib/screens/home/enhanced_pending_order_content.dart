@@ -239,7 +239,7 @@ class _EnhancedPendingOrderContentState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Price',
+            TranslationUtils.tr('common_price'),
             style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
           ),
           SizedBox(height: 8.h),
@@ -249,7 +249,7 @@ class _EnhancedPendingOrderContentState
                 child: TextField(
                   controller: priceController,
                   decoration: InputDecoration(
-                    hintText: 'Enter price',
+                    hintText: TranslationUtils.tr('trading_order_enter_price'),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8.r),
                     ),
@@ -279,7 +279,7 @@ class _EnhancedPendingOrderContentState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Volume',
+          TranslationUtils.tr('trading_order_volume'),
           style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 8.h),
@@ -314,7 +314,7 @@ class _EnhancedPendingOrderContentState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Stop Loss & Take Profit',
+          TranslationUtils.tr('enhanced_pending_order_content_stop_loss_take_profit'),
           style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 12.h),
@@ -325,7 +325,7 @@ class _EnhancedPendingOrderContentState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Stop Loss',
+                    TranslationUtils.tr('trade_stop_loss'),
                     style: TextStyle(fontSize: 12.sp, color: AppColors.textGrey),
                   ),
                   SizedBox(height: 4.h),
@@ -365,7 +365,7 @@ class _EnhancedPendingOrderContentState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Take Profit',
+                    TranslationUtils.tr('trade_take_profit'),
                     style: TextStyle(fontSize: 12.sp, color: AppColors.textGrey),
                   ),
                   SizedBox(height: 4.h),
@@ -507,7 +507,7 @@ class _EnhancedPendingOrderContentState
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Select Order Type',
+                  TranslationUtils.tr('enhanced_pending_order_content_select_order_type'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
@@ -654,7 +654,7 @@ class _EnhancedPendingOrderContentState
             title: Text(
               Get.find<LanguageService>().tr('pending_order_order_placed'),
             ),
-            content: Text('$action order has been placed successfully'),
+            content: Text(TranslationUtils.trArgs('enhanced_pending_order_content_order_has_been_placed_successfull', {'action': '$action'})),
             actions: [
               TextButton(
                 onPressed: () {

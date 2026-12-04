@@ -239,8 +239,8 @@ class _EditProfileState extends State<EditProfile> {
           topRight: Radius.circular(20.0),
         ),
         inputDecoration: InputDecoration(
-          labelText: 'Search',
-          hintText: 'Start typing to search',
+          labelText: TranslationUtils.tr('common_search'),
+          hintText: TranslationUtils.tr('kyc_details_screen_start_typing_to_search'),
           prefixIcon: Icon(Icons.search, color: AppColors.textPrimary),
           border: OutlineInputBorder(
             borderSide: BorderSide(color: AppColors.border),
@@ -394,7 +394,7 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   SizedBox(height: 20.h),
                   Text(
-                    'Select Country / Region',
+                    TranslationUtils.tr('kyc_details_screen_select_country_region'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -502,7 +502,7 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   SizedBox(height: 20.h),
                   Text(
-                    'Select State',
+                    TranslationUtils.tr('edit_profile_select_state'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -516,7 +516,7 @@ class _EditProfileState extends State<EditProfile> {
                     autocorrect: false,
                     style: TextStyle(color: AppColors.textPrimary),
                     decoration: InputDecoration(
-                      hintText: 'Search states...',
+                      hintText: TranslationUtils.tr('kyc_details_screen_search_states'),
                       hintStyle: TextStyle(color: AppColors.textGrey),
                       prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
                       border: OutlineInputBorder(
@@ -607,7 +607,7 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   SizedBox(height: 20.h),
                   Text(
-                    'Select City',
+                    TranslationUtils.tr('edit_profile_select_city'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -621,7 +621,7 @@ class _EditProfileState extends State<EditProfile> {
                     autocorrect: false,
                     style: TextStyle(color: AppColors.textPrimary),
                     decoration: InputDecoration(
-                      hintText: 'Search cities...',
+                      hintText: TranslationUtils.tr('kyc_details_screen_search_cities'),
                       hintStyle: TextStyle(color: AppColors.textGrey),
                       prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
                       border: OutlineInputBorder(
@@ -778,7 +778,7 @@ class _EditProfileState extends State<EditProfile> {
                 if (controller.isInitializing.value) {
                   return Center(
                     child: CommonLoadingWidget(
-                      message: 'Loading profile data...',
+                      message: TranslationUtils.tr('more_loading_profile'),
                       size: 50.0,
                       color: AppColors.primary,
                     ),
@@ -1264,7 +1264,7 @@ class _EditProfileState extends State<EditProfile> {
                     () => RTLHelper.rtlButton(
                       text:
                           controller.isSaving.value
-                              ? 'Saving...'
+                              ? TranslationUtils.tr('edit_profile_screen_saving')
                               : languageService.tr('navigation_save'),
                       onPressed:
                           controller.isFormValid.value &&

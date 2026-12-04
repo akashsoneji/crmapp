@@ -8,6 +8,7 @@ import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/controllers/ib_controller.dart';
 import 'package:crm_app/models/ib_models.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class MyStructureScreen extends StatefulWidget {
   final bool isEmbedded;
   const MyStructureScreen({super.key, this.isEmbedded = false});
@@ -70,7 +71,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
                 onPressed: () => Get.offAll(() => const TradingHomeScreen()),
               ),
               title: Text(
-                'My Structure',
+                TranslationUtils.tr('ib_combined_structure_screen_my_structure'),
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w400,
@@ -83,7 +84,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
         if (ibController.isLoading.value) {
           return Center(
             child: CommonLoadingWidget(
-              message: 'Loading structure...',
+              message: TranslationUtils.tr('my_structure_screen_loading_structure'),
               size: 50.0,
               color: AppColors.primary,
             ),
@@ -128,7 +129,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
               ),
               SizedBox(height: 12.h),
               Text(
-                'No progressive stats data available',
+                TranslationUtils.tr('my_structure_screen_no_progressive_stats_data_available'),
                 style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
               ),
             ],
@@ -141,7 +142,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Performance Dashboard',
+          TranslationUtils.tr('my_structure_screen_performance_dashboard'),
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -150,7 +151,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
         ),
         SizedBox(height: 2.h),
         Text(
-          'Track your network metrics and progression',
+          TranslationUtils.tr('my_structure_screen_track_your_network_metrics_and_progression'),
           style: TextStyle(
             fontSize: 11.sp,
             fontWeight: FontWeight.w400,
@@ -294,7 +295,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Unlock ${nextTier?.name ?? "Next Tier"}',
+                        TranslationUtils.trArgs('my_structure_screen_unlock', {'name': '${nextTier?.name ?? "Next Tier"}'}),
                         style: TextStyle(
                           fontSize: 17.sp,
                           fontWeight: FontWeight.w400,
@@ -303,7 +304,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        'Achieve both targets below to level up and maximize your commission payouts.',
+                        TranslationUtils.tr('my_structure_screen_achieve_both_targets_below_to_level'),
                         style: TextStyle(
                           fontSize: 10.5.sp,
                           fontWeight: FontWeight.w400,
@@ -412,7 +413,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
           Padding(
             padding: EdgeInsets.all(14.w),
             child: Text(
-              'Active Rebates (Per Lot)',
+              TranslationUtils.tr('my_structure_screen_active_rebates_per_lot'),
               style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w400, color: AppColors.textPrimary, fontFamily: 'SF UI'),
             ),
           ),
@@ -422,7 +423,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
             child: Row(
               children: [
                 Expanded(flex: 2, child: Text('CATEGORY', style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w400, color: AppColors.textGrey, letterSpacing: 0.5, fontFamily: 'SF UI'))),
-                Expanded(flex: 5, child: Text('PAYOUT RATES', style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w400, color: AppColors.textGrey, letterSpacing: 0.5, fontFamily: 'SF UI'))),
+                Expanded(flex: 5, child: Text(TranslationUtils.tr('my_structure_screen_payout_rates'), style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w400, color: AppColors.textGrey, letterSpacing: 0.5, fontFamily: 'SF UI'))),
               ],
             ),
           ),
@@ -508,7 +509,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
               ),
               SizedBox(height: 12.h),
               Text(
-                'No structure data found',
+                TranslationUtils.tr('my_structure_screen_no_structure_data_found'),
                 style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
               ),
             ],
@@ -536,7 +537,7 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
             ),
           ),
           child: Text(
-            'Standard Groups',
+            TranslationUtils.tr('commission_groups_screen_standard_groups'),
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w400,
@@ -573,15 +574,15 @@ class _MyStructureScreenState extends State<MyStructureScreen> {
     return Column(
       children: [
         _buildInfoCard(
-          title: 'Standard Groups',
+          title: TranslationUtils.tr('commission_groups_screen_standard_groups'),
           description:
-              'These commission rates are used for your direct clients. Commission flows up the hierarchy: Your Rate - Sub-IB Rate = Your Profit.',
+              TranslationUtils.tr('commission_groups_screen_these_commission_rates_are_used_for'),
         ),
         SizedBox(height: 12.h),
         _buildInfoCard(
-          title: 'Private Groups',
+          title: TranslationUtils.tr('commission_groups_screen_private_groups'),
           description:
-              'These are the commission rate templates assigned to you by Admin. Use these as a reference to create your own private groups with custom commission rates for your Sub-IBs.',
+              TranslationUtils.tr('commission_groups_screen_these_are_the_commission_rate_templates'),
         ),
       ],
     );

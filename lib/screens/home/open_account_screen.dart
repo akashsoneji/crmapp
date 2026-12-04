@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../constants/color.dart';
 import '../../controllers/dashboard_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class OpenAccountScreen extends StatefulWidget {
   const OpenAccountScreen({Key? key}) : super(key: key);
 
@@ -43,7 +44,7 @@ class _OpenAccountScreenState extends State<OpenAccountScreen> {
           ),
         ),
         title: Text(
-          'Open Account',
+          TranslationUtils.tr('dashboard_open_account'),
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 18,
@@ -59,7 +60,7 @@ class _OpenAccountScreenState extends State<OpenAccountScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 40, vertical: 24),
             child: Text(
-              'Open a trading account to get superior trading conditions any strategy',
+              TranslationUtils.tr('dashboard_open_account_subtitle'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -108,7 +109,7 @@ class _OpenAccountScreenState extends State<OpenAccountScreen> {
                           ),
                           SizedBox(height: 12),
                           Text(
-                            'Real Account',
+                            TranslationUtils.tr('open_account_screen_real_account'),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
@@ -160,7 +161,7 @@ class _OpenAccountScreenState extends State<OpenAccountScreen> {
                           ),
                           SizedBox(height: 12),
                           Text(
-                            'Demo Account',
+                            TranslationUtils.tr('open_account_screen_demo_account'),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
@@ -199,8 +200,8 @@ class _OpenAccountScreenState extends State<OpenAccountScreen> {
                 child: Center(
                   child: Text(
                     selectedAccountType != null
-                        ? 'Next'
-                        : 'Select Account Type',
+                        ? TranslationUtils.tr('onboarding_next')
+                        : TranslationUtils.tr('open_account_screen_select_account_type'),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

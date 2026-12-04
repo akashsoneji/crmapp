@@ -275,7 +275,7 @@ class _SelectedContestHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6.r),
               ),
               child: Text(
-                live ? '● LIVE' : 'UPCOMING',
+                live ? TranslationUtils.tr('leaderboard_screen_live') : 'UPCOMING',
                 style: TextStyle(
                   fontSize: 10.sp,
                   fontWeight: FontWeight.w800,
@@ -356,7 +356,7 @@ class _LeaderboardBody extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        'Your rank',
+                        TranslationUtils.tr('leaderboard_screen_your_rank'),
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w700,

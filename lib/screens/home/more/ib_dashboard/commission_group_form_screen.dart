@@ -241,8 +241,8 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
   Future<void> _saveGroup() async {
     if (_groupNameController.text.trim().isEmpty) {
       Get.snackbar(
-        'Error',
-        'Please enter a group name',
+        TranslationUtils.tr('create_account_error'),
+        TranslationUtils.tr('commission_group_form_screen_please_enter_a_group_name'),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.error,
         colorText: AppColors.whiteColor,
@@ -292,8 +292,8 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
       }
     } catch (e) {
       Get.snackbar(
-        'Error',
-        'Failed to save group: $e',
+        TranslationUtils.tr('create_account_error'),
+        TranslationUtils.trArgs('commission_group_form_screen_failed_to_save_group', {'e': '$e'}),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.error,
         colorText: AppColors.whiteColor,
@@ -328,7 +328,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
           iconHeight: 30.h,
         ),
         title: Text(
-          widget.group != null ? 'Edit Commission Group' : 'Add Commission Group',
+          widget.group != null ? TranslationUtils.tr('commission_group_form_screen_edit_commission_group') : TranslationUtils.tr('commission_group_form_screen_add_commission_group'),
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -345,7 +345,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
           if (_isPageLoading) {
             return Center(
               child: CommonLoadingWidget(
-                message: 'Loading structure data...',
+                message: TranslationUtils.tr('commission_group_form_screen_loading_structure_data'),
                 size: 50.0,
                 color: AppColors.primary,
               ),
@@ -361,7 +361,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
 
           if (!_isStructureDataValid(structureData)) {
             return _buildStructureErrorState(
-              message: 'Failed to load structure data',
+              message: TranslationUtils.tr('commission_group_form_screen_failed_to_load_structure_data'),
             );
           }
 
@@ -378,7 +378,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Standard Group Structure',
+                          TranslationUtils.tr('commission_group_form_screen_standard_group_structure'),
                           style: TextStyle(
                             fontSize: 20.sp,
                             fontWeight: FontWeight.w400,
@@ -387,7 +387,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
                         ),
                         SizedBox(height: 8.h),
                         Text(
-                          'Standard Group Structure: Create commission groups for Sub-IBs. Commission rates cannot exceed your own rates.',
+                          TranslationUtils.tr('commission_group_form_screen_standard_group_structure_create_com'),
                           style: TextStyle(
                             fontSize: 13.sp,
                             color: AppColors.textGrey,
@@ -408,7 +408,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Group Name',
+                          TranslationUtils.tr('commission_group_form_screen_group_name'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w400,
@@ -419,7 +419,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
                         TextField(
                           controller: _groupNameController,
                           decoration: InputDecoration(
-                            hintText: 'Enter group name',
+                            hintText: TranslationUtils.tr('commission_group_form_screen_enter_group_name'),
                             hintStyle: TextStyle(
                               color: AppColors.textGrey,
                               fontSize: 14.sp,
@@ -462,7 +462,7 @@ class _CommissionGroupFormScreenState extends State<CommissionGroupFormScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Set Commission Rates (Category-wise)',
+                          TranslationUtils.tr('commission_group_form_screen_set_commission_rates_category_wise'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w400,
@@ -510,7 +510,7 @@ style: OutlinedButton.styleFrom(
                     ),
                   ),
                   child: Text(
-                    'Cancel',
+                    TranslationUtils.tr('ticket_cancel'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w400,
@@ -544,7 +544,7 @@ style: OutlinedButton.styleFrom(
                             ),
                           )
                           : Text(
-                            'Save Commission Group',
+                            TranslationUtils.tr('commission_group_form_screen_save_commission_group'),
                             style: TextStyle(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w400,
@@ -597,7 +597,7 @@ style: OutlinedButton.styleFrom(
                   ),
                 ),
                 child: Text(
-                  'Retry',
+                  TranslationUtils.tr('navigation_retry'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w400,
@@ -720,7 +720,7 @@ style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 16.h),
                         child: Center(
                           child: Text(
-                            'No categories available',
+                            TranslationUtils.tr('commission_group_form_screen_no_categories_available'),
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: AppColors.textGrey,
@@ -843,8 +843,8 @@ style: OutlinedButton.styleFrom(
           alignment: Alignment.centerRight,
           child: Text(
             maxValue != null
-                ? 'Max: \$${maxValue.toStringAsFixed(2)}'
-                : 'Max: \$0.00',
+                ? TranslationUtils.trArgs('commission_group_form_screen_max', {'max_value': '${maxValue.toStringAsFixed(2)}'})
+                : TranslationUtils.tr('commission_group_form_screen_max_0_00'),
             style: TextStyle(fontSize: 11.sp, color: AppColors.textGrey),
           ),
         ),

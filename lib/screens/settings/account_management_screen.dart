@@ -33,7 +33,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
         title: Text(
-          'Account Management',
+          TranslationUtils.tr('account_management_title'),
           style: AppTextStyles.label.copyWith(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
@@ -100,18 +100,18 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
               ),
             ),
             title: Text(
-              '${account.type} Account',
+              TranslationUtils.trArgs('account_management_screen_account', {'type': '${account.type}'}),
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16.sp),
             ),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ID: ${account.id}',
+                  TranslationUtils.trArgs('account_management_screen_id', {'id': '${account.id}'}),
                   style: TextStyle(color: AppColors.textGrey, fontSize: 12.sp),
                 ),
                 Text(
-                  'Balance: ${account.currency} ${account.balance.toStringAsFixed(2)}',
+                  TranslationUtils.trArgs('account_management_screen_balance', {'currency': '${account.currency}', 'balance': '${account.balance.toStringAsFixed(2)}'}),
                   style: TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 14.sp,
@@ -132,7 +132,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Text(
-                        'Active',
+                        TranslationUtils.tr('wallet_active'),
                         style: TextStyle(
                           color: AppColors.whiteColor,
                           fontSize: 10.sp,
@@ -169,8 +169,8 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
                                     color: AppColors.error,
                                   ),
                                   const SizedBox(width: 8),
-                                  const Text(
-                                    'Delete',
+                                   Text(
+                                    TranslationUtils.tr('navigation_delete'),
                                     style: TextStyle(color: AppColors.error),
                                   ),
                                 ],
@@ -208,12 +208,12 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
           languageService.tr('account_management_delete_account_title'),
         ),
         content: Text(
-          'Are you sure you want to delete ${account.type} account ${account.id}?',
+          TranslationUtils.trArgs('account_management_screen_are_you_sure_you_want_to', {'type': '${account.type}', 'id': '${account.id}'}),
         ),
         actions: [
           TextButton(
             onPressed: () => Get.back(closeOverlays: true),
-            child: const Text('Cancel'),
+            child:  Text(TranslationUtils.tr('ticket_cancel')),
           ),
           ElevatedButton(
             onPressed: () {
@@ -244,7 +244,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
-              decoration: const InputDecoration(labelText: 'Account Type'),
+              decoration:  InputDecoration(labelText: TranslationUtils.tr('create_account_account_type')),
               items:
                   ['REAL', 'DEMO'].map((type) {
                     return DropdownMenuItem(value: type, child: Text(type));
@@ -256,7 +256,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
             const SizedBox(height: 16),
             TextFormField(
               controller: balanceController,
-              decoration: const InputDecoration(labelText: 'Initial Balance'),
+              decoration:  InputDecoration(labelText: TranslationUtils.tr('account_management_screen_initial_balance')),
               keyboardType: TextInputType.number,
             ),
           ],
@@ -264,7 +264,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> {
         actions: [
           TextButton(
             onPressed: () => Get.back(closeOverlays: true),
-            child: const Text('Cancel'),
+            child:  Text(TranslationUtils.tr('ticket_cancel')),
           ),
           ElevatedButton(
             onPressed: () {

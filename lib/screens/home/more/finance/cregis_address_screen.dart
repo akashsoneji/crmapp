@@ -10,6 +10,7 @@ import 'package:crm_app/controllers/finance/deposit_instrction_controller.dart';
 import 'package:crm_app/controllers/finance/transaction_history_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class CregisAddressScreen extends StatefulWidget {
   final String cregisAddress;
   final String referenceNumber;
@@ -149,7 +150,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
       });
     }
     CustomToastService.showSuccess(
-      message: 'Deposit confirmed! Balance updated.',
+      message: TranslationUtils.tr('cregis_address_screen_deposit_confirmed_balance_updated'),
     );
 
     try {
@@ -176,8 +177,8 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
     }
     CustomToastService.showWarning(
       message:
-          'Transaction is processing. Please wait in Transaction History.',
-      title: 'Processing',
+          TranslationUtils.tr('cregis_address_screen_transaction_is_processing_please_wait_in'),
+      title: TranslationUtils.tr('cregis_address_screen_processing'),
     );
     _safeDepositCtrl()?.setPollingStatus('timeout');
     Get.offAllNamed(
@@ -193,7 +194,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cancel payment?'),
+        title:  Text(TranslationUtils.tr('cregis_address_screen_cancel_payment')),
         content: const Text(
           'Are you sure you want to cancel this payment? The transaction '
           'will not be processed and you will be returned to the home screen.',
@@ -201,11 +202,11 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('No, keep waiting'),
+            child:  Text(TranslationUtils.tr('cregis_address_screen_no_keep_waiting')),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Yes, cancel'),
+            child:  Text(TranslationUtils.tr('cregis_address_screen_yes_cancel')),
           ),
         ],
       ),
@@ -213,7 +214,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
     if (confirmed != true || _resolved) return;
     _resolved = true;
     _pollingTimer?.cancel();
-    CustomToastService.showError(message: 'Transaction cancelled');
+    CustomToastService.showError(message: TranslationUtils.tr('cregis_address_screen_transaction_cancelled'));
     _safeDepositCtrl()?.clearPollingState();
     Get.offAllNamed(Routes.TRADING);
   }
@@ -272,7 +273,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
             onPressed: _confirmCancel,
           ),
           title: Text(
-            'Direct Crypto Transfer',
+            TranslationUtils.tr('cregis_address_screen_direct_crypto_transfer'),
             style: TextStyle(color: AppColors.textPrimary, fontSize: 16.sp),
           ),
           centerTitle: true,
@@ -292,7 +293,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'Send',
+                      TranslationUtils.tr('common_send'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textGrey,
@@ -374,7 +375,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
 
               // Address section
               Text(
-                'Deposit Wallet Address',
+                TranslationUtils.tr('cregis_address_screen_deposit_wallet_address'),
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: AppColors.textGrey,
@@ -411,7 +412,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                           ClipboardData(text: widget.cregisAddress),
                         );
                         CustomToastService.showSuccess(
-                          message: 'Address copied to clipboard',
+                          message: TranslationUtils.tr('cregis_address_screen_address_copied_to_clipboard'),
                         );
                       },
                       child: Container(
@@ -454,7 +455,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Only send ${_getSafetyCurrency(widget.networkKey)} on $networkLabel. Sending other assets may result in loss.',
+                        TranslationUtils.trArgs('cregis_address_screen_only_send_on_sending_other_assets', {'network_key': '${_getSafetyCurrency(widget.networkKey)}', 'network_label': '$networkLabel'}),
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: Colors.red.shade700,
@@ -470,7 +471,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
 
               // Reference
               Text(
-                'Reference: ${widget.referenceNumber}',
+                TranslationUtils.trArgs('cregis_address_screen_reference', {'reference_number': '${widget.referenceNumber}'}),
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: AppColors.textGrey,
@@ -521,7 +522,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Debug — last poll',
+                            TranslationUtils.tr('cregis_address_screen_debug_last_poll'),
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
@@ -587,7 +588,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                           padding: EdgeInsets.symmetric(vertical: 14.h),
                         ),
                         child: Text(
-                          'Go to Transaction History',
+                          TranslationUtils.tr('cregis_address_screen_go_to_transaction_history'),
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
@@ -613,7 +614,7 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Debug — last poll',
+                            TranslationUtils.tr('cregis_address_screen_debug_last_poll'),
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w700,

@@ -7,6 +7,7 @@ import 'package:crm_app/controllers/app_notification_controller.dart';
 import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:crm_app/screens/home/kyc/unified_compliance_wizard_screen.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // Document Type Model
 class DocumentType {
   final String title;
@@ -30,20 +31,20 @@ class KYCController extends GetxController {
 
   final List<DocumentType> documentTypes = [
     DocumentType(
-      title: 'Passport',
-      subtitle: 'International',
+      title: TranslationUtils.tr('kyc_controller_passport'),
+      subtitle: TranslationUtils.tr('kyc_controller_international'),
       icon: Icons.book,
       iconColor: AppColors.primary,
     ),
     DocumentType(
-      title: 'ID/Aadhar card',
-      subtitle: 'EU/GB Issued',
+      title: TranslationUtils.tr('id_upload_screen_id_aadhar_card'),
+      subtitle: TranslationUtils.tr('kyc_controller_eu_gb_issued'),
       icon: Icons.credit_card,
       iconColor: AppColors.primary,
     ),
     DocumentType(
-      title: 'Driving License\'s',
-      subtitle: 'EU/GB Issued',
+      title: TranslationUtils.tr('kyc_controller_driving_license_s'),
+      subtitle: TranslationUtils.tr('kyc_controller_eu_gb_issued'),
       icon: Icons.directions_car,
       iconColor: AppColors.primary,
     ),
@@ -74,8 +75,8 @@ class KYCController extends GetxController {
     // Navigate to next step or handle document selection
     if (Get.isRegistered<AppNotificationController>()) {
       Get.find<AppNotificationController>().showSuccess(
-        message: 'You selected ${document.title}',
-        title: 'Document Selected',
+        message: TranslationUtils.trArgs('kyc_controller_you_selected', {'title': '${document.title}'}),
+        title: TranslationUtils.tr('kyc_controller_document_selected'),
       );
     }
   }

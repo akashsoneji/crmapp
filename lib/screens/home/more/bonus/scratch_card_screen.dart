@@ -500,19 +500,19 @@ class ScratchCardController extends GetxController {
         }
       } else {
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
               (response.message?.isNotEmpty == true)
                   ? response.message!
-                  : 'Failed to load scratch cards',
+                  : TranslationUtils.tr('scratch_card_screen_failed_to_load_scratch_cards'),
         );
       }
     } catch (e, t) {
       debugPrint(e.toString());
       debugPrint(t.toString());
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Network error. Please check your connection.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('toast_network_error'),
       );
     } finally {
       isLoading.value = false;
@@ -615,10 +615,10 @@ class ScratchCardController extends GetxController {
           // Auto-generate passwords, create account, then retry reveal.
           if (_pendingScratchGroupId == null) {
             CustomToastService.showError(
-              title: 'Error',
+              title: TranslationUtils.tr('create_account_error'),
               message: (response.message?.isNotEmpty == true)
                   ? response.message!
-                  : 'Scratch group is not configured.',
+                  : TranslationUtils.tr('scratch_card_screen_scratch_group_is_not_configured'),
             );
             return null;
           }
@@ -650,11 +650,11 @@ class ScratchCardController extends GetxController {
           return null; // caller should not show win/lose — handled via retry
         } else {
           CustomToastService.showError(
-            title: 'Error',
+            title: TranslationUtils.tr('create_account_error'),
             message:
                 (response.message?.isNotEmpty == true)
                     ? response.message!
-                    : 'Failed to reveal card',
+                    : TranslationUtils.tr('scratch_card_screen_failed_to_reveal_card'),
           );
         }
       }
@@ -662,8 +662,8 @@ class ScratchCardController extends GetxController {
       debugPrint('ScratchCardScreen revealCard exception: $e');
       debugPrint('Stacktrace: $t');
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Error: $e',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}),
       );
     } finally {
       isRevealing.value = false;
@@ -715,11 +715,11 @@ class ScratchCardController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          title: 'Success',
+          title: TranslationUtils.tr('create_account_success'),
           message:
               (response.message?.isNotEmpty == true)
                   ? response.message!
-                  : 'Scratch credit converted successfully',
+                  : TranslationUtils.tr('scratch_card_screen_scratch_credit_converted_successfully'),
         );
         await fetchCards(showLoader: false);
         if (Get.isRegistered<AccountController>()) {
@@ -727,17 +727,17 @@ class ScratchCardController extends GetxController {
         }
       } else {
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
               (response.message?.isNotEmpty == true)
                   ? response.message!
-                  : 'Failed to convert credit to balance',
+                  : TranslationUtils.tr('scratch_card_screen_failed_to_convert_credit_to_balance'),
         );
       }
     } catch (_) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Network error. Please check your connection.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('toast_network_error'),
       );
     } finally {
       isConverting.value = false;
@@ -753,8 +753,8 @@ class ScratchCardController extends GetxController {
   }) async {
     if (_pendingScratchGroupId == null) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Scratch group not found. Please try again.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('scratch_card_screen_scratch_group_not_found_please_try'),
       );
       return;
     }
@@ -794,19 +794,19 @@ class ScratchCardController extends GetxController {
         // Close the loading dialog on failure too
         if (Get.isDialogOpen ?? false) Get.back();
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
               (response.message?.isNotEmpty == true)
                   ? response.message!
-                  : 'Failed to create scratch account',
+                  : TranslationUtils.tr('scratch_card_screen_failed_to_create_scratch_account'),
         );
       }
     } catch (e, t) {
       debugPrint('ScratchCardScreen createScratchAccount exception: $e');
       debugPrint('Stacktrace: $t');
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Error: $e',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}),
       );
     } finally {
       isCreatingAccount.value = false;
@@ -940,7 +940,7 @@ class ScratchCardListScreen extends StatelessWidget {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          'My Rewards',
+          TranslationUtils.tr('scratch_card_screen_my_rewards'),
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
@@ -952,7 +952,7 @@ class ScratchCardListScreen extends StatelessWidget {
           IconButton(
             icon: Icon(Icons.refresh, color: AppColors.textPrimary),
             onPressed: () => controller.fetchCards(showLoader: false),
-            tooltip: 'Refresh',
+            tooltip: TranslationUtils.tr('common_refresh'),
           ),
         ],
       ),
@@ -1059,7 +1059,7 @@ class _ScratchCardsGridState extends State<_ScratchCardsGrid> {
             child: Row(
               children: [
                 Text(
-                  "Today's Cards",
+                  TranslationUtils.tr('scratch_card_screen_today_s_cards'),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
@@ -1077,7 +1077,7 @@ class _ScratchCardsGridState extends State<_ScratchCardsGrid> {
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
-                    '$scratchedCount scratched · $remainingCount remaining',
+                    TranslationUtils.trArgs('scratch_card_screen_scratched_remaining', {'scratched_count': '$scratchedCount', 'remaining_count': '$remainingCount'}),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.successText,
@@ -1162,7 +1162,7 @@ class _ScratchLeaderboardSection extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Scratch Leaderboard',
+                    TranslationUtils.tr('scratch_card_screen_scratch_leaderboard'),
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
@@ -1192,7 +1192,7 @@ class _ScratchLeaderboardSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              'Top Earners This Week',
+              TranslationUtils.tr('scratch_card_screen_top_earners_this_week'),
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
@@ -1217,7 +1217,7 @@ class _ScratchLeaderboardSection extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Scratch Leaderboard',
+                          TranslationUtils.tr('scratch_card_screen_scratch_leaderboard'),
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
@@ -1396,7 +1396,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Lots Progress',
+                  TranslationUtils.tr('scratch_card_screen_lots_progress'),
                   style: TextStyle(
                     fontSize: 13.sp,
                     color: AppColors.textPrimary,
@@ -1439,7 +1439,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '0 lots',
+                  TranslationUtils.tr('scratch_card_screen_0_lots'),
                   style: TextStyle(
                     fontSize: 10.sp,
                     color: AppColors.textGrey,
@@ -1468,7 +1468,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                 ],
                 const Spacer(),
                 Text(
-                  '${targetLots.toStringAsFixed(0)} lots ✓',
+                  TranslationUtils.trArgs('scratch_card_screen_lots', {'target_lots': '${targetLots.toStringAsFixed(0)}'}),
                   style: TextStyle(
                     fontSize: 10.sp,
                     color: AppColors.textGrey,
@@ -1492,7 +1492,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'Lots Completed',
+                            TranslationUtils.tr('scratch_card_screen_lots_completed'),
                             style: TextStyle(
                               fontSize: 11.sp,
                               color: AppColors.textGrey,
@@ -1501,7 +1501,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Withdrawable Amount',
+                          TranslationUtils.tr('scratch_card_screen_withdrawable_amount'),
                           style: TextStyle(
                             fontSize: 11.sp,
                             color: AppColors.textGrey,
@@ -1530,7 +1530,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                               child: Row(
                                 children: [
                                   Text(
-                                    '${step.step} Lot${step.step == 1 ? '' : 's'}',
+                                    TranslationUtils.trArgs('scratch_card_screen_lot_2', {'step': '${step.step}', 'step2': '${step.step == 1 ? '' : 's'}'}),
                                     style: TextStyle(
                                       fontSize: 13.sp,
                                       color:
@@ -1544,7 +1544,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                                   ),
                                   SizedBox(width: 6.w),
                                   Text(
-                                    '(${step.targetLots.toStringAsFixed(0)} lots · ${step.thresholdPercent}%)',
+                                    TranslationUtils.trArgs('scratch_card_screen_lots_2', {'target_lots': '${step.targetLots.toStringAsFixed(0)}', 'threshold_percent': '${step.thresholdPercent}'}),
                                     style: TextStyle(
                                       fontSize: 11.sp,
                                       color: AppColors.textGrey,
@@ -1617,7 +1617,7 @@ class _ScratchLotsProgressSection extends StatelessWidget {
                   children: [
                     RTLComponents.elevatedButton(
                       padding: EdgeInsets.zero,
-                      text: 'Convert to Balance',
+                      text: TranslationUtils.tr('scratch_card_screen_convert_to_balance'),
                       width: double.infinity,
                       height: 42,
                       backgroundColor:
@@ -1824,7 +1824,7 @@ class _MockLeaderboardCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20.r),
                             ),
                             child: Text(
-                              'You',
+                              TranslationUtils.tr('scratch_card_screen_you'),
                               style: TextStyle(
                                 fontSize: 10.sp,
                                 color: AppColors.primary,
@@ -1866,7 +1866,7 @@ class _MockHistoryCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'History',
+          TranslationUtils.tr('dashboard_history'),
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
@@ -1995,7 +1995,7 @@ class _ScratchHistoryListState extends State<_ScratchHistoryList> {
             Row(
               children: [
                 Text(
-                  'History',
+                  TranslationUtils.tr('dashboard_history'),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
@@ -2006,7 +2006,7 @@ class _ScratchHistoryListState extends State<_ScratchHistoryList> {
                 if (history.length > 4)
                   TextButton(
                     onPressed: () => setState(() => _showAll = !_showAll),
-                    child: Text(_showAll ? 'Show less' : 'View all'),
+                    child: Text(_showAll ? TranslationUtils.tr('scratch_card_screen_show_less') : TranslationUtils.tr('tw_view_all')),
                   ),
               ],
             ),
@@ -2067,7 +2067,7 @@ class _ScratchHistoryListState extends State<_ScratchHistoryList> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              reward > 0 ? 'Reward unlocked' : 'No reward',
+                              reward > 0 ? TranslationUtils.tr('scratch_card_screen_reward_unlocked') : TranslationUtils.tr('scratch_card_screen_no_reward'),
                               style: TextStyle(
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w700,
@@ -2076,7 +2076,7 @@ class _ScratchHistoryListState extends State<_ScratchHistoryList> {
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              'Expires: ${card.expiresLabel}',
+                              TranslationUtils.trArgs('scratch_card_screen_expires', {'expires_label': '${card.expiresLabel}'}),
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 color: AppColors.textGrey,
@@ -2150,7 +2150,7 @@ class _SummaryBanner extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ScratchCard Account',
+                        TranslationUtils.tr('scratch_card_screen_scratchcard_account'),
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w500,
@@ -2159,7 +2159,7 @@ class _SummaryBanner extends StatelessWidget {
                       ),
                       SizedBox(height: 6.h),
                       Text(
-                        'Account details will appear here once available.',
+                        TranslationUtils.tr('scratch_card_screen_account_details_will_appear_here_once'),
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.textGrey,
@@ -2236,7 +2236,7 @@ class _SummaryBanner extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ScratchCard Account',
+                          TranslationUtils.tr('scratch_card_screen_scratchcard_account'),
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w500,
@@ -2349,7 +2349,7 @@ class _SummaryBanner extends StatelessWidget {
               SizedBox(height: 12.h),
               RTLComponents.elevatedButton(
                 padding: EdgeInsets.zero,
-                text: 'Trade Now',
+                text: TranslationUtils.tr('scratch_card_screen_trade_now'),
                 width: double.infinity,
                 height: 42,
                 onPressed: () async {
@@ -2389,9 +2389,9 @@ class _SummaryBanner extends StatelessWidget {
                     if (target == null) {
                       Get.loading.hideLoading();
                       CustomToastService.showError(
-                        title: 'Account not found',
+                        title: TranslationUtils.tr('scratch_card_screen_account_not_found'),
                         message:
-                            'ScratchCard trading account not available yet.',
+                            TranslationUtils.tr('scratch_card_screen_scratchcard_trading_account_not_available_ye'),
                       );
                       return;
                     }
@@ -2415,8 +2415,8 @@ class _SummaryBanner extends StatelessWidget {
                       Get.loading.hideLoading();
                     }
                     CustomToastService.showError(
-                      title: 'Error',
-                      message: 'Unable to open Trade screen. Please try again.',
+                      title: TranslationUtils.tr('create_account_error'),
+                      message: TranslationUtils.tr('scratch_card_screen_unable_to_open_trade_screen_please'),
                     );
                   }
                 },
@@ -2511,7 +2511,7 @@ class _NextCardCountdownBannerState extends State<_NextCardCountdownBanner> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    'Next card available at',
+                    TranslationUtils.tr('scratch_card_screen_next_card_available_at'),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.warningText,
@@ -2578,7 +2578,7 @@ class _NextCardCountdownBannerState extends State<_NextCardCountdownBanner> {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        'New card arriving...',
+                        TranslationUtils.tr('scratch_card_screen_new_card_arriving'),
                         style: TextStyle(
                           fontSize: 10.sp,
                           color: AppColors.warningText,
@@ -2610,7 +2610,7 @@ class _EmptyState extends StatelessWidget {
           Icon(Icons.card_giftcard, size: 64.r, color: AppColors.border),
           SizedBox(height: 12.h),
           Text(
-            'No scratch cards available',
+            TranslationUtils.tr('scratch_card_screen_no_scratch_cards_available'),
             style: TextStyle(fontSize: 15.sp, color: AppColors.textGrey),
           ),
         ],
@@ -2811,7 +2811,7 @@ class _LockedScratchCardGridItemState
                         text: TextSpan(
                           style: AppTextStyles.scratchCardYellow,
                           children: [
-                            const TextSpan(text: 'Unlock after: '),
+                             TextSpan(text: TranslationUtils.tr('scratch_card_screen_unlock_after')),
                             TextSpan(
                               text: _formatCountdown(diff),
                               style: AppTextStyles.scratchCardYellow.copyWith(
@@ -2909,7 +2909,7 @@ class _ScratchCardGridItem extends StatelessWidget {
                                 ),
                                 SizedBox(height: 6.h),
                                 Text(
-                                  'You got this prize!',
+                                  TranslationUtils.tr('scratch_card_screen_you_got_this_prize'),
                                   style: TextStyle(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -2957,7 +2957,7 @@ class ScratchCardDetailScreen extends StatelessWidget {
         scrolledUnderElevation: 0,
         centerTitle: true,
         title: Text(
-          'My Rewards',
+          TranslationUtils.tr('scratch_card_screen_my_rewards'),
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
@@ -2982,7 +2982,7 @@ class ScratchCardDetailScreen extends StatelessWidget {
                 // Title
                 if (ctrl.hasTriggeredReveal.value) ...[
                   Text(
-                    'Hooray! 🎉',
+                    TranslationUtils.tr('scratch_card_screen_hooray'),
                     style: TextStyle(
                       fontSize: 28.sp,
                       fontWeight: FontWeight.w500,
@@ -2992,7 +2992,7 @@ class ScratchCardDetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 6.h),
                   Text(
-                    "You've got a scratch card reward!",
+                    TranslationUtils.tr('scratch_card_screen_you_ve_got_a_scratch_card'),
                     style: TextStyle(
                       fontSize: 14.sp,
                       color: AppColors.textGrey,
@@ -3040,7 +3040,7 @@ class ScratchCardDetailScreen extends StatelessWidget {
                   return Column(
                     children: [
                       Text(
-                        'Scratch the card to reveal\nyour reward',
+                        TranslationUtils.tr('scratch_card_screen_scratch_the_card_to_reveal_your'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 20.sp,
@@ -3051,7 +3051,7 @@ class ScratchCardDetailScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 10.h),
                       Text(
-                        'Scratch at least 25% to unlock your reward.\nCredited to your trading account.',
+                        TranslationUtils.tr('scratch_card_screen_scratch_at_least_25_to_unlock'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13.sp,
@@ -3102,7 +3102,7 @@ class _ScratchCardDialog extends StatelessWidget {
             children: [
               if (ctrl.hasTriggeredReveal.value) ...[
                 Text(
-                  'Hooray! 🎉',
+                  TranslationUtils.tr('scratch_card_screen_hooray'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
@@ -3112,7 +3112,7 @@ class _ScratchCardDialog extends StatelessWidget {
                 ),
                 SizedBox(height: 6.h),
                 Text(
-                  "You've got a scratch card reward!",
+                  TranslationUtils.tr('scratch_card_screen_you_ve_got_a_scratch_card'),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -3159,7 +3159,7 @@ class _ScratchCardDialog extends StatelessWidget {
                 return Column(
                   children: [
                     Text(
-                      'Scratch the card to reveal\nyour reward',
+                      TranslationUtils.tr('scratch_card_screen_scratch_the_card_to_reveal_your'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 18.sp,
@@ -3170,7 +3170,7 @@ class _ScratchCardDialog extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'Scratch at least 25% to unlock your reward.\nCredited to your trading account.',
+                      TranslationUtils.tr('scratch_card_screen_scratch_at_least_25_to_unlock'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12.sp,
@@ -3253,7 +3253,7 @@ class _RevealingCardState extends State<_RevealingCard> {
 
               SizedBox(height: 16.h),
               Text(
-                'Revealing your reward...',
+                TranslationUtils.tr('scratch_card_screen_revealing_your_reward'),
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: AppColors.primary,
@@ -3455,7 +3455,7 @@ class _RewardContent extends StatelessWidget {
                 SizedBox(height: 8.h),
                 // Status text
                 Text(
-                  hasResult ? 'Reward Unlocked!' : 'Scratch to reveal',
+                  hasResult ? TranslationUtils.tr('scratch_card_screen_reward_unlocked_2') : TranslationUtils.tr('scratch_card_screen_scratch_to_reveal'),
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
@@ -3549,7 +3549,7 @@ class _RevealedCard extends StatelessWidget {
                     )
                   else
                     Text(
-                      'Better luck\nnext time!',
+                      TranslationUtils.tr('scratch_card_screen_better_luck_next_time'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 22.sp,
@@ -3559,7 +3559,7 @@ class _RevealedCard extends StatelessWidget {
                     ),
                   SizedBox(height: 8.h),
                   Text(
-                    isWin ? 'Reward Unlocked!' : 'No reward this time',
+                    isWin ? TranslationUtils.tr('scratch_card_screen_reward_unlocked_2') : TranslationUtils.tr('scratch_card_screen_no_reward_this_time'),
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
@@ -3614,7 +3614,7 @@ class _WinResultDialog extends StatelessWidget {
               children: [
                 // Cup icon
                 Text(
-                  'Congratulations! 🎉',
+                  TranslationUtils.tr('congratulations_title'),
                   style: TextStyle(
                     fontSize: 22.sp,
                     fontWeight: FontWeight.w600,
@@ -3625,7 +3625,7 @@ class _WinResultDialog extends StatelessWidget {
                 SizedBox(height: 10.h),
 
                 Text(
-                  'You won',
+                  TranslationUtils.tr('scratch_card_screen_you_won'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     color: AppColors.textPrimary,
@@ -3699,7 +3699,7 @@ class _WinResultDialog extends StatelessWidget {
                       elevation: 0,
                     ),
                     child: Text(
-                      'Done',
+                      TranslationUtils.tr('navigation_done'),
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w700,
@@ -3740,7 +3740,7 @@ class _CreditStatusBadge extends StatelessWidget {
             SizedBox(width: 6.w),
             Flexible(
               child: Text(
-                'Credit failed: ${reveal.creditError.isNotEmpty ? reveal.creditError : 'Please contact support'}',
+                TranslationUtils.trArgs('scratch_card_screen_credit_failed', {'is_not_empty': '${reveal.creditError.isNotEmpty ? reveal.creditError : 'Please contact support'}'}),
                 style: TextStyle(
                   fontSize: 11.sp,
                   color: AppColors.warningBg,
@@ -3835,7 +3835,7 @@ class _LoseResultDialog extends StatelessWidget {
                   SizedBox(height: 20.h),
 
                   Text(
-                    'Better Luck Next Time!',
+                    TranslationUtils.tr('scratch_card_screen_better_luck_next_time_2'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
@@ -3866,7 +3866,7 @@ class _LoseResultDialog extends StatelessWidget {
                   elevation: 0,
                 ),
                 child: Text(
-                  'Done',
+                  TranslationUtils.tr('navigation_done'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
@@ -3965,7 +3965,7 @@ class _CreateScratchAccountDialogState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Create Scratch Account',
+                        TranslationUtils.tr('scratch_card_screen_create_scratch_account'),
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w700,
@@ -3973,7 +3973,7 @@ class _CreateScratchAccountDialogState
                         ),
                       ),
                       Text(
-                        'Required to scratch and reveal rewards',
+                        TranslationUtils.tr('scratch_card_screen_required_to_scratch_and_reveal_rewards'),
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.textGrey,
@@ -3988,7 +3988,7 @@ class _CreateScratchAccountDialogState
 
             // Main password
             Text(
-              'Main Password',
+              TranslationUtils.tr('scratch_card_screen_main_password'),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
@@ -3998,7 +3998,7 @@ class _CreateScratchAccountDialogState
             SizedBox(height: 6.h),
             _PasswordField(
               controller: _mainPwCtrl,
-              hint: 'Enter main password',
+              hint: TranslationUtils.tr('scratch_card_screen_enter_main_password'),
               obscure: !_showMainPw,
               onToggle: () => setState(() => _showMainPw = !_showMainPw),
             ),
@@ -4006,7 +4006,7 @@ class _CreateScratchAccountDialogState
 
             // Investor password
             Text(
-              'Investor Password',
+              TranslationUtils.tr('create_account_investor_password'),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
@@ -4016,7 +4016,7 @@ class _CreateScratchAccountDialogState
             SizedBox(height: 6.h),
             _PasswordField(
               controller: _investorPwCtrl,
-              hint: 'Enter investor password',
+              hint: TranslationUtils.tr('create_account_enter_investor_password'),
               obscure: !_showInvestorPw,
               onToggle:
                   () => setState(() => _showInvestorPw = !_showInvestorPw),
@@ -4058,7 +4058,7 @@ class _CreateScratchAccountDialogState
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                       ),
                       child: Text(
-                        'Cancel',
+                        TranslationUtils.tr('ticket_cancel'),
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
@@ -4090,7 +4090,7 @@ class _CreateScratchAccountDialogState
                                 ),
                               )
                               : Text(
-                                'Create',
+                                TranslationUtils.tr('scratch_card_screen_create'),
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,

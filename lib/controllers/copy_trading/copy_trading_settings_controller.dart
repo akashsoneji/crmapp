@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class WalletTransaction {
   final String type;
   final String title;
@@ -51,7 +52,7 @@ class CopyTradingSettingsController extends GetxController {
       <WalletTransaction>[
         WalletTransaction(
           type: 'Copytrading',
-          title: 'Adding investment',
+          title: TranslationUtils.tr('copy_trading_settings_controller_adding_investment'),
           date: '02 March, 2026, 9:53',
           status: 'Complete',
           requestId: 'CT4842146',
@@ -61,7 +62,7 @@ class CopyTradingSettingsController extends GetxController {
         ),
         WalletTransaction(
           type: 'Copytrading',
-          title: 'Investing with master trader',
+          title: TranslationUtils.tr('copy_trading_settings_controller_investing_with_master_trader'),
           date: '02 March, 2026, 9:53',
           status: 'Complete',
           requestId: 'CT4415812',
@@ -71,7 +72,7 @@ class CopyTradingSettingsController extends GetxController {
         ),
         WalletTransaction(
           type: 'USDT',
-          title: 'Deposit',
+          title: TranslationUtils.tr('dashboard_deposit'),
           date: '02 March, 2026, 9:53',
           status: 'Complete',
           requestId: 'D38021786',

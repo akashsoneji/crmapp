@@ -383,7 +383,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                   ),
                 ),
         decoration: InputDecoration(
-          labelText: 'Transfer From',
+          labelText: TranslationUtils.tr('wallet_transfer_from'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -437,7 +437,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                   ),
                 ),
         decoration: InputDecoration(
-          labelText: 'Transfer to',
+          labelText: TranslationUtils.tr('internal_transfer_screen_transfer_to'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -487,7 +487,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
     if (raw.isNotEmpty && raw != '0.00' && limit != null) {
       final entered = double.tryParse(raw);
       if (entered != null && entered > limit) {
-        error = 'Maximum transfer is \$${limit.toStringAsFixed(2)}';
+        error = TranslationUtils.trArgs('internal_transfer_screen_maximum_transfer_is', {'limit': '${limit.toStringAsFixed(2)}'});
       }
     }
 
@@ -514,13 +514,13 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
           decimal: true,
         ),
         decoration: InputDecoration(
-          labelText: 'Amount',
+          labelText: TranslationUtils.tr('trade_amount'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           errorText: error,
           errorStyle: TextStyle(color: AppColors.error, fontSize: 12.sp),
           helperText: limit != null
-              ? 'Available for transfer: \$${limit.toStringAsFixed(2)}'
+              ? TranslationUtils.trArgs('internal_transfer_screen_available_for_transfer', {'limit': '${limit.toStringAsFixed(2)}'})
               : null,
           helperStyle: TextStyle(color: AppColors.textGrey, fontSize: 12.sp),
           contentPadding: EdgeInsets.symmetric(
@@ -561,7 +561,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
         readOnly: _showOtpSection,
         maxLines: 3,
         decoration: InputDecoration(
-          labelText: 'Comment',
+          labelText: TranslationUtils.tr('internal_transfer_screen_comment'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -637,7 +637,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                     ButtonLoadingWidget(size: 18.0, color: AppColors.pureWhite),
                     SizedBox(width: 10.w),
                     Text(
-                      _showOtpSection ? 'Submitting...' : 'Sending OTP...',
+                      _showOtpSection ? TranslationUtils.tr('internal_transfer_screen_submitting') : TranslationUtils.tr('internal_transfer_screen_sending_otp'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w600,
@@ -647,7 +647,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                   ],
                 )
                 : Text(
-                  _showOtpSection ? 'Submit OTP' : 'Transfer Now',
+                  _showOtpSection ? TranslationUtils.tr('internal_transfer_screen_submit_otp') : TranslationUtils.tr('internal_transfer_screen_transfer_now'),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -829,11 +829,11 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                         ),
                         child: Text(
                           accountType == 'wallet'
-                              ? 'Wallet'
+                              ? TranslationUtils.tr('wallet')
                               : accountType == 'ib'
                               ? FlavorConfig.instance.appName
                               : accountType == 'ibmwallet'
-                              ? 'IB Wallet'
+                              ? TranslationUtils.tr('internal_transfer_screen_ib_wallet')
                               : (item['account'] as UserMT5Account)
                                   .masterGroupId,
                           style: TextStyle(
@@ -1064,11 +1064,11 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
                         ),
                         child: Text(
                           accountType == 'wallet'
-                              ? 'Wallet'
+                              ? TranslationUtils.tr('wallet')
                               : accountType == 'ib'
                               ? FlavorConfig.instance.appName
                               : accountType == 'ibmwallet'
-                              ? 'IB Wallet'
+                              ? TranslationUtils.tr('internal_transfer_screen_ib_wallet')
                               : (item['account'] as UserMT5Account)
                                   .masterGroupId,
                           style: TextStyle(
@@ -1390,7 +1390,7 @@ class _InternalTransferScreenState extends State<InternalTransferScreen> {
       final limit = _getTransferFromLimit();
       if (limit != null && parsedAmount > limit) {
         CustomToastService.showError(
-          message: 'Amount cannot exceed available limit of \$${limit.toStringAsFixed(2)}',
+          message: TranslationUtils.trArgs('internal_transfer_screen_amount_cannot_exceed_available_limit_of', {'limit': '${limit.toStringAsFixed(2)}'}),
         );
         return;
       }

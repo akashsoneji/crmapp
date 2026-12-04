@@ -1325,7 +1325,7 @@ class _IbmManagerPortalScreenState extends State<IbmManagerPortalScreen> {
               if (account.isNotEmpty) ...[
                 SizedBox(height: 2.h),
                 Text(
-                  'TA#$account',
+                  TranslationUtils.trArgs('ibm_manager_portal_screen_ta', {'account': '$account'}),
                   style: TextStyle(fontSize: 9.sp, color: AppColors.textGrey),
                 ),
               ],

@@ -148,7 +148,7 @@ class _SearchHeader extends StatelessWidget {
                     )
                   : SheetIconButtonNew(
                       icon: Icons.close_rounded,
-                      tooltip: 'Clear search',
+                      tooltip: TranslationUtils.tr('instrument_search_sheet_new_clear_search'),
                       onPressed: controller.clearQuery,
                     ),
             ),
@@ -270,10 +270,10 @@ class _FavoritesList extends StatelessWidget {
         return const Center(child: CircularProgressIndicator());
       }
       if (items.isEmpty) {
-        return const _EmptyState(
+        return  _EmptyState(
           icon: Icons.star_border_rounded,
-          title: 'No favourites added',
-          subtitle: 'Add symbols from the Quote tab',
+          title: TranslationUtils.tr('search_instruments_screen_no_favourites_added'),
+          subtitle: TranslationUtils.tr('search_instruments_screen_add_symbols_from_the_quote_tab'),
         );
       }
       return ListView.separated(
@@ -346,8 +346,8 @@ class _FavoriteToggle extends StatelessWidget {
           InstrumentSearchSheetController.stripSuffix(symbol.displaySymbol);
       return IconButton(
         tooltip: isFavorite
-            ? 'Remove $name from favourites'
-            : 'Add $name to favourites',
+            ? TranslationUtils.trArgs('instrument_search_sheet_new_remove_from_favourites', {'name': '$name'})
+            : TranslationUtils.trArgs('instrument_search_sheet_new_add_to_favourites', {'name': '$name'}),
         constraints: BoxConstraints.tightFor(width: 44.r, height: 44.r),
         padding: EdgeInsets.zero,
         onPressed: () => controller.toggleFavorite(symbol),
@@ -454,7 +454,7 @@ class InstrumentRowNew extends StatelessWidget {
                         Icons.check_circle_rounded,
                         size: 18.r,
                         color: AppColors.sheetSelectedOutline,
-                        semanticLabel: 'Current symbol',
+                        semanticLabel: TranslationUtils.tr('instrument_search_sheet_new_current_symbol'),
                       ),
                     ),
                 ],

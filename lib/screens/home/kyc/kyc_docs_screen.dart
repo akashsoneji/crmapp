@@ -91,7 +91,7 @@ class KycDocsScreen extends StatelessWidget {
                                   ),
                                   SizedBox(width: 8.w),
                                   Text(
-                                    'Uploading...',
+                                    TranslationUtils.tr('kyc_docs_screen_uploading'),
                                     style: AppTextStyles.black14600h1_71
                                         .copyWith(color: AppColors.whiteColor),
                                   ),
@@ -99,8 +99,8 @@ class KycDocsScreen extends StatelessWidget {
                               )
                               : Text(
                                 hasLocalSelection
-                                    ? 'Upload Selected Documents'
-                                    : 'Select Required Documents',
+                                    ? TranslationUtils.tr('kyc_docs_screen_upload_selected_documents')
+                                    : TranslationUtils.tr('kyc_docs_screen_select_required_documents'),
                                 style: AppTextStyles.black14600h1_71.copyWith(
                                   color: AppColors.whiteColor,
                                 ),
@@ -416,7 +416,7 @@ class KycDocsScreen extends StatelessWidget {
                 Icon(Icons.error_outline, color: AppColors.error, size: 32),
                 SizedBox(height: 8),
                 Text(
-                  'Error',
+                  TranslationUtils.tr('create_account_error'),
                   style: TextStyle(color: AppColors.error, fontSize: 12),
                 ),
               ],
@@ -467,7 +467,7 @@ class KycDocsScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
-            'Optional',
+            TranslationUtils.tr('pmam_create_plan_optional'),
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.whiteColor, fontSize: 12),
           ),
@@ -553,7 +553,7 @@ class KycDocsScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Upload ${_getDocumentDisplayName(documentType)}',
+                        TranslationUtils.trArgs('kyc_docs_screen_upload', {'document_type': '${_getDocumentDisplayName(documentType)}'}),
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w600,
@@ -661,13 +661,13 @@ class KycDocsScreen extends StatelessWidget {
   String _getDocumentDisplayName(String documentType) {
     switch (documentType) {
       case 'id_proof_front':
-        return 'ID Proof Front';
+        return TranslationUtils.tr('kyc_id_proof_front');
       case 'id_proof_back':
-        return 'ID Proof Back';
+        return TranslationUtils.tr('kyc_id_proof_back');
       case 'address_proof_front':
-        return 'Address Proof Front';
+        return TranslationUtils.tr('kyc_address_proof_front');
       case 'address_proof_back':
-        return 'Address Proof Back';
+        return TranslationUtils.tr('kyc_address_proof_back');
       default:
         return 'Document';
     }

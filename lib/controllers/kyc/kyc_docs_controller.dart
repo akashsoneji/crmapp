@@ -630,7 +630,7 @@ class KycDocsController extends GetxController {
       // Enforce gating at controller level as a safety net
       if (!canUpload(documentType)) {
         CustomToastService.showInfo(
-          message: 'This document is optional or not allowed to upload now',
+          message: TranslationUtils.tr('kyc_docs_controller_this_document_is_optional_or_not'),
         );
         return;
       }
@@ -642,7 +642,7 @@ class KycDocsController extends GetxController {
         await _initializeCamera();
         if (_cameras == null || _cameras!.isEmpty) {
           CustomToastService.showError(
-            message: 'No camera available on this device.',
+            message: TranslationUtils.tr('kyc_bank_controller_no_camera_available_on_this_device'),
           );
           return;
         }
@@ -679,7 +679,7 @@ class KycDocsController extends GetxController {
           await CameraPermissionHelper.showPermissionSettingsDialog();
         } else {
           CustomToastService.showError(
-            message: 'Failed to start camera: ${e.toString()}',
+            message: TranslationUtils.trArgs('kyc_docs_controller_failed_to_start_camera', {'e': '${e.toString()}'}),
           );
         }
         await cameraController?.dispose();
@@ -694,7 +694,7 @@ class KycDocsController extends GetxController {
       if (_isCameraPermissionError(e)) {
         await CameraPermissionHelper.showPermissionSettingsDialog();
       } else {
-        CustomToastService.showError(message: 'Error starting camera: $e');
+        CustomToastService.showError(message: TranslationUtils.trArgs('kyc_docs_controller_error_starting_camera', {'e': '$e'}));
       }
       await cameraController?.dispose();
       cameraController = null;
@@ -705,13 +705,13 @@ class KycDocsController extends GetxController {
   Future<void> captureImage() async {
     if (cameraController == null || !cameraController!.value.isInitialized) {
       CustomToastService.showError(
-        message: 'Camera is not ready. Please wait.',
+        message: TranslationUtils.tr('kyc_bank_controller_camera_is_not_ready_please_wait'),
       );
       return;
     }
 
     if (_currentDocumentType == null) {
-      CustomToastService.showError(message: 'Document type not set.');
+      CustomToastService.showError(message: TranslationUtils.tr('kyc_docs_controller_document_type_not_set'));
       return;
     }
 
@@ -746,7 +746,7 @@ class KycDocsController extends GetxController {
           '⚠️ Large image detected: ${(fileSize / 1024).toStringAsFixed(2)} KB',
         );
         CustomToastService.showWarning(
-          message: 'Large image detected. Upload may take longer.',
+          message: TranslationUtils.tr('kyc_docs_controller_large_image_detected_upload_may_take'),
         );
       }
 
@@ -769,11 +769,11 @@ class KycDocsController extends GetxController {
       // Clear document type
       _currentDocumentType = null;
 
-      CustomToastService.showSuccess(message: 'Image captured successfully!');
+      CustomToastService.showSuccess(message: TranslationUtils.tr('kyc_bank_controller_image_captured_successfully'));
     } catch (e) {
       print('❌ Error capturing image: $e');
       CustomToastService.showError(
-        message: 'Failed to capture image: ${e.toString()}',
+        message: TranslationUtils.trArgs('kyc_bank_controller_failed_to_capture_image', {'e': '${e.toString()}'}),
       );
 
       // Clean up on error
@@ -803,7 +803,7 @@ class KycDocsController extends GetxController {
       // Enforce gating at controller level as a safety net
       if (!canUpload(documentType)) {
         CustomToastService.showInfo(
-          message: 'This document is optional or not allowed to upload now',
+          message: TranslationUtils.tr('kyc_docs_controller_this_document_is_optional_or_not'),
         );
         return;
       }
@@ -829,7 +829,7 @@ class KycDocsController extends GetxController {
             '⚠️ Large image detected: ${(fileSize / 1024).toStringAsFixed(2)} KB',
           );
           CustomToastService.showWarning(
-            message: 'Large image detected. Upload may take longer.',
+            message: TranslationUtils.tr('kyc_docs_controller_large_image_detected_upload_may_take'),
           );
         }
 
@@ -849,12 +849,12 @@ class KycDocsController extends GetxController {
         }
 
         // Don't auto-upload - wait for save button press
-        CustomToastService.showSuccess(message: 'Image selected successfully!');
+        CustomToastService.showSuccess(message: TranslationUtils.tr('kyc_docs_controller_image_selected_successfully'));
       }
     } catch (e) {
       print('❌ Error picking image from gallery: $e');
-      errorMessage.value = 'Error picking image: $e';
-      CustomToastService.showError(message: 'Error picking image: $e');
+      errorMessage.value = TranslationUtils.trArgs('kyc_docs_controller_error_picking_image', {'e': '$e'});
+      CustomToastService.showError(message: TranslationUtils.trArgs('kyc_docs_controller_error_picking_image', {'e': '$e'}));
     }
   }
 
@@ -921,7 +921,7 @@ class KycDocsController extends GetxController {
         existingDocuments.assignAll(mapped);
       }
     } catch (e) {
-      errorMessage.value = 'Error fetching KYC status: $e';
+      errorMessage.value = TranslationUtils.trArgs('kyc_docs_controller_error_fetching_kyc_status', {'e': '$e'});
     } finally {
       isLoading.value = false;
     }
@@ -1045,13 +1045,13 @@ class KycDocsController extends GetxController {
   String _getDocumentDisplayName(String documentType) {
     switch (documentType) {
       case 'id_proof_front':
-        return 'ID Proof Front';
+        return TranslationUtils.tr('kyc_id_proof_front');
       case 'id_proof_back':
-        return 'ID Proof Back';
+        return TranslationUtils.tr('kyc_id_proof_back');
       case 'address_proof_front':
-        return 'Address Proof Front';
+        return TranslationUtils.tr('kyc_address_proof_front');
       case 'address_proof_back':
-        return 'Address Proof Back';
+        return TranslationUtils.tr('kyc_address_proof_back');
       default:
         return 'Document';
     }
@@ -1187,19 +1187,19 @@ class KycDocsController extends GetxController {
       await _loadKycStatus();
 
       if (attempted == 0) {
-        CustomToastService.showError(message: 'Please select a document first');
+        CustomToastService.showError(message: TranslationUtils.tr('kyc_docs_controller_please_select_a_document_first'));
       } else if (succeeded == attempted) {
-        CustomToastService.showSuccess(message: 'Upload successful');
+        CustomToastService.showSuccess(message: TranslationUtils.tr('kyc_docs_controller_upload_successful'));
       } else {
         CustomToastService.showError(
           message: errorMessage.value.isNotEmpty
               ? errorMessage.value
-              : 'Some documents failed to upload. Please re-upload.',
+              : TranslationUtils.tr('kyc_docs_controller_some_documents_failed_to_upload_please'),
         );
       }
     } catch (e) {
-      errorMessage.value = 'Error uploading documents: $e';
-      CustomToastService.showError(message: 'Error uploading documents: $e');
+      errorMessage.value = TranslationUtils.trArgs('kyc_docs_controller_error_uploading_documents', {'e': '$e'});
+      CustomToastService.showError(message: TranslationUtils.trArgs('kyc_docs_controller_error_uploading_documents', {'e': '$e'}));
     } finally {
       isLoading.value = false;
       uploadProgress.clear();

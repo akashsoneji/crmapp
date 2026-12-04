@@ -337,14 +337,14 @@ class _MoreScreenState extends State<MoreScreen> with WidgetsBindingObserver {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Switch Account',
+                            TranslationUtils.tr('more_screen_switch_account'),
                             style: AppTextStyles.heading,
                           ),
                           SizedBox(height: 2.h),
                           Text(
                             profiles.isEmpty
-                                ? 'No accounts yet'
-                                : '${profiles.length} account${profiles.length == 1 ? '' : 's'} linked',
+                                ? TranslationUtils.tr('more_screen_no_accounts_yet')
+                                : TranslationUtils.trArgs('more_screen_account_linked', {'profiles': '${profiles.length}', 'profiles2': '${profiles.length == 1 ? '' : 's'}'}),
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: AppColors.textGrey,
@@ -398,7 +398,7 @@ class _MoreScreenState extends State<MoreScreen> with WidgetsBindingObserver {
                           ),
                           SizedBox(height: 10.h),
                           Text(
-                            'No accounts yet',
+                            TranslationUtils.tr('more_screen_no_accounts_yet'),
                             style: TextStyle(
                               color: AppColors.textGrey,
                               fontSize: 14.sp,
@@ -407,7 +407,7 @@ class _MoreScreenState extends State<MoreScreen> with WidgetsBindingObserver {
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            'Tap "Add New Broker" to link your first account.',
+                            TranslationUtils.tr('more_screen_tap_add_new_broker_to_link'),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color:
@@ -514,7 +514,7 @@ class _MoreScreenState extends State<MoreScreen> with WidgetsBindingObserver {
                         ),
                         SizedBox(width: 6.w),
                         Text(
-                          'Add New Broker',
+                          TranslationUtils.tr('more_screen_add_new_broker'),
                           style: TextStyle(
                             color: AppColors.whiteColor,
                             fontSize: 15.sp,
@@ -2231,7 +2231,7 @@ class _OneClickTradingMenuItemState extends State<_OneClickTradingMenuItem> {
           SizedBox(width: 14.w),
           Expanded(
             child: Text(
-              'One Click Trading',
+              TranslationUtils.tr('more_screen_one_click_trading'),
               style: TextStyle(
                 fontFamily: 'Roboto',
                 fontSize: 14.sp,

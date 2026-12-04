@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Global wrapper that:
 /// 1. Dismisses the on-screen keyboard when the user taps anywhere outside a
 ///    text field (works on both Android and iOS).
@@ -149,8 +150,8 @@ class _DoneBar extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   foregroundColor: const Color(0xFF007AFF),
                 ),
-                child: const Text(
-                  'Done',
+                child:  Text(
+                  TranslationUtils.tr('navigation_done'),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

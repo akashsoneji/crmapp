@@ -90,8 +90,8 @@ class GlobalDrawer extends StatelessWidget {
                       Get.back(closeOverlays: true);
                       if (Get.isRegistered<AppNotificationController>()) {
                         Get.find<AppNotificationController>().showInfo(
-                          message: 'Notifications coming soon',
-                          title: 'Info',
+                          message: TranslationUtils.tr('global_drawer_notifications_coming_soon'),
+                          title: TranslationUtils.tr('global_drawer_info'),
                         );
                       }
                     },
@@ -103,8 +103,8 @@ class GlobalDrawer extends StatelessWidget {
                       Get.back(closeOverlays: true);
                       if (Get.isRegistered<AppNotificationController>()) {
                         Get.find<AppNotificationController>().showInfo(
-                          message: 'About section coming soon',
-                          title: 'Info',
+                          message: TranslationUtils.tr('global_drawer_about_section_coming_soon'),
+                          title: TranslationUtils.tr('global_drawer_info'),
                         );
                       }
                     },

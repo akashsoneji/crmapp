@@ -110,6 +110,7 @@ import '../screens/notifications/presentation/pages/notifications_screen.dart';
 import '../screens/notifications/bindings/notification_binding.dart';
 import '../screens/home/more/trading_central/trading_central_screen.dart';
 
+import 'package:crm_app/services/language_service.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -560,7 +561,7 @@ class AppPages {
         final args = Get.arguments as Map<String, dynamic>?;
         return WebViewScreen(
           url: args?['checkoutUrl'] ?? '',
-          title: args?['title'] ?? 'Cregis Payment',
+          title: args?['title'] ?? TranslationUtils.tr('app_pages_cregis_payment'),
         );
       },
     ),

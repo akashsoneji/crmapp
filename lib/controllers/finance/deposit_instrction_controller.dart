@@ -155,8 +155,8 @@ class DepositInstructionController extends GetxController {
     } catch (e) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to fetch crypto address: ${e.toString()}',
-          title: 'Error',
+          message: TranslationUtils.trArgs('deposit_instrction_controller_failed_to_fetch_crypto_address', {'e': '${e.toString()}'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     } finally {
@@ -171,8 +171,8 @@ class DepositInstructionController extends GetxController {
     if (cameras == null || cameras!.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'No camera available on this device.',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_bank_controller_no_camera_available_on_this_device'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -199,8 +199,8 @@ class DepositInstructionController extends GetxController {
       print('Error starting camera: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to start camera: ${e.toString()}',
-          title: 'Error',
+          message: TranslationUtils.trArgs('kyc_docs_controller_failed_to_start_camera', {'e': '${e.toString()}'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       await cameraController?.dispose();
@@ -217,8 +217,8 @@ class DepositInstructionController extends GetxController {
     if (cameraController == null || !cameraController!.value.isInitialized) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Camera is not ready. Please wait.',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_bank_controller_camera_is_not_ready_please_wait'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -245,16 +245,16 @@ class DepositInstructionController extends GetxController {
 
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showSuccess(
-          message: 'Payment proof captured successfully!',
-          title: 'Success',
+          message: TranslationUtils.tr('deposit_instrction_controller_payment_proof_captured_successfull'),
+          title: TranslationUtils.tr('create_account_success'),
         );
       }
     } catch (e) {
       print('Error capturing image: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to capture image: ${e.toString()}',
-          title: 'Error',
+          message: TranslationUtils.trArgs('kyc_bank_controller_failed_to_capture_image', {'e': '${e.toString()}'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
 
@@ -285,8 +285,8 @@ class DepositInstructionController extends GetxController {
         selectedImage.value = File(result.files.single.path!);
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
-            message: 'Image selected from gallery',
-            title: 'Success',
+            message: TranslationUtils.tr('deposit_instrction_controller_image_selected_from_gallery'),
+            title: TranslationUtils.tr('create_account_success'),
           );
         }
       }
@@ -294,8 +294,8 @@ class DepositInstructionController extends GetxController {
       print('Error picking image from gallery: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to pick image from gallery. Please try again.',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_bank_screen_failed_to_pick_image_from_gallery'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -305,7 +305,7 @@ class DepositInstructionController extends GetxController {
   void copyCryptoAddress() {
     // Clipboard.setData(ClipboardData(text: cryptoAddress.value));
 
-    CustomToastService.showSuccess(message: 'Copied');
+    CustomToastService.showSuccess(message: TranslationUtils.tr('deposit_instruction_copied'));
   }
 
   /// Submit deposit instruction (Bank, Crypto, Local, etc.)
@@ -314,7 +314,7 @@ class DepositInstructionController extends GetxController {
   ) async {
     if (selectedImage.value == null) {
       CustomToastService.showError(
-        message: 'Please upload a payment proof file',
+        message: TranslationUtils.tr('deposit_instruction_controller_please_upload_payment_proof_file'),
       );
       return;
     }
@@ -332,7 +332,7 @@ class DepositInstructionController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: response.message ?? 'Deposit request submitted successfully',
+          message: response.message ?? TranslationUtils.tr('deposit_instrction_controller_deposit_request_submitted_successf'),
         );
 
         // Mark dashboard MT5 accounts as stale so it refreshes when user returns to dashboard
@@ -353,7 +353,7 @@ class DepositInstructionController extends GetxController {
         // Clear image on error so user has to upload again
         selectedImage.value = null;
         CustomToastService.showError(
-          message: response.message ?? 'Deposit submission failed',
+          message: response.message ?? TranslationUtils.tr('deposit_instrction_controller_deposit_submission_failed'),
         );
       }
     } catch (e, t) {
@@ -362,7 +362,7 @@ class DepositInstructionController extends GetxController {
       // Clear image on error so user has to upload again
       selectedImage.value = null;
       CustomToastService.showError(
-        message: 'Error while submitting deposit: $e',
+        message: TranslationUtils.trArgs('deposit_instrction_controller_error_while_submitting_deposit', {'e': '$e'}),
       );
     } finally {
       isLoading.value = false;
@@ -375,7 +375,7 @@ class DepositInstructionController extends GetxController {
   ) async {
     if (selectedImage.value == null) {
       CustomToastService.showError(
-        message: 'Please upload a payment proof file',
+        message: TranslationUtils.tr('deposit_instruction_controller_please_upload_payment_proof_file'),
       );
       return;
     }
@@ -393,7 +393,7 @@ class DepositInstructionController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: response.message ?? 'Deposit request submitted successfully',
+          message: response.message ?? TranslationUtils.tr('deposit_instrction_controller_deposit_request_submitted_successf'),
         );
 
         try {
@@ -411,7 +411,7 @@ class DepositInstructionController extends GetxController {
       } else {
         selectedImage.value = null;
         CustomToastService.showError(
-          message: response.message ?? 'Deposit submission failed',
+          message: response.message ?? TranslationUtils.tr('deposit_instrction_controller_deposit_submission_failed'),
         );
       }
     } catch (e, t) {
@@ -419,7 +419,7 @@ class DepositInstructionController extends GetxController {
       print("object   imsgr error $e");
       selectedImage.value = null;
       CustomToastService.showError(
-        message: 'Error while submitting deposit: $e',
+        message: TranslationUtils.trArgs('deposit_instrction_controller_error_while_submitting_deposit', {'e': '$e'}),
       );
     } finally {
       isLoading.value = false;
@@ -437,7 +437,7 @@ class DepositInstructionController extends GetxController {
   }) async {
     if (requireNetwork && selectedCregisNetwork.value.isEmpty) {
       CustomToastService.showError(
-        message: 'Please select a network',
+        message: TranslationUtils.tr('deposit_instruction_controller_please_select_network'),
       );
       return;
     }
@@ -493,22 +493,22 @@ print("object   imsgr cregisCheckoutUrl.value ${cregisCheckoutUrl.value}");
         } else if (cregisDepositAddress.value.isNotEmpty) {
           // Address flow - show address + start polling
           CustomToastService.showSuccess(
-            message: 'Deposit address created. Send crypto to the address shown.',
+            message: TranslationUtils.tr('deposit_instrction_controller_deposit_address_created_send_crypt'),
           );
         } else {
           CustomToastService.showError(
-            message: 'No deposit address or checkout URL returned',
+            message: TranslationUtils.tr('deposit_instrction_controller_no_deposit_address_or_checkout_url'),
           );
         }
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to create deposit',
+          message: response.message ?? TranslationUtils.tr('deposit_instrction_controller_failed_to_create_deposit'),
         );
       }
     } catch (e) {
       print('Error creating Cregis deposit address: $e');
       CustomToastService.showError(
-        message: 'Error creating deposit address: $e',
+        message: TranslationUtils.trArgs('deposit_instrction_controller_error_creating_deposit_address', {'e': '$e'}),
       );
     } finally {
       isAddressLoading.value = false;
@@ -698,7 +698,7 @@ print("object   imsgr cregisCheckoutUrl.value ${cregisCheckoutUrl.value}");
 
     if (cregisDepositAddress.value.isEmpty) {
       CustomToastService.showError(
-        message: 'Please generate a deposit address first',
+        message: TranslationUtils.tr('deposit_instrction_controller_please_generate_a_deposit_address'),
       );
       return;
     }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:crm_app/constants/color.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// One quick action shown inside [MoreProfileHero].
 class MoreQuickAction {
   final String svgIcon;
@@ -200,13 +201,13 @@ class MoreProfileHero extends StatelessWidget {
                   icon: isProfileVerified
                       ? Icons.remove_red_eye_outlined
                       : Icons.edit_outlined,
-                  tooltip: isProfileVerified ? 'View profile' : 'Edit profile',
+                  tooltip: isProfileVerified ? TranslationUtils.tr('more_new_widgets_view_profile') : TranslationUtils.tr('more_new_widgets_edit_profile'),
                   onTap: onProfileTap,
                 ),
                 if (onSwitchAccount != null)
                   _HeroIconButton(
                     icon: Icons.swap_horiz_rounded,
-                    tooltip: 'Switch account',
+                    tooltip: TranslationUtils.tr('more_new_widgets_switch_account'),
                     onTap: onSwitchAccount!,
                   ),
               ],

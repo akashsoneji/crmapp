@@ -131,7 +131,7 @@ class _ChangeProportionScreenState extends State<ChangeProportionScreen> {
             SvgPicture.asset('assets/svg/copy_trading/person_svg.svg'),
             SizedBox(width: 12),
             Text(
-              'Prime_traders',
+              TranslationUtils.tr('add_investment_screen_prime_traders'),
               style: AppTextStyles.bodyText.copyWith(fontSize: 15, fontWeight: FontWeight.w600),
             ),
           ],

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/controllers/app_notification_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class OtpModal extends StatefulWidget {
   final String email;
   final String? phoneNumber;
@@ -148,8 +149,8 @@ class _OtpModalState extends State<OtpModal> {
               // Title
               Text(
                 widget.isEmailVerification
-                    ? 'Verify Email'
-                    : 'Verify Mobile Number',
+                    ? TranslationUtils.tr('otp_modal_verify_email')
+                    : TranslationUtils.tr('otp_modal_verify_mobile_number'),
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w600,
@@ -161,8 +162,8 @@ class _OtpModalState extends State<OtpModal> {
               // Instructions - ✅ FIXED: Changed from "5-digit" to use dynamic otpLength
               Text(
                 widget.isEmailVerification
-                    ? 'Enter the ${widget.otpLength}-digit code we\'ve sent to your email'
-                    : 'Enter the ${widget.otpLength}-digit code we\'ve sent to your number',
+                    ? TranslationUtils.trArgs('otp_modal_enter_the_digit_code_we_ve', {'otp_length': '${widget.otpLength}'})
+                    : TranslationUtils.trArgs('otp_modal_enter_the_digit_code_we_ve_2', {'otp_length': '${widget.otpLength}'}),
                 style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
                 textAlign: TextAlign.center,
               ),
@@ -212,7 +213,7 @@ class _OtpModalState extends State<OtpModal> {
                     elevation: 0,
                   ),
                   child: Text(
-                    'Verify',
+                    TranslationUtils.tr('verify_code_button'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -228,13 +229,13 @@ class _OtpModalState extends State<OtpModal> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Didn\'t receive the code? ',
+                    TranslationUtils.tr('otp_modal_didn_t_receive_the_code'),
                     style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
                   ),
                   TextButton(
                     onPressed: _handleResendOtp,
                     child: Text(
-                      'Resend',
+                      TranslationUtils.tr('otp_modal_resend'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w600,
@@ -470,16 +471,16 @@ class _OtpModalState extends State<OtpModal> {
         Get.back(closeOverlays: true); // Close modal
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
-            message: 'OTP verified successfully!',
-            title: 'Success',
+            message: TranslationUtils.tr('otp_modal_otp_verified_successfully'),
+            title: TranslationUtils.tr('create_account_success'),
           );
         }
       }
     } else {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter a valid ${widget.otpLength}-digit OTP',
-          title: 'Error',
+          message: TranslationUtils.trArgs('otp_modal_please_enter_a_valid_digit_otp', {'otp_length': '${widget.otpLength}'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -493,8 +494,8 @@ class _OtpModalState extends State<OtpModal> {
       // Default behavior
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showSuccess(
-          message: 'OTP resent successfully!',
-          title: 'Success',
+          message: TranslationUtils.tr('verify_code_otp_resent'),
+          title: TranslationUtils.tr('create_account_success'),
         );
       }
     }

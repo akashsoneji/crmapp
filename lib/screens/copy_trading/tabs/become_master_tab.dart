@@ -205,7 +205,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                     },
                   ),
                   _buildStepCard(
-                    title: 'Copy Trading Application',
+                    title: TranslationUtils.tr('become_master_tab_copy_trading_application'),
                     titleKey: 'become_master_tab_copy_trading_application',
                     completed:
                         status == CopyTradingMasterApplicationStatus.approved,

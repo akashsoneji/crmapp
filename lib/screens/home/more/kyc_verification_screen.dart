@@ -437,7 +437,7 @@ class KycVerificationScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'Choose\nDocument Type',
+                    TranslationUtils.tr('kyc_verification_screen_choose_document_type'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 22,
@@ -448,7 +448,7 @@ class KycVerificationScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Make sure the document includes a\npicture of your face.',
+                    TranslationUtils.tr('kyc_verification_screen_make_sure_the_document_includes_a'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,

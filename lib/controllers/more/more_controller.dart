@@ -10,6 +10,7 @@ import 'package:crm_app/controllers/tenax_broker_selection_controller.dart';
 
 import 'dart:convert';
 
+import 'package:crm_app/services/language_service.dart';
 DashboardModel dashboardModelFromJson(String str) =>
     DashboardModel.fromJson(json.decode(str));
 
@@ -793,7 +794,7 @@ class MoreController extends GetxController {
         );
       }
     } catch (e, t) {
-      errorMessage.value = 'Error loading more screen data: $e';
+      errorMessage.value = TranslationUtils.trArgs('more_controller_error_loading_more_screen_data', {'e': '$e'});
       print('Exception in loadMoreScreenData: $e');
       print('Exception in loadMoreScreenData: $t');
     } finally {

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/english_language_service.dart';
+
 Widget _panel({double textScale = 1.0}) {
   return ScreenUtilInit(
     designSize: const Size(375, 812),
@@ -81,12 +83,14 @@ Widget _panel({double textScale = 1.0}) {
 
 void main() {
   setUp(() {
+    putEnglishLanguageService();
     final view = TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     view.physicalSize = const Size(375, 812);
     view.devicePixelRatio = 1.0;
   });
 
   tearDown(() {
+    deleteLanguageService();
     final view = TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     view.resetPhysicalSize();
     view.resetDevicePixelRatio();

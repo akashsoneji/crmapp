@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -608,7 +609,7 @@ class NotificationService {
   }
 
   String _buildNotificationTitle(String symbol, String condition) {
-    return 'Price Alert: $symbol ${condition == 'above' ? '↑' : '↓'}';
+    return TranslationUtils.trArgs('notification_service_price_alert', {'symbol': '$symbol', 'condition': '${condition == 'above' ? '↑' : '↓'}'});
   }
 
   String _buildNotificationContent(

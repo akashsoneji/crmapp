@@ -159,7 +159,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
               leading: IconButton(
                 icon: const Icon(Icons.home_outlined),
                 color: AppColors.textPrimary,
-                tooltip: 'Back to home',
+                tooltip: TranslationUtils.tr('get_started_screen_back_to_home'),
                 onPressed: _restoreSessionAndExit,
               ),
             )
@@ -271,7 +271,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                                   );
                                 },
                                 child: Text(
-                                  "Back to search",
+                                  TranslationUtils.tr('get_started_screen_back_to_search'),
                                   style: TextStyle(
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.bold,

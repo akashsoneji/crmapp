@@ -11,6 +11,7 @@ import '../../../../constants/text_styles.dart';
 import '../../../../controllers/finance/internal_transfer_history_controller.dart';
 import '../../../../widgets/common_loading_widget.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class InternalTransferHistoryScreen extends StatefulWidget {
   const InternalTransferHistoryScreen({super.key});
 
@@ -64,7 +65,7 @@ class _InternalTransferHistoryScreenState
           iconHeight: 30.h,
         ),
         title: Text(
-          'Internal Transfer History',
+          TranslationUtils.tr('internal_transfer_history'),
           style: AppTextStyles.screenTitle,
         ),
         centerTitle: true,
@@ -141,7 +142,7 @@ class _InternalTransferHistoryScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Filter History',
+            TranslationUtils.tr('trade_screen_filter_history'),
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 15.sp,
@@ -154,7 +155,7 @@ class _InternalTransferHistoryScreenState
               Expanded(
                 child: Obx(
                   () => _buildFilterField(
-                    label: 'From Date',
+                    label: TranslationUtils.tr('internal_transfer_history_screen_from_date'),
                     value: _formatFilterDate(controller.fromDate.value),
                     icon: Icons.calendar_month_outlined,
                     onTap: () => _pickDate(isFromDate: true),
@@ -165,7 +166,7 @@ class _InternalTransferHistoryScreenState
               Expanded(
                 child: Obx(
                   () => _buildFilterField(
-                    label: 'To Date',
+                    label: TranslationUtils.tr('internal_transfer_history_screen_to_date'),
                     value: _formatFilterDate(controller.toDate.value),
                     icon: Icons.calendar_month_outlined,
                     onTap: () => _pickDate(isFromDate: false),
@@ -177,7 +178,7 @@ class _InternalTransferHistoryScreenState
           SizedBox(height: 10.h),
           Obx(
             () => _buildFilterField(
-              label: 'Status',
+              label: TranslationUtils.tr('ticket_status'),
               value: controller.selectedStatus.value.label,
               icon: Icons.keyboard_arrow_down_rounded,
               onTap: _showStatusSheet,
@@ -199,7 +200,7 @@ class _InternalTransferHistoryScreenState
                       ),
                     ),
                     child: Text(
-                      'Apply Filters',
+                      TranslationUtils.tr('internal_transfer_history_screen_apply_filters'),
                       style: TextStyle(
                         color: AppColors.whiteColor,
                         fontSize: 14.sp,
@@ -223,7 +224,7 @@ class _InternalTransferHistoryScreenState
                     ),
                   ),
                   child: Text(
-                    'Clear',
+                    TranslationUtils.tr('common_clear'),
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 14.sp,
@@ -317,7 +318,7 @@ class _InternalTransferHistoryScreenState
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
-              'Page ${pagination.currentPage} of ${pagination.lastPage}',
+              TranslationUtils.trArgs('internal_transfer_history_screen_page_of', {'current_page': '${pagination.currentPage}', 'last_page': '${pagination.lastPage}'}),
               style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 11.sp,
@@ -373,7 +374,7 @@ class _InternalTransferHistoryScreenState
                   children: [
                     Text(
                       item.reference.isEmpty
-                          ? 'Internal Transfer'
+                          ? TranslationUtils.tr('internal_transfer')
                           : item.reference,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -428,7 +429,7 @@ class _InternalTransferHistoryScreenState
               children: [
                 Expanded(
                   child: _buildAccountBlock(
-                    title: 'From',
+                    title: TranslationUtils.tr('tw_from_account'),
                     account: item.fromAccount,
                     alignment: CrossAxisAlignment.start,
                   ),
@@ -443,7 +444,7 @@ class _InternalTransferHistoryScreenState
                 ),
                 Expanded(
                   child: _buildAccountBlock(
-                    title: 'To',
+                    title: TranslationUtils.tr('pmam_trade_history_to'),
                     account: item.toAccount,
                     alignment: CrossAxisAlignment.end,
                     textAlign: TextAlign.end,
@@ -493,7 +494,7 @@ class _InternalTransferHistoryScreenState
         ),
         SizedBox(height: 6.h),
         Text(
-          displayName.isEmpty ? 'Account' : displayName,
+          displayName.isEmpty ? TranslationUtils.tr('settings_account') : displayName,
           textAlign: textAlign,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -543,8 +544,8 @@ class _InternalTransferHistoryScreenState
         padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
         child: Text(
           controller.hasNextPage
-              ? 'Scroll down to load more'
-              : 'You have reached the end',
+              ? TranslationUtils.tr('internal_transfer_history_screen_scroll_down_to_load_more')
+              : TranslationUtils.tr('internal_transfer_history_screen_you_have_reached_the_end'),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.icongrey,
@@ -577,7 +578,7 @@ class _InternalTransferHistoryScreenState
           ),
           SizedBox(height: 18.h),
           Text(
-            'No transfer history found',
+            TranslationUtils.tr('ib_transfer_commission_screen_no_transfer_history_found'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textPrimary,
@@ -587,7 +588,7 @@ class _InternalTransferHistoryScreenState
           ),
           SizedBox(height: 8.h),
           Text(
-            'Try changing the date or status filter.',
+            TranslationUtils.tr('internal_transfer_history_screen_try_changing_the_date_or_status'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.icongrey,
@@ -665,7 +666,7 @@ class _InternalTransferHistoryScreenState
                   ),
                   SizedBox(height: 18.h),
                   Text(
-                    'Select Status',
+                    TranslationUtils.tr('internal_transfer_history_screen_select_status'),
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 17.sp,

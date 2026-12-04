@@ -4,6 +4,7 @@ import 'package:crm_app/models/dropdown_models.dart';
 import 'package:crm_app/services/api_service.dart';
 import 'package:crm_app/controllers/app_notification_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class DropdownService extends GetxService {
   // Observable lists for dropdown data
   final RxList<CountryModel> countries = <CountryModel>[].obs;
@@ -46,8 +47,8 @@ class DropdownService extends GetxService {
         print('❌ Failed to load countries: ${response.message}');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Failed to load countries: ${response.message}',
-            title: 'Error',
+            message: TranslationUtils.trArgs('dropdown_service_failed_to_load_countries', {'message': '${response.message}'}),
+            title: TranslationUtils.tr('create_account_error'),
           );
         }
       }
@@ -55,8 +56,8 @@ class DropdownService extends GetxService {
       print('❌ Error loading countries: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Error loading countries: $e',
-          title: 'Error',
+          message: TranslationUtils.trArgs('dropdown_service_error_loading_countries', {'e': '$e'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     } finally {
@@ -86,8 +87,8 @@ class DropdownService extends GetxService {
         print('❌ Failed to load states: ${response.message}');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Failed to load states: ${response.message}',
-            title: 'Error',
+            message: TranslationUtils.trArgs('dropdown_service_failed_to_load_states', {'message': '${response.message}'}),
+            title: TranslationUtils.tr('create_account_error'),
           );
         }
       }
@@ -95,8 +96,8 @@ class DropdownService extends GetxService {
       print('❌ Error loading states: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Error loading states: $e',
-          title: 'Error',
+          message: TranslationUtils.trArgs('dropdown_service_error_loading_states', {'e': '$e'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     } finally {
@@ -124,8 +125,8 @@ class DropdownService extends GetxService {
         print('❌ Failed to load cities: ${response.message}');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Failed to load cities: ${response.message}',
-            title: 'Error',
+            message: TranslationUtils.trArgs('dropdown_service_failed_to_load_cities', {'message': '${response.message}'}),
+            title: TranslationUtils.tr('create_account_error'),
           );
         }
       }
@@ -133,8 +134,8 @@ class DropdownService extends GetxService {
       print('❌ Error loading cities: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Error loading cities: $e',
-          title: 'Error',
+          message: TranslationUtils.trArgs('dropdown_service_error_loading_cities', {'e': '$e'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     } finally {

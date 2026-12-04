@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:open_filex/open_filex.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // Transaction Model
 class Transaction {
   String? message;
@@ -508,7 +509,7 @@ class TransactionHistoryController extends GetxController {
           print('❌ ERROR PARSING TRANSACTION MODEL');
           print('Parse Error: $parseError');
           print('Stack Trace: $stackTrace');
-          _errorMessage.value = "Error parsing transaction data: $parseError";
+          _errorMessage.value = TranslationUtils.trArgs('transaction_history_controller_error_parsing_transaction_data', {'parse_error': '$parseError'});
           CustomToastService.showError(message: _errorMessage.value);
           return;
         }
@@ -728,7 +729,7 @@ class TransactionHistoryController extends GetxController {
       print('💥 Error: $e');
       print('📚 Stack Trace: $t');
       print('═══════════════════════════════════════════════════════════\n');
-      _errorMessage.value = "Error while fetching user transactions: $e";
+      _errorMessage.value = TranslationUtils.trArgs('transaction_history_controller_error_while_fetching_user_transac', {'e': '$e'});
       CustomToastService.showError(message: _errorMessage.value);
     } finally {
       _setLoading(false);
@@ -861,7 +862,7 @@ class TransactionHistoryController extends GetxController {
 
     try {
       _setLoading(true);
-      CustomToastService.showSuccess(message: "Downloading receipt...");
+      CustomToastService.showSuccess(message: TranslationUtils.tr('transaction_history_controller_downloading_receipt'));
 
       final token = await SecureStorageService.getAuthToken();
       final headers = token != null 
@@ -917,25 +918,25 @@ class TransactionHistoryController extends GetxController {
         await file.writeAsBytes(response.bodyBytes);
 
         CustomToastService.showSuccess(
-          message: "Receipt downloaded successfully",
+          message: TranslationUtils.tr('transaction_history_controller_receipt_downloaded_successfully'),
         );
 
         // Open the file
         final result = await OpenFilex.open(file.path);
         if (result.type != ResultType.done) {
           CustomToastService.showError(
-            message: "Could not open file: ${result.message}",
+            message: TranslationUtils.trArgs('transaction_history_controller_could_not_open_file', {'message': '${result.message}'}),
           );
         }
       } else if (response.statusCode == 404) {
-        CustomToastService.showError(message: "Proof not available");
+        CustomToastService.showError(message: TranslationUtils.tr('transaction_history_controller_proof_not_available'));
       } else {
         CustomToastService.showError(
-          message: "Failed to download receipt: ${response.statusCode}",
+          message: TranslationUtils.trArgs('transaction_history_controller_failed_to_download_receipt', {'status_code': '${response.statusCode}'}),
         );
       }
     } catch (e) {
-      CustomToastService.showError(message: "Download error: $e");
+      CustomToastService.showError(message: TranslationUtils.trArgs('transaction_history_controller_download_error', {'e': '$e'}));
       print('Download Error: $e');
     } finally {
       _setLoading(false);

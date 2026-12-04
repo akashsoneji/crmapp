@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/controllers/app_notification_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 enum ToastType { success, error, info, warning }
 
 class CustomToast extends StatelessWidget {
@@ -213,7 +214,7 @@ class CustomToastService {
       // Try fallback to Get.snackbar
       try {
         Get.snackbar(
-          title ?? 'Error',
+          title ?? TranslationUtils.tr('create_account_error'),
           message,
           snackPosition: position,
           backgroundColor: AppColors.error,

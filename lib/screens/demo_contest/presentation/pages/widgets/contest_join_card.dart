@@ -5,6 +5,7 @@ import 'package:crm_app/screens/demo_contest/presentation/pages/widgets/contest_
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Compact card for a contest that the user can / should join.
 ///
 /// Used in the Join Contest screen list, and inside the Demo Contest
@@ -175,10 +176,10 @@ class ContestJoinCard extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Text(
                     ended
-                        ? 'Ended · ${_formatDate(contest.endsAt)}'
+                        ? TranslationUtils.trArgs('contest_join_card_ended', {'ends_at': '${_formatDate(contest.endsAt)}'})
                         : live
-                            ? 'Ends in'
-                            : 'Starts in',
+                            ? TranslationUtils.tr('contest_join_card_ends_in')
+                            : TranslationUtils.tr('contest_join_card_starts_in'),
                     style: AppTextStyles.bodyText.copyWith(
                       fontSize: 12.sp,
                       color: AppColors.textGrey,
@@ -210,10 +211,10 @@ class ContestJoinCard extends StatelessWidget {
                   ),
                   child: Text(
                     joined
-                        ? 'View Entry'
+                        ? TranslationUtils.tr('dc_view_entry')
                         : ended
-                            ? 'View Results'
-                            : 'View Details',
+                            ? TranslationUtils.tr('contest_join_card_view_results')
+                            : TranslationUtils.tr('tw_view_details'),
                     style: AppTextStyles.bodyText.copyWith(
                       fontWeight: FontWeight.w700,
                       fontSize: 14.sp,

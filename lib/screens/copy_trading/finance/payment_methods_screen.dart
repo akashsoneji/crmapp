@@ -26,7 +26,7 @@ class CopyTradingPaymentMethodsScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'MT5 5013314, \$100',
+              TranslationUtils.tr('payment_methods_screen_mt5_5013314_100'),
               style: AppTextStyles.bodyText.copyWith(
                 fontSize: 12.sp,
                 color: AppColors.textGrey,
@@ -49,13 +49,13 @@ class CopyTradingPaymentMethodsScreen extends StatelessWidget {
         children: [
           SizedBox(height: 16.h),
           _PaymentMethodTile(
-            label: 'Bitcoin',
+            label: TranslationUtils.tr('payment_methods_screen_bitcoin'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.currency_bitcoin_rounded,
             iconColor: AppColors.warning,
           ),
           _PaymentMethodTile(
-            label: 'Litecoin',
+            label: TranslationUtils.tr('deposit_screen_litecoin'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.currency_lira_rounded, // Placeholder for Litecoin
             iconColor: AppColors.blue,
@@ -67,25 +67,25 @@ class CopyTradingPaymentMethodsScreen extends StatelessWidget {
             iconColor: AppColors.quickActionGreen,
           ),
           _PaymentMethodTile(
-            label: 'Ethereum',
+            label: TranslationUtils.tr('payment_methods_screen_ethereum'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.diamond_rounded, // Placeholder for ETH
             iconColor: AppColors.blue,
           ),
           _PaymentMethodTile(
-            label: 'GPay',
+            label: TranslationUtils.tr('payment_methods_screen_gpay'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.account_balance_wallet_rounded,
             iconColor: AppColors.blue,
           ),
           _PaymentMethodTile(
-            label: 'Phone Pe',
+            label: TranslationUtils.tr('payment_methods_screen_phone_pe'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.mobile_friendly_rounded,
             iconColor: AppColors.quickActionPurple,
           ),
           _PaymentMethodTile(
-            label: 'Paytm',
+            label: TranslationUtils.tr('payment_methods_screen_paytm'),
             sublabel: TranslationUtils.tr('payment_methods_instant_upto_1_hours'),
             icon: Icons.payments_rounded,
             iconColor: AppColors.blue,

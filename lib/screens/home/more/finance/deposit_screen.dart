@@ -32,7 +32,7 @@ class _DepositScreenState extends State<DepositScreen> {
     text: '0.00',
   );
   final TextEditingController transferToController = TextEditingController(
-    text: '5013314 MT5 0.00 USD',
+    text: TranslationUtils.tr('deposit_screen_5013314_mt5_0_00_usd'),
   );
   final TextEditingController paymentModeController = TextEditingController(
     text: 'UPI',
@@ -151,7 +151,7 @@ class _DepositScreenState extends State<DepositScreen> {
         _SingleDecimalTextFormatter(),
       ],
       decoration: InputDecoration(
-        labelText: 'Amount',
+        labelText: TranslationUtils.tr('trade_amount'),
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -199,7 +199,7 @@ class _DepositScreenState extends State<DepositScreen> {
     // Show loading
 
     if (amountController.text.isEmpty || amountController.text == "0.00") {
-      CustomToastService.showError(message: 'Please enter a valid amount');
+      CustomToastService.showError(message: TranslationUtils.tr('deposit_validation_amount'));
       return;
     }
 
@@ -234,7 +234,7 @@ class _DepositScreenState extends State<DepositScreen> {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'Select Payment Mode',
+                  TranslationUtils.tr('deposit_screen_select_payment_mode'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
@@ -330,7 +330,7 @@ class _DepositScreenState extends State<DepositScreen> {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'Select Account',
+                  TranslationUtils.tr('create_account_select_account'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,

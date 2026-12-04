@@ -121,8 +121,8 @@ class TenaxBrokerSelectionController extends GetxController {
       );
     } catch (e) {
       Get.snackbar(
-        'Error',
-        'Unable to load broker information. Please try again.',
+        TranslationUtils.tr('create_account_error'),
+        TranslationUtils.tr('tenax_broker_selection_controller_unable_to_load_broker_informat'),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.error.withValues(alpha: 0.85),
         colorText: AppColors.whiteColor,

@@ -6,6 +6,7 @@ import '../../services/api_service.dart';
 import '../../services/secure_storage_service.dart';
 import '../../widgets/custom_toast.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class InternalTransferHistoryResponse {
   final List<InternalTransferHistoryItem> items;
   final InternalTransferHistoryPagination pagination;
@@ -276,7 +277,7 @@ class InternalTransferHistoryController extends GetxController {
   final fromDate = Rxn<DateTime>();
   final toDate = Rxn<DateTime>();
   final selectedStatus =
-      const InternalTransferStatusFilter(label: 'All Status', value: '').obs;
+       InternalTransferStatusFilter(label: TranslationUtils.tr('ticket_all_status'), value: '').obs;
   final pagination =
       const InternalTransferHistoryPagination(
         currentPage: 1,
@@ -287,11 +288,11 @@ class InternalTransferHistoryController extends GetxController {
         to: 0,
       ).obs;
 
-  final List<InternalTransferStatusFilter> statusFilters = const [
-    InternalTransferStatusFilter(label: 'All Status', value: ''),
-    InternalTransferStatusFilter(label: 'Approved', value: 'approved'),
-    InternalTransferStatusFilter(label: 'Pending', value: 'pending'),
-    InternalTransferStatusFilter(label: 'Failed', value: 'failed'),
+  final List<InternalTransferStatusFilter> statusFilters =  [
+    InternalTransferStatusFilter(label: TranslationUtils.tr('ticket_all_status'), value: ''),
+    InternalTransferStatusFilter(label: TranslationUtils.tr('kyc_verification_approved'), value: 'approved'),
+    InternalTransferStatusFilter(label: TranslationUtils.tr('transaction_history_pending'), value: 'pending'),
+    InternalTransferStatusFilter(label: TranslationUtils.tr('transaction_history_failed'), value: 'failed'),
   ];
 
   bool get hasNextPage =>

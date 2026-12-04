@@ -101,27 +101,27 @@ class CopyTradingDepositScreen extends StatelessWidget {
 
             // Payment Methods List
             _PaymentItem(
-              label: 'Tether (TRC20)',
+              label: TranslationUtils.tr('deposit_screen_tether_trc20'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
             _PaymentItem(
-              label: 'Tether (ERC20)',
+              label: TranslationUtils.tr('deposit_screen_tether_erc20'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
             _PaymentItem(
-              label: 'Dogecoin',
+              label: TranslationUtils.tr('deposit_screen_dogecoin'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
             _PaymentItem(
-              label: 'Litecoin',
+              label: TranslationUtils.tr('deposit_screen_litecoin'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
             _PaymentItem(
-              label: 'Skrill',
+              label: TranslationUtils.tr('deposit_screen_skrill'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
             _PaymentItem(
-              label: 'Neteller',
+              label: TranslationUtils.tr('deposit_screen_neteller'),
               onTap: () => Get.toNamed('/copy-trading-payment-methods'),
             ),
           ],

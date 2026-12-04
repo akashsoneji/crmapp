@@ -571,7 +571,7 @@ class _PmamInvestorPortalScreenState extends State<PmamInvestorPortalScreen>
                           ),
                           SizedBox(width: 10.w),
                           Text(
-                            'To',
+                            TranslationUtils.tr('pmam_trade_history_to'),
                             style: AppTextStyles.bodyText.copyWith(
                               fontSize: 12.sp,
                               color: AppColors.textGrey,
@@ -871,7 +871,7 @@ class _PmamInvestorPortalScreenState extends State<PmamInvestorPortalScreen>
                                             Expanded(
                                               flex: 3,
                                               child: Text(
-                                                'MY P&L',
+                                                TranslationUtils.tr('pmam_investor_portal_screen_my_p_l'),
                                                 textAlign: TextAlign.right,
                                                 style: AppTextStyles.bodyText.copyWith(
                                                   fontSize: 10.sp,
@@ -1205,14 +1205,14 @@ class _PmamInvestorPortalScreenState extends State<PmamInvestorPortalScreen>
                 SizedBox(width: 8.w),
                 _SmallFilterChip(
                   label:
-                      'Active (${all.where((i) => i['status'] == 'active').length})',
+                      TranslationUtils.trArgs('pmam_investor_portal_screen_active', {'all': '${all.where((i) => i['status'] == 'active').length}'}),
                   selected: _myFilter == 'active',
                   onTap: () => setState(() => _myFilter = 'active'),
                 ),
                 SizedBox(width: 8.w),
                 _SmallFilterChip(
                   label:
-                      'Inactive (${all.where((i) => i['status'] == 'inactive').length})',
+                      TranslationUtils.trArgs('pmam_investor_portal_screen_inactive', {'all': '${all.where((i) => i['status'] == 'inactive').length}'}),
                   selected: _myFilter == 'inactive',
                   onTap: () => setState(() => _myFilter = 'inactive'),
                 ),
@@ -1287,7 +1287,7 @@ class _PmamInvestorPortalScreenState extends State<PmamInvestorPortalScreen>
                                   ),
                                 ),
                                 Text(
-                                  'Manager: ${inv['manager_name'] ?? inv['manager']?['name'] ?? '-'}  •  ${inv['commission_percentage'] ?? 0}% commission',
+                                  TranslationUtils.trArgs('pmam_investor_portal_screen_manager_commission', {'inv': '${inv['manager_name'] ?? inv['manager']?['name'] ?? '-'}', 'inv2': '${inv['commission_percentage'] ?? 0}'}),
                                   style: AppTextStyles.bodyText.copyWith(
                                     fontSize: 11.sp,
                                     color: AppColors.textGrey,

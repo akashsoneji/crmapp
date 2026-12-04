@@ -4,6 +4,7 @@ import 'package:crm_app/services/api_service.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IbTransferController extends GetxController {
   // Observables
   var isLoadingInit = false.obs;
@@ -74,18 +75,18 @@ class IbTransferController extends GetxController {
         data: payload,
       );
       if (response.success) {
-        CustomToastService.showSuccess(message: response.message ?? 'Transfer request submitted successfully.');
+        CustomToastService.showSuccess(message: response.message ?? TranslationUtils.tr('ib_transfer_controller_transfer_request_submitted_successfully'));
         // Refresh balance and history
         fetchInitData();
         fetchHistory(refresh: true);
         return true;
       } else {
-        CustomToastService.showError(message: response.message ?? 'Failed to submit transfer request.');
+        CustomToastService.showError(message: response.message ?? TranslationUtils.tr('ib_transfer_controller_failed_to_submit_transfer_request'));
         return false;
       }
     } catch (e) {
       print('Error submitting transfer: \$e');
-      CustomToastService.showError(message: 'An error occurred while submitting the request.');
+      CustomToastService.showError(message: TranslationUtils.tr('ib_transfer_controller_an_error_occurred_while_submitting_the'));
       return false;
     } finally {
       isSubmitting.value = false;
@@ -137,17 +138,17 @@ class IbTransferController extends GetxController {
         endpoint: '\${ApiConstants.ibTransferCancel}\$transferId/cancel',
       );
       if (response.success) {
-        CustomToastService.showSuccess(message: response.message ?? 'Transfer cancelled successfully.');
+        CustomToastService.showSuccess(message: response.message ?? TranslationUtils.tr('ib_transfer_controller_transfer_cancelled_successfully'));
         fetchHistory(refresh: true);
         fetchInitData();
         return true;
       } else {
-        CustomToastService.showError(message: response.message ?? 'Failed to cancel transfer.');
+        CustomToastService.showError(message: response.message ?? TranslationUtils.tr('ib_transfer_controller_failed_to_cancel_transfer'));
         return false;
       }
     } catch (e) {
       print('Error cancelling transfer: \$e');
-      CustomToastService.showError(message: 'An error occurred while cancelling the request.');
+      CustomToastService.showError(message: TranslationUtils.tr('ib_transfer_controller_an_error_occurred_while_cancelling_the'));
       return false;
     } finally {
       isCancelling.value = false;

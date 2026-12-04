@@ -46,7 +46,7 @@ class _BankListScreenState extends State<BankListScreen> {
           iconHeight: 30.h,
         ),
          title: Text(
-          'Withdrawal Method',
+          TranslationUtils.tr('withdrawal_withdrawalMethod'),
           style: AppTextStyles.heading.copyWith(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
@@ -130,7 +130,7 @@ class _BankListScreenState extends State<BankListScreen> {
             ),
             SizedBox(height: 24.h),
             Text(
-              'No Withdrawal Methods',
+              TranslationUtils.tr('bank_list_screen_no_withdrawal_methods'),
               style: AppTextStyles.heading.copyWith(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.w600,
@@ -139,7 +139,7 @@ class _BankListScreenState extends State<BankListScreen> {
             ),
             SizedBox(height: 8.h),
             Text(
-              'You haven\'t added any withdrawal methods yet.\nAdd your first withdrawal method to get started.',
+              TranslationUtils.tr('bank_list_screen_you_haven_t_added_any_withdrawal'),
               textAlign: TextAlign.center,
               style: AppTextStyles.subheading.copyWith(
                 fontSize: 14.sp,
@@ -176,7 +176,7 @@ class _BankListScreenState extends State<BankListScreen> {
                 padding: EdgeInsets.zero,
               ),
               child: Text(
-                'Add Withdrawal Method',
+                TranslationUtils.tr('bank_list_screen_add_withdrawal_method'),
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w600,
@@ -328,30 +328,30 @@ class _BankListScreenState extends State<BankListScreen> {
     if (methodType == 'bank') {
       // Bank method: show bankName, bankAccountNo, ifscIban, holderName, currency, relationship
       if (_hasValue(method.bankName)) {
-        detailRows.add(_buildDetailRow('Bank Name', method.bankName!));
+        detailRows.add(_buildDetailRow(TranslationUtils.tr('bank_list_screen_bank_name'), method.bankName!));
       }
       if (_hasValue(method.bankAccountNo)) {
         detailRows.add(
-          _buildDetailRow('Bank Account No.', method.bankAccountNo!),
+          _buildDetailRow(TranslationUtils.tr('bank_list_screen_bank_account_no'), method.bankAccountNo!),
         );
       }
       if (_hasValue(method.ifscIban)) {
-        detailRows.add(_buildDetailRow('IBAN/IFSC Code', method.ifscIban!));
+        detailRows.add(_buildDetailRow(TranslationUtils.tr('bank_list_screen_iban_ifsc_code'), method.ifscIban!));
       }
     } else if (methodType == 'upi') {
       // UPI method: show upiAddress, holderName, currency, relationship
       if (_hasValue(method.upiAddress)) {
-        detailRows.add(_buildDetailRow('UPI Address', method.upiAddress!));
+        detailRows.add(_buildDetailRow(TranslationUtils.tr('bank_list_screen_upi_address'), method.upiAddress!));
       }
     } else if (methodType == 'crypto') {
       if (_hasValue(method.cryptoNetwork)) {
         detailRows.add(
-          _buildDetailRow('Network', _formatCryptoNetworkLabel(method.cryptoNetwork!)),
+          _buildDetailRow(TranslationUtils.tr('ibm_nav_network'), _formatCryptoNetworkLabel(method.cryptoNetwork!)),
         );
       }
       if (_hasValue(method.cryptoAddress)) {
         detailRows.add(
-          _buildDetailRow('Crypto Address', method.cryptoAddress!),
+          _buildDetailRow(TranslationUtils.tr('bank_list_screen_crypto_address'), method.cryptoAddress!),
         );
       }
     }
@@ -359,11 +359,11 @@ class _BankListScreenState extends State<BankListScreen> {
     // Common fields for all methods
     if (_hasValue(method.holderName)) {
       detailRows.add(
-        _buildDetailRow('Account Holder Name', method.holderName!),
+        _buildDetailRow(TranslationUtils.tr('bank_list_screen_account_holder_name'), method.holderName!),
       );
     }
     if (_hasValue(method.currency)) {
-      detailRows.add(_buildDetailRow('Currency', method.currency!));
+      detailRows.add(_buildDetailRow(TranslationUtils.tr('common_currency'), method.currency!));
     }
 
     // Stored proof paths are not publicly reachable, so load it through

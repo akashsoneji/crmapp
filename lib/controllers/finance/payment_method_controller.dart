@@ -10,6 +10,7 @@ import '../../constants/api_const.dart';
 import '../../screens/home/more/finance/deposit_real_screen.dart';
 import '../../services/secure_storage_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class PaymentMethodController extends GetxController {
   // Observable states
   final _isLoading = false.obs;
@@ -69,7 +70,7 @@ class PaymentMethodController extends GetxController {
     } catch (e) {
       _setLoading(false);
       kycDeposits.clear();
-      CustomToastService.showError(message: "Error: $e");
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
     } finally {
       _setLoading(false);
     }

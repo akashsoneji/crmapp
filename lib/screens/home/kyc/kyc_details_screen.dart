@@ -27,10 +27,10 @@ class KycDetailsScreen extends StatefulWidget {
 
 class _KycDetailsScreenState extends State<KycDetailsScreen> {
   final TextEditingController _firstNameController = TextEditingController(
-    text: 'Brooklyn',
+    text: TranslationUtils.tr('kyc_details_screen_brooklyn'),
   );
   final TextEditingController _lastNameController = TextEditingController(
-    text: 'Simmons',
+    text: TranslationUtils.tr('kyc_details_screen_simmons'),
   );
   final TextEditingController _emailController = TextEditingController(
     text: 'brooklynsimmons@gmail.com',
@@ -39,11 +39,11 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     text: '+91 987654321',
   );
   final TextEditingController _addressController = TextEditingController(
-    text: 'Value',
+    text: TranslationUtils.tr('kyc_details_screen_value'),
   );
   // final TextEditingController _otpController = TextEditingController();
   final TextEditingController _titleController = TextEditingController(
-    text: 'Mr',
+    text: TranslationUtils.tr('kyc_details_screen_mr'),
   );
   final TextEditingController _dobController = TextEditingController(
     text: '1990-01-01',
@@ -296,8 +296,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
           topRight: Radius.circular(20.0),
         ),
         inputDecoration: InputDecoration(
-          labelText: 'Search',
-          hintText: 'Start typing to search',          
+          labelText: TranslationUtils.tr('common_search'),
+          hintText: TranslationUtils.tr('kyc_details_screen_start_typing_to_search'),          
           prefixIcon: Icon(Icons.search, color: AppColors.textPrimary),
           border: OutlineInputBorder(
             borderSide: BorderSide(
@@ -388,7 +388,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
       return KycScaffold(
         body: Center(
           child: CommonLoadingWidget(
-            message: 'Loading profile data...',
+            message: TranslationUtils.tr('more_loading_profile'),
             size: 50.0,
             color: AppColors.primary,
           ),
@@ -407,7 +407,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
 
               // Section Title
               Text(
-                'Personal Details',
+                TranslationUtils.tr('kyc_intro_personal_details'),
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w500,
@@ -499,7 +499,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                     child: authController.isLoading
                         ? ButtonLoadingWidget(size: 20.0, color: AppColors.whiteColor)
                         : Text(
-                          'Save',
+                          TranslationUtils.tr('navigation_save'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
@@ -567,7 +567,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
         onTap: _selectDate,
         style: AppTextStyles.black16400h1_5,
         decoration: InputDecoration(
-          labelText: 'Date of Birth (yyyy-MM-dd)',
+          labelText: TranslationUtils.tr('kyc_details_screen_date_of_birth_yyyy_mm_dd'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -643,7 +643,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
               onChanged: (_) => _formatPhoneInput(),
               style: TextStyle(color: AppColors.textPrimary),
               decoration: InputDecoration(
-                labelText: 'Phone Number',
+                labelText: TranslationUtils.tr('tw_phone'),
                 labelStyle: TextStyle(color: AppColors.textGrey),
                 floatingLabelStyle: TextStyle(color: AppColors.primary),
                 counterText: '',
@@ -671,7 +671,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
               validator: (value) {
                 final digits = (value ?? '').replaceAll(RegExp(r'[^0-9]'), '');
                 if (digits.isEmpty) {
-                  return 'Please enter your phone number';
+                  return TranslationUtils.tr('kyc_details_screen_please_enter_your_phone_number');
                 }
                 return null;
               },
@@ -694,7 +694,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
           ),
           onTap: () => _showCountryOptions(),
           decoration: InputDecoration(
-            labelText: 'Country / Region',
+            labelText: TranslationUtils.tr('register_country'),
             labelStyle: TextStyle(color: AppColors.textGrey),
             floatingLabelStyle: TextStyle(color: AppColors.primary),
             contentPadding: EdgeInsets.symmetric(
@@ -764,7 +764,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                           ? () => _showStateOptions()
                           : null,
                   decoration: InputDecoration(
-                    labelText: 'State',
+                    labelText: TranslationUtils.tr('edit_profile_state'),
                     labelStyle: TextStyle(color: AppColors.textGrey),
                     floatingLabelStyle: TextStyle(color: AppColors.primary),
                     contentPadding: EdgeInsets.symmetric(
@@ -898,7 +898,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'Select Title',
+                  TranslationUtils.tr('edit_profile_select_title'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
@@ -978,7 +978,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
         ),
         onTap: () => _showGenderOptions(),
         decoration: InputDecoration(
-          labelText: 'Gender',
+          labelText: TranslationUtils.tr('edit_profile_gender'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -1037,7 +1037,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'Select Gender',
+                  TranslationUtils.tr('edit_profile_select_gender'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
@@ -1124,7 +1124,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                           ? () => _showCityOptions()
                           : null,
                   decoration: InputDecoration(
-                    labelText: 'City',
+                    labelText: TranslationUtils.tr('edit_profile_city'),
                     labelStyle: TextStyle(color: AppColors.textGrey),
                     floatingLabelStyle: TextStyle(color: AppColors.primary),
                     contentPadding: EdgeInsets.symmetric(
@@ -1217,7 +1217,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                   ),
                   SizedBox(height: 10.h),
                   Text(
-                    'Select Country / Region',
+                    TranslationUtils.tr('kyc_details_screen_select_country_region'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1245,7 +1245,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                       }
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search',
+                      hintText: TranslationUtils.tr('common_search'),
                       prefixIcon: Icon(Icons.search, color: AppColors.icongrey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1292,7 +1292,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                               ),
                               SizedBox(height: 16.h),
                               Text(
-                                'No countries found',
+                                TranslationUtils.tr('kyc_details_screen_no_countries_found'),
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   color: AppColors.textGrey,
@@ -1402,7 +1402,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                   ),
                   SizedBox(height: 24.h),
                   Text(
-                    'Select State',
+                    TranslationUtils.tr('edit_profile_select_state'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1426,7 +1426,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                       }
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search states...',
+                      hintText: TranslationUtils.tr('kyc_details_screen_search_states'),
                       prefixIcon: Icon(Icons.search, color: AppColors.icongrey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1473,7 +1473,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                               ),
                               SizedBox(height: 16.h),
                               Text(
-                                'No states found',
+                                TranslationUtils.tr('kyc_details_screen_no_states_found'),
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   color: AppColors.textGrey,
@@ -1583,7 +1583,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                   ),
                   SizedBox(height: 24.h),
                   Text(
-                    'Select City',
+                    TranslationUtils.tr('edit_profile_select_city'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1607,7 +1607,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                       }
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search cities...',
+                      hintText: TranslationUtils.tr('kyc_details_screen_search_cities'),
                       prefixIcon: Icon(Icons.search, color: AppColors.icongrey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1654,7 +1654,7 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
                               ),
                               SizedBox(height: 16.h),
                               Text(
-                                'No cities found',
+                                TranslationUtils.tr('kyc_details_screen_no_cities_found'),
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   color: AppColors.textGrey,
@@ -1772,8 +1772,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
           });
           if (Get.isRegistered<AppNotificationController>()) {
             Get.find<AppNotificationController>().showSuccess(
-              message: 'Phone number verified successfully!',
-              title: 'Success',
+              message: TranslationUtils.tr('kyc_details_screen_phone_number_verified_successfully'),
+              title: TranslationUtils.tr('create_account_success'),
             );
           }
         },
@@ -1787,8 +1787,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_firstNameController.text.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter your first name',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_enter_your_first_name'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1797,8 +1797,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_lastNameController.text.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter your last name',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_enter_your_last_name'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1807,8 +1807,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_emailController.text.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter your email',
-          title: 'Error',
+          message: TranslationUtils.tr('forgot_password_enter_your_email'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1820,8 +1820,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (digits.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter your phone number',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_enter_your_phone_number'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1830,8 +1830,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (!dropdownService.isComplete) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please select country, state, and city',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_select_country_state_and_city'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1840,8 +1840,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_addressController.text.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter your address',
-          title: 'Error',
+          message: TranslationUtils.tr('create_account_validation_address'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1860,8 +1860,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_selectedTitle.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please select title',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_select_title'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -1870,8 +1870,8 @@ class _KycDetailsScreenState extends State<KycDetailsScreen> {
     if (_dobController.text.trim().isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter date of birth',
-          title: 'Error',
+          message: TranslationUtils.tr('kyc_details_screen_please_enter_date_of_birth'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;

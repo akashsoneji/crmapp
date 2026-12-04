@@ -6,6 +6,7 @@ import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/controllers/tenax_broker_selection_controller.dart';
 import 'package:crm_app/models/tenax_broker_model.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class TenaxBrokerSelectionScreen
     extends GetView<TenaxBrokerSelectionController> {
   const TenaxBrokerSelectionScreen({super.key});
@@ -32,7 +33,7 @@ class TenaxBrokerSelectionScreen
           centerTitle: false,
           backgroundColor: AppColors.surface,
           title: Text(
-            controller.isDemoMode ? 'Select Demo' : 'Broker',
+            controller.isDemoMode ? TranslationUtils.tr('tenax_broker_selection_screen_select_demo') : TranslationUtils.tr('tenax_broker_selection_screen_broker'),
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 22.sp,
@@ -80,7 +81,7 @@ class TenaxBrokerSelectionScreen
                                   color: AppColors.textPrimary,
                                 ),
                                 decoration: InputDecoration(
-                                  hintText: 'Find broker...',
+                                  hintText: TranslationUtils.tr('tenax_broker_selection_screen_find_broker'),
                                   hintStyle: TextStyle(
                                     color: AppColors.textGrey,
                                     fontSize: 14.sp,
@@ -149,9 +150,9 @@ class TenaxBrokerSelectionScreen
                               context: context,
                               builder:
                                   (ctx) => AlertDialog(
-                                    title: const Text('Contact Support'),
-                                    content: const Text(
-                                      'Please contact our support team to add your broker.',
+                                    title:  Text(TranslationUtils.tr('tenax_broker_selection_screen_contact_support')),
+                                    content:  Text(
+                                      TranslationUtils.tr('tenax_broker_selection_screen_please_contact_our_support_team_to'),
                                     ),
                                     actions: [
                                       TextButton(
@@ -164,7 +165,7 @@ class TenaxBrokerSelectionScreen
                             );
                           },
                           child: Text(
-                            "Can't Find Your Broker?",
+                            TranslationUtils.tr('tenax_broker_selection_screen_can_t_find_your_broker'),
                             style: TextStyle(
                               color: AppColors.whiteColor,
                               fontSize: 15.sp,
@@ -187,8 +188,8 @@ class TenaxBrokerSelectionScreen
           await controller.selectBroker(broker);
         } catch (e) {
           Get.snackbar(
-            'Error',
-            'Unable to save selected broker. Please try again.',
+            TranslationUtils.tr('create_account_error'),
+            TranslationUtils.tr('tenax_broker_selection_screen_unable_to_save_selected_broker_ple'),
             snackPosition: SnackPosition.BOTTOM,
           );
         }
@@ -322,7 +323,7 @@ class TenaxBrokerSelectionScreen
           ),
           SizedBox(height: 20.h),
           Text(
-            'Use search to find a company',
+            TranslationUtils.tr('tenax_broker_selection_screen_use_search_to_find_a_company'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textPrimary,
@@ -332,7 +333,7 @@ class TenaxBrokerSelectionScreen
           ),
           SizedBox(height: 14.h),
           Text(
-            'The application may feature brokerage companies which may not be regulated in your country. Exercise caution and responsibility before opening an account with any brokerage company.',
+            TranslationUtils.tr('tenax_broker_selection_screen_the_application_may_feature_broker'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textGrey,
@@ -343,7 +344,7 @@ class TenaxBrokerSelectionScreen
           ),
           SizedBox(height: 14.h),
           Text(
-            "Contact details are provided for each company. Use them to further research their regulatory status and services. Tenax code may not possess complete and updated information about the regulation status of brokerage companies in particular countries and does not guarantee their reliability or reputation.",
+            TranslationUtils.tr('tenax_broker_selection_screen_contact_details_are_provided_for_e'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textGrey,

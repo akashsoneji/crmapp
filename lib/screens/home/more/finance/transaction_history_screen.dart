@@ -308,7 +308,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
       children: [
         Expanded(
           child: _DateField(
-            label: 'From',
+            label: TranslationUtils.tr('tw_from_account'),
             value:
                 customStartDate != null
                     ? _formatDate(customStartDate!)
@@ -327,7 +327,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
         ),
         Expanded(
           child: _DateField(
-            label: 'To',
+            label: TranslationUtils.tr('pmam_trade_history_to'),
             value:
                 customEndDate != null
                     ? _formatDate(customEndDate!)
@@ -535,7 +535,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        typeLabel.isEmpty ? 'Transaction' : typeLabel,
+                        typeLabel.isEmpty ? TranslationUtils.tr('transaction_history_screen_transaction') : typeLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -630,7 +630,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
         child: Column(
           children: [
             _buildDetailRow(
-              'Date & time',
+              TranslationUtils.tr('transaction_history_screen_date_time'),
               _formatDateTime(transaction.createdAt ?? ''),
             ),
             if (flow.source.isNotEmpty)
@@ -644,7 +644,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                 flow.destination,
               ),
             if (reference.isNotEmpty)
-              _buildDetailRow('Reference', reference, copyable: true),
+              _buildDetailRow(TranslationUtils.tr('ticket_reference'), reference, copyable: true),
             if (transactionId.isNotEmpty)
               _buildDetailRow(
                 languageService.tr('transaction_history_transaction_id'),
@@ -653,16 +653,16 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
               ),
             if (account.isNotEmpty)
               _buildDetailRow(
-                'Account',
+                TranslationUtils.tr('settings_account'),
                 accountType.isEmpty ? account : '$accountType: $account',
               ),
-            if (method.isNotEmpty) _buildDetailRow('Payment method', method),
+            if (method.isNotEmpty) _buildDetailRow(TranslationUtils.tr('transaction_history_screen_payment_method'), method),
             if (paymentDetails.isNotEmpty && paymentDetails != method)
               _buildDetailRow(
                 languageService.tr('wallet_screen_payment_details'),
                 paymentDetails,
               ),
-            if (status.isNotEmpty) _buildDetailRow('Status', status),
+            if (status.isNotEmpty) _buildDetailRow(TranslationUtils.tr('ticket_status'), status),
             if (updatedAt.isNotEmpty)
               _buildDetailRow(
                 languageService.tr('transaction_history_updated_date'),
@@ -761,7 +761,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
           ),
           if (copyable)
             IconButton(
-              tooltip: 'Copy $label',
+              tooltip: TranslationUtils.trArgs('transaction_history_screen_copy', {'label': '$label'}),
               visualDensity: VisualDensity.compact,
               iconSize: 14.r,
               color: AppColors.textGrey,
@@ -798,7 +798,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
           ),
           SizedBox(height: 14.h),
           Text(
-            'No transactions found',
+            TranslationUtils.tr('transaction_history_screen_no_transactions_found'),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14.sp,
@@ -809,8 +809,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
           SizedBox(height: 4.h),
           Text(
             hasAnyTransactions
-                ? 'Nothing matches these filters. Try another period or type.'
-                : 'Your deposits, withdrawals and transfers will appear here.',
+                ? TranslationUtils.tr('transaction_history_screen_nothing_matches_these_filters_try_ano')
+                : TranslationUtils.tr('transaction_history_screen_your_deposits_withdrawals_and_transfe'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.sp, color: AppColors.textGrey),
           ),
@@ -820,7 +820,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
               onPressed: _clearFilters,
               icon: Icon(Icons.refresh_rounded, size: 16.r),
               label: Text(
-                'Clear filters',
+                TranslationUtils.tr('transaction_history_screen_clear_filters'),
                 style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600),
               ),
               style: TextButton.styleFrom(
@@ -1203,7 +1203,7 @@ class _StatusPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        label.isEmpty ? 'Pending' : label,
+        label.isEmpty ? TranslationUtils.tr('transaction_history_pending') : label,
         maxLines: 1,
         style: TextStyle(
           fontSize: 9.sp,

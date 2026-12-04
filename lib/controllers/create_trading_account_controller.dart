@@ -9,6 +9,7 @@ import '../controllers/account_controller.dart';
 import '../controllers/app_notification_controller.dart';
 import 'package:crm_app/constants/color.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class CreateTradingAccountController extends GetxController {
   var selectedAccountType = '${FlavorConfig.instance.appName} Demo'.obs;
   var depositAmount = '500.00'.obs;
@@ -129,16 +130,16 @@ class CreateTradingAccountController extends GetxController {
     if (depositAmount.value.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter deposit amount',
-          title: 'Error',
+          message: TranslationUtils.tr('create_trading_account_controller_please_enter_deposit_amount'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
     }
     if (investorPassword.value == tradingPassword.value) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Investor password and trading password cannot be the same.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_investor_password_and_trading'),
       );
       return;
     }
@@ -146,8 +147,8 @@ class CreateTradingAccountController extends GetxController {
     if (tradingPassword.value.isEmpty || tradingPassword.value == 'xxxxxxxxx') {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter trading password',
-          title: 'Error',
+          message: TranslationUtils.tr('create_trading_account_controller_please_enter_trading_password'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -157,8 +158,8 @@ class CreateTradingAccountController extends GetxController {
         investorPassword.value == 'xxxxxxxxx') {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter investor password',
-          title: 'Error',
+          message: TranslationUtils.tr('create_trading_account_controller_please_enter_investor_password'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
       return;
@@ -203,8 +204,8 @@ class CreateTradingAccountController extends GetxController {
         // Show success message
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
-            message: 'Account created successfully!',
-            title: 'Success',
+            message: TranslationUtils.tr('create_account_success_created'),
+            title: TranslationUtils.tr('create_account_success'),
           );
         }
 
@@ -253,16 +254,16 @@ class CreateTradingAccountController extends GetxController {
     // Basic validation
     if (depositAmount.value.isEmpty) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Please enter deposit amount',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_please_enter_deposit_amount'),
       );
       return;
     }
 
     if (tradingPassword.value.isEmpty || tradingPassword.value == 'xxxxxxxxx') {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Please enter trading password',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_please_enter_trading_password'),
       );
       return;
     }
@@ -270,15 +271,15 @@ class CreateTradingAccountController extends GetxController {
     if (investorPassword.value.isEmpty ||
         investorPassword.value == 'xxxxxxxxx') {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Please enter investor password',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_please_enter_investor_password'),
       );
       return;
     }
     if (investorPassword.value == tradingPassword.value) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Investor password and trading password cannot be the same.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_investor_password_and_trading'),
       );
       return;
     }
@@ -314,8 +315,8 @@ class CreateTradingAccountController extends GetxController {
       if (accountData != null) {
         // Show success message
         CustomToastService.showSuccess(
-          title: 'Success',
-          message: 'Account created successfully!',
+          title: TranslationUtils.tr('create_account_success'),
+          message: TranslationUtils.tr('create_account_success_created'),
         );
 
         // // Show congratulations popup with real account data
@@ -335,18 +336,18 @@ class CreateTradingAccountController extends GetxController {
       } else {
         // Show error message
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
               accountController.errorMessage.isNotEmpty
                   ? accountController.errorMessage
-                  : 'Failed to create account. Please try again.',
+                  : TranslationUtils.tr('create_trading_account_controller_failed_to_create_account_pleas'),
         );
       }
     } catch (e) {
       print('Error creating account: $e');
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to create account. Please try again.',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_trading_account_controller_failed_to_create_account_pleas'),
       );
     } finally {
       isLoading.value = false;

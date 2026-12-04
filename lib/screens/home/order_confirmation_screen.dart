@@ -6,6 +6,7 @@ import 'dart:async';
 import '../../routes/app_pages.dart';
 import '../../constants/color.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class OrderConfirmationScreen extends StatefulWidget {
   final Map<String, dynamic> orderData;
   final String symbol;
@@ -315,8 +316,8 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                       // Order details
                       Text(
                         widget.isPlacing
-                            ? 'Placing order...'
-                            : '#$orderTicket ${_getOrderTypeDisplay()} ${widget.volume.toStringAsFixed(2)} ${widget.symbol} at',
+                            ? TranslationUtils.tr('order_confirmation_screen_placing_order')
+                            : TranslationUtils.trArgs('order_confirmation_screen_at', {'order_ticket': '$orderTicket', 'value': '${_getOrderTypeDisplay()}', 'volume': '${widget.volume.toStringAsFixed(2)}', 'symbol': '${widget.symbol}'}),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16.sp,
@@ -350,7 +351,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                         SizedBox(height: 32.h),
                         // Auto-navigate countdown
                         Text(
-                          'Redirecting to trade screen in $_remainingSeconds seconds...',
+                          TranslationUtils.trArgs('order_confirmation_screen_redirecting_to_trade_screen_in_seconds', {'remaining_seconds': '$_remainingSeconds'}),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12.sp,

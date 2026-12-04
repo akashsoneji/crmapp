@@ -200,9 +200,9 @@ class _PmamManagerDetailScreenState extends State<PmamManagerDetailScreen> {
                               return AppSelectOption<Map<String, dynamic>>(
                                 value: acc,
                                 title:
-                                    '$accNo — Balance: \$${bal.toStringAsFixed(2)}',
+                                    TranslationUtils.trArgs('pmam_create_plan_screen_balance', {'acc_no': '$accNo', 'bal': '${bal.toStringAsFixed(2)}'}),
                                 subtitle:
-                                    'Available: \$${availBal.toStringAsFixed(2)}',
+                                    TranslationUtils.trArgs('pmam_create_plan_screen_available', {'avail_bal': '${availBal.toStringAsFixed(2)}'}),
                               );
                             }).toList(),
                         onChanged: (val) {

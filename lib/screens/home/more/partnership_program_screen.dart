@@ -283,7 +283,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
         ),
         child: Text(
           _isApplicationSubmitted
-              ? 'IB Dashboard'
+              ? TranslationUtils.tr('more_dashboard')
               : languageService.tr('submit_ib_application'),
           style: AppTextStyles.button.copyWith(
             fontSize: 16.sp,
@@ -324,7 +324,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
                         Expanded(
                           child: Center(
                             child: Text(
-                              'IB Application',
+                              TranslationUtils.tr('partnership_program_screen_ib_application'),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w500,
@@ -365,7 +365,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
 
                     // Content
                     Text(
-                      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                      TranslationUtils.tr('partnership_program_screen_lorem_ipsum_dolor_sit_amet_consectetu'),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
@@ -407,7 +407,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: Text(
-                            'I agree to the IB Terms',
+                            TranslationUtils.tr('partnership_program_screen_i_agree_to_the_ib_terms'),
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w400,
@@ -445,7 +445,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
                           elevation: 0,
                         ),
                         child: Text(
-                          'Submit',
+                          TranslationUtils.tr('common_submit'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
@@ -478,7 +478,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
       Get.dialog(
         Center(
           child: CommonLoadingWidget(
-            message: 'Submitting IB application...',
+            message: TranslationUtils.tr('partnership_program_screen_submitting_ib_application'),
             size: 50.0,
             color: AppColors.primary,
           ),
@@ -511,7 +511,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
         Get.back(closeOverlays: true);
       }
       CustomToastService.showError(
-        message: 'Error submitting IB application: $e',
+        message: TranslationUtils.trArgs('ib_controller_error_submitting_ib_application', {'e': '$e'}),
       );
     }
   }

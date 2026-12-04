@@ -8,6 +8,7 @@ import '../constants/api_const.dart';
 
 import 'dart:convert';
 
+import 'package:crm_app/services/language_service.dart';
 PlanModel planModelFromJson(String str) => PlanModel.fromJson(json.decode(str));
 
 String planModelToJson(PlanModel data) => json.encode(data.toJson());
@@ -333,17 +334,17 @@ class PlanController extends GetxController {
             print('Fetched plan: ${plan.value?.groupName}');
           } else {
             errorMessage.value =
-                "Expected Map with 'data' list but got ${data['data'].runtimeType}";
+                TranslationUtils.trArgs('plan_controller_expected_map_with_data_list_but', {'data': '${data['data'].runtimeType}'});
           }
         } else {
           errorMessage.value =
-              "Expected Map with 'data' but got ${data.runtimeType}";
+              TranslationUtils.trArgs('plan_controller_expected_map_with_data_but_got', {'runtime_type': '${data.runtimeType}'});
         }
       } else {
         errorMessage.value = response.message ?? "Failed to fetch plan";
       }
     } catch (e, t) {
-      errorMessage.value = "Error: $e";
+      errorMessage.value = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
       print('Error in fetchPlan: $e');
       print('Error in fetchPlan: $t');
     } finally {

@@ -255,12 +255,12 @@ class BonusController extends GetxController {
         }
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to load available bonuses',
+          message: response.message ?? TranslationUtils.tr('bonus_screen_failed_to_load_available_bonuses'),
         );
       }
     } catch (e) {
       CustomToastService.showError(
-        message: 'Error fetching available bonuses: $e',
+        message: TranslationUtils.trArgs('bonus_screen_error_fetching_available_bonuses', {'e': '$e'}),
       );
     } finally {
       isLoadingAvailable.value = false;
@@ -318,11 +318,11 @@ class BonusController extends GetxController {
         }
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to load claim history',
+          message: response.message ?? TranslationUtils.tr('bonus_screen_failed_to_load_claim_history'),
         );
       }
     } catch (e) {
-      CustomToastService.showError(message: 'Error fetching claim history: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('bonus_screen_error_fetching_claim_history', {'e': '$e'}));
     } finally {
       isLoadingHistory.value = false;
       isClaimLoadingMore.value = false;
@@ -348,7 +348,7 @@ class BonusController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: response.message ?? 'Bonus request submitted successfully!',
+          message: response.message ?? TranslationUtils.tr('bonus_screen_bonus_request_submitted_successfully'),
         );
         // Refresh both lists
         fetchAvailableBonuses();
@@ -356,12 +356,12 @@ class BonusController extends GetxController {
         return true;
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to submit bonus claim.',
+          message: response.message ?? TranslationUtils.tr('bonus_screen_failed_to_submit_bonus_claim'),
         );
         return false;
       }
     } catch (e) {
-      CustomToastService.showError(message: 'Error submitting claim: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('bonus_screen_error_submitting_claim', {'e': '$e'}));
       return false;
     }
   }
@@ -484,14 +484,14 @@ class BonusScreen extends StatelessWidget {
               controller: controller,
               index: 0,
               icon: Icons.card_giftcard_rounded,
-              label: 'Available Bonuses',
+              label: TranslationUtils.tr('bonus_screen_available_bonuses'),
             ),
             SizedBox(width: 8.w),
             _buildTabCard(
               controller: controller,
               index: 1,
               icon: Icons.history_rounded,
-              label: 'Claim History',
+              label: TranslationUtils.tr('bonus_screen_claim_history'),
             ),
           ],
         ),
@@ -633,7 +633,7 @@ class BonusScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          'Active Bonus Campaigns',
+                          TranslationUtils.tr('bonus_screen_active_bonus_campaigns'),
                           style: AppTextStyles.bodyText.copyWith(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.bold,
@@ -644,7 +644,7 @@ class BonusScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'Explore our active bonuses below. Make an eligible deposit to claim your reward!',
+                      TranslationUtils.tr('bonus_screen_explore_our_active_bonuses_below_make'),
                       style: AppTextStyles.bodyText.copyWith(
                         fontSize: 13.sp,
                         color: AppColors.textSecondary,
@@ -663,7 +663,7 @@ class BonusScreen extends StatelessWidget {
 
             if (validDeposits.isNotEmpty) ...[
               Text(
-                'Eligible Deposits',
+                TranslationUtils.tr('bonus_screen_eligible_deposits'),
                 style: AppTextStyles.bodyText.copyWith(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -734,7 +734,7 @@ class BonusScreen extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Deposit of \$${dep.amount}',
+                                          TranslationUtils.trArgs('bonus_screen_deposit_of', {'amount': '${dep.amount}'}),
                                           style: AppTextStyles.bodyText
                                               .copyWith(
                                                 fontSize: 15.sp,
@@ -744,7 +744,7 @@ class BonusScreen extends StatelessWidget {
                                         ),
                                         SizedBox(height: 2.h),
                                         Text(
-                                          'Ref: ${dep.referenceNumber}  •  Account: ${dep.mt5AccountId}',
+                                          TranslationUtils.trArgs('bonus_screen_ref_account', {'reference_number': '${dep.referenceNumber}', 'mt5_account_id': '${dep.mt5AccountId}'}),
                                           style: AppTextStyles.bodyText
                                               .copyWith(
                                                 fontSize: 12.sp,
@@ -858,7 +858,7 @@ class BonusScreen extends StatelessWidget {
                                                       ),
                                                       SizedBox(height: 2.h),
                                                       Text(
-                                                        '${bonus.bonusType.capitalizeFirst} Bonus',
+                                                        TranslationUtils.trArgs('bonus_screen_bonus', {'capitalize_first': '${bonus.bonusType.capitalizeFirst}'}),
                                                         style: AppTextStyles
                                                             .bodyText
                                                             .copyWith(
@@ -873,7 +873,7 @@ class BonusScreen extends StatelessWidget {
                                                       ),
                                                       SizedBox(height: 2.h),
                                                       Text(
-                                                        'Deposit Bonus available.',
+                                                        TranslationUtils.tr('bonus_screen_deposit_bonus_available'),
                                                         style: AppTextStyles
                                                             .bodyText
                                                             .copyWith(
@@ -920,7 +920,7 @@ class BonusScreen extends StatelessWidget {
                                             SizedBox(height: 12.h),
                                             // Allowed groups
                                             Text(
-                                              'ALLOWED GROUPS',
+                                              TranslationUtils.tr('bonus_screen_allowed_groups'),
                                               style: AppTextStyles.bodyText
                                                   .copyWith(
                                                     fontSize: 10.sp,
@@ -942,7 +942,7 @@ class BonusScreen extends StatelessWidget {
                                                     BorderRadius.circular(4.r),
                                               ),
                                               child: Text(
-                                                'All Groups',
+                                                TranslationUtils.tr('bonus_screen_all_groups'),
                                                 style: AppTextStyles.bodyText
                                                     .copyWith(
                                                       fontSize: 11.sp,
@@ -967,7 +967,7 @@ class BonusScreen extends StatelessWidget {
                                                       .spaceBetween,
                                               children: [
                                                 _buildDetailItem(
-                                                  label: 'MAX CAP',
+                                                  label: TranslationUtils.tr('bonus_screen_max_cap'),
                                                   value:
                                                       bonus.maxDepositCap !=
                                                                   null &&
@@ -979,7 +979,7 @@ class BonusScreen extends StatelessWidget {
                                                           : 'None',
                                                 ),
                                                 _buildDetailItem(
-                                                  label: 'MIN DEP',
+                                                  label: TranslationUtils.tr('bonus_screen_min_dep'),
                                                   value:
                                                       bonus.minDepositAmount !=
                                                                   null &&
@@ -1031,7 +1031,7 @@ class BonusScreen extends StatelessWidget {
                                                   elevation: 0,
                                                 ),
                                                 child: Text(
-                                                  'Claim Reward',
+                                                  TranslationUtils.tr('bonus_screen_claim_reward'),
                                                   style: AppTextStyles.bodyText
                                                       .copyWith(
                                                         fontSize: 14.sp,
@@ -1102,7 +1102,7 @@ class BonusScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      'Max Bonus: ${bonus.bonusPercentage}% of Deposit',
+                      TranslationUtils.trArgs('bonus_screen_max_bonus_of_deposit', {'bonus_percentage': '${bonus.bonusPercentage}'}),
                       style: AppTextStyles.bodyText.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w600,
@@ -1111,7 +1111,7 @@ class BonusScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 2.h),
                     Text(
-                      'Deposit Bonus available.',
+                      TranslationUtils.tr('bonus_screen_deposit_bonus_available'),
                       style: AppTextStyles.bodyText.copyWith(
                         fontSize: 12.sp,
                         color: AppColors.textSecondary,
@@ -1140,7 +1140,7 @@ class BonusScreen extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           Text(
-            'ALLOWED GROUPS',
+            TranslationUtils.tr('bonus_screen_allowed_groups'),
             style: AppTextStyles.bodyText.copyWith(
               fontSize: 10.sp,
               fontWeight: FontWeight.w600,
@@ -1156,7 +1156,7 @@ class BonusScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(4.r),
             ),
             child: Text(
-              'All Groups',
+              TranslationUtils.tr('bonus_screen_all_groups'),
               style: AppTextStyles.bodyText.copyWith(
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w600,
@@ -1171,7 +1171,7 @@ class BonusScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _buildDetailItem(
-                label: 'MAX CAP',
+                label: TranslationUtils.tr('bonus_screen_max_cap'),
                 value:
                     bonus.maxDepositCap != null &&
                             bonus.maxDepositCap.toString().isNotEmpty
@@ -1179,7 +1179,7 @@ class BonusScreen extends StatelessWidget {
                         : 'None',
               ),
               _buildDetailItem(
-                label: 'MIN DEP',
+                label: TranslationUtils.tr('bonus_screen_min_dep'),
                 value:
                     bonus.minDepositAmount != null &&
                             bonus.minDepositAmount.toString().isNotEmpty
@@ -1237,7 +1237,7 @@ class BonusScreen extends StatelessWidget {
                 elevation: 0,
               ),
               label: Text(
-                'Deposit to Claim',
+                TranslationUtils.tr('bonus_screen_deposit_to_claim'),
                 style: AppTextStyles.bodyText.copyWith(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
@@ -1382,7 +1382,7 @@ class BonusScreen extends StatelessWidget {
               SizedBox(height: 120.h),
               _buildEmptyState(
                 iconPath: 'assets/svg/more/bonus.svg',
-                message: 'No bonus claims found in your history.',
+                message: TranslationUtils.tr('bonus_screen_no_bonus_claims_found_in_your'),
               ),
             ],
           );
@@ -1468,7 +1468,7 @@ class BonusScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 2.h),
                               Text(
-                                '${claim.bonusPercentage} ${claim.bonusType.capitalizeFirst} Bonus',
+                                TranslationUtils.trArgs('bonus_screen_bonus_2', {'bonus_percentage': '${claim.bonusPercentage}', 'capitalize_first': '${claim.bonusType.capitalizeFirst}'}),
                                 style: AppTextStyles.bodyText.copyWith(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w600,
@@ -1529,7 +1529,7 @@ class BonusScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _buildDetailItem(
-                          label: 'MT5 ACCOUNT',
+                          label: TranslationUtils.tr('bonus_screen_mt5_account'),
                           value: claim.mt5Account,
                         ),
                         _buildDetailItem(
@@ -1537,7 +1537,7 @@ class BonusScreen extends StatelessWidget {
                           value: claim.depositAmount,
                         ),
                         _buildDetailItem(
-                          label: 'DEP REF',
+                          label: TranslationUtils.tr('bonus_screen_dep_ref'),
                           value: claim.depositRequestId,
                         ),
                       ],
@@ -1552,7 +1552,7 @@ class BonusScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Trading Progress',
+                            TranslationUtils.tr('bonus_screen_trading_progress'),
                             style: AppTextStyles.bodyText.copyWith(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
@@ -1617,7 +1617,7 @@ class BonusScreen extends StatelessWidget {
                                         claim.remainingDays
                                             .toLowerCase()
                                             .contains('expired')
-                                    ? 'Expired'
+                                    ? TranslationUtils.tr('bonus_screen_expired')
                                     : '${claim.remainingDays} left',
                                 style: AppTextStyles.bodyText.copyWith(
                                   fontSize: 11.sp,
@@ -1640,7 +1640,7 @@ class BonusScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Remaining Time',
+                            TranslationUtils.tr('bonus_screen_remaining_time'),
                             style: AppTextStyles.bodyText.copyWith(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
@@ -1666,7 +1666,7 @@ class BonusScreen extends StatelessWidget {
                                         claim.remainingDays
                                             .toLowerCase()
                                             .contains('expired')
-                                    ? 'Expired'
+                                    ? TranslationUtils.tr('bonus_screen_expired')
                                     : claim.remainingDays,
                                 style: AppTextStyles.bodyText.copyWith(
                                   fontSize: 11.sp,
@@ -1829,7 +1829,7 @@ class BonusScreen extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           Text(
-            'No Eligible Deposits Found',
+            TranslationUtils.tr('bonus_screen_no_eligible_deposits_found'),
             style: AppTextStyles.bodyText.copyWith(
               fontSize: 18.sp,
               fontWeight: FontWeight.w700,
@@ -1839,7 +1839,7 @@ class BonusScreen extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'You have no recent deposits that are eligible for a bonus claim right now.',
+            TranslationUtils.tr('bonus_screen_you_have_no_recent_deposits_that'),
             style: AppTextStyles.bodyText.copyWith(
               fontSize: 13.sp,
               fontWeight: FontWeight.w400,
@@ -1886,7 +1886,7 @@ class BonusScreen extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Make a Deposit',
+                TranslationUtils.tr('bonus_screen_make_a_deposit'),
                 style: AppTextStyles.bodyText.copyWith(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
@@ -1963,7 +1963,7 @@ class BonusScreen extends StatelessWidget {
                           ),
                           SizedBox(width: 10.w),
                           Text(
-                            'Bonus Confirmation',
+                            TranslationUtils.tr('bonus_screen_bonus_confirmation'),
                             style: AppTextStyles.bodyText.copyWith(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w700,
@@ -1993,14 +1993,14 @@ class BonusScreen extends StatelessWidget {
                         height: 1.4,
                       ),
                       children: [
-                        TextSpan(text: 'You are about to claim the '),
+                        TextSpan(text: TranslationUtils.tr('bonus_screen_you_are_about_to_claim_the')),
                         TextSpan(
                           text: '${bonus.bonusPercentage}% ${bonus.bonusType}',
                           style: AppTextStyles.bodyText.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        TextSpan(text: ' bonus.'),
+                        TextSpan(text: TranslationUtils.tr('bonus_screen_bonus_3')),
                       ],
                     ),
                   ),
@@ -2011,7 +2011,7 @@ class BonusScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _buildModalDetailBox(
-                          label: 'MAX CAP',
+                          label: TranslationUtils.tr('bonus_screen_max_cap'),
                           value:
                               bonus.maxDepositCap != null &&
                                       bonus.maxDepositCap.toString().isNotEmpty
@@ -2035,7 +2035,7 @@ class BonusScreen extends StatelessWidget {
                       SizedBox(width: 8.w),
                       Expanded(
                         child: _buildModalDetailBox(
-                          label: 'MIN DEPOSIT',
+                          label: TranslationUtils.tr('bonus_screen_min_deposit'),
                           value:
                               bonus.minDepositAmount != null &&
                                       bonus.minDepositAmount
@@ -2051,7 +2051,7 @@ class BonusScreen extends StatelessWidget {
 
                   // Allowed accounts / groups
                   Text(
-                    'ALLOWED ACCOUNTS / GROUPS',
+                    TranslationUtils.tr('bonus_screen_allowed_accounts_groups'),
                     style: AppTextStyles.bodyText.copyWith(
                       fontSize: 10.sp,
                       fontWeight: FontWeight.bold,
@@ -2082,7 +2082,7 @@ class BonusScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4.r),
                       ),
                       child: Text(
-                        'All Groups',
+                        TranslationUtils.tr('bonus_screen_all_groups'),
                         style: AppTextStyles.bodyText.copyWith(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
@@ -2117,7 +2117,7 @@ class BonusScreen extends StatelessWidget {
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: Text(
-                                  'Cancel',
+                                  TranslationUtils.tr('ticket_cancel'),
                                   maxLines: 1,
                                   style: AppTextStyles.bodyText.copyWith(
                                     fontSize: 14.sp,
@@ -2178,7 +2178,7 @@ class BonusScreen extends StatelessWidget {
                                       : FittedBox(
                                         fit: BoxFit.scaleDown,
                                         child: Text(
-                                          'Confirm & Claim',
+                                          TranslationUtils.tr('bonus_screen_confirm_claim'),
                                           maxLines: 1,
                                           style: AppTextStyles.bodyText
                                               .copyWith(

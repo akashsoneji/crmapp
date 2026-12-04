@@ -258,7 +258,7 @@ class _ContestDetailsScreenState extends State<ContestDetailsScreen> {
   ) async {
     if (!_acceptedTerms) {
       CustomToastService.showError(
-        message: 'Please accept the contest terms first.',
+        message: TranslationUtils.tr('contest_details_screen_please_accept_the_contest_terms_first'),
       );
       return;
     }
@@ -268,7 +268,7 @@ class _ContestDetailsScreenState extends State<ContestDetailsScreen> {
     );
     if (message != null) {
       CustomToastService.showSuccess(
-        message: message.isNotEmpty ? message : 'Successfully joined!',
+        message: message.isNotEmpty ? message : TranslationUtils.tr('contest_details_screen_successfully_joined'),
       );
       Get.toNamed(
         AppPages.DEMO_CONTEST_DETAILS,

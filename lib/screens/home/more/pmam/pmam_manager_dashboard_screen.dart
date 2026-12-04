@@ -585,10 +585,10 @@ class _PmamManagerDashboardScreenState extends State<PmamManagerDashboardScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _StatItem(label: 'New (Period)', value: _fmtNum(health['new_this_period'])),
-              _StatItem(label: 'Churned', value: _fmtNum(health['churned'])),
-              _StatItem(label: 'Avg Age', value: '${_fmtNum(health['avg_age_days'])}d'),
-              _StatItem(label: 'Retention', value: '${_fmtNum(health['retention_rate'])}%'),
+              _StatItem(label: TranslationUtils.tr('pmam_manager_dashboard_screen_new_period'), value: _fmtNum(health['new_this_period'])),
+              _StatItem(label: TranslationUtils.tr('pmam_manager_dashboard_screen_churned'), value: _fmtNum(health['churned'])),
+              _StatItem(label: TranslationUtils.tr('pmam_manager_dashboard_screen_avg_age'), value: '${_fmtNum(health['avg_age_days'])}d'),
+              _StatItem(label: TranslationUtils.tr('pmam_manager_dashboard_screen_retention'), value: '${_fmtNum(health['retention_rate'])}%'),
             ],
           ),
         ],
@@ -659,7 +659,7 @@ class _PmamManagerDashboardScreenState extends State<PmamManagerDashboardScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              p['plan_name'] ?? 'Unnamed',
+                              p['plan_name'] ?? TranslationUtils.tr('pmam_manager_dashboard_screen_unnamed'),
                               style: AppTextStyles.bodyText.copyWith(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
@@ -670,7 +670,7 @@ class _PmamManagerDashboardScreenState extends State<PmamManagerDashboardScreen>
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              '${p['active_investors'] ?? 0} Investors',
+                              TranslationUtils.trArgs('pmam_manager_dashboard_screen_investors', {'p': '${p['active_investors'] ?? 0}'}),
                               style: AppTextStyles.bodyText.copyWith(fontSize: 11.sp, color: AppColors.textGrey),
                             ),
                           ],
@@ -899,7 +899,7 @@ class _PmamManagerDashboardScreenState extends State<PmamManagerDashboardScreen>
                           ),
                           SizedBox(height: 2.h),
                           Text(
-                            'Vol: ${t['volume'] ?? 0}',
+                            TranslationUtils.trArgs('pmam_manager_dashboard_screen_vol', {'t': '${t['volume'] ?? 0}'}),
                             style: AppTextStyles.bodyText.copyWith(fontSize: 11.sp, color: AppColors.textGrey),
                           ),
                         ],

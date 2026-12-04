@@ -5,6 +5,7 @@ import 'package:camera/camera.dart';
 import '../../../controllers/id_scanner_controller.dart';
 import '../../../widgets/common_loading_widget.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class CameraScreen extends StatelessWidget {
   final IdScannerController controller = Get.find<IdScannerController>();
 
@@ -47,7 +48,7 @@ class CameraScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Obx(() => Text(
-                  'Position ${controller.currentSide.value} side of your ID within the frame',
+                  TranslationUtils.trArgs('camera_screen_position_side_of_your_id_within', {'current_side': '${controller.currentSide.value}'}),
                   style: TextStyle(
                     color: AppColors.onColoredBackground,
                     fontSize: 16,

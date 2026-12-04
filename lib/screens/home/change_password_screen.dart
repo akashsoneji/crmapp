@@ -43,30 +43,30 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   String? _validateCurrentPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Current password is required';
+      return TranslationUtils.tr('change_password_screen_current_password_is_required');
     }
     return null;
   }
 
   String? _validateNewPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'New password is required';
+      return TranslationUtils.tr('change_password_screen_new_password_is_required');
     }
     if (value.length < 8) {
-      return 'Password must be at least 8 characters long';
+      return TranslationUtils.tr('change_password_screen_password_must_be_at_least_8');
     }
     if (!_passwordRegex.hasMatch(value)) {
-      return 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character';
+      return TranslationUtils.tr('change_password_screen_password_must_contain_at_least_one');
     }
     return null;
   }
 
   String? _validateConfirmPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return TranslationUtils.tr('change_password_screen_please_confirm_your_password');
     }
     if (value != _changePasswordController.newPasswordController.text) {
-      return 'Password confirmation does not match';
+      return TranslationUtils.tr('change_password_screen_password_confirmation_does_not_match');
     }
     return null;
   }
@@ -148,7 +148,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildPasswordField(
-                label: 'Current Password',
+                label: TranslationUtils.tr('change_password_screen_current_password'),
                 controller: _changePasswordController.currentPasswordController,
                 validator: _validateCurrentPassword,
                 obscureText: _obscureCurrentPassword,
@@ -159,7 +159,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 },
               ),
               _buildPasswordField(
-                label: 'New Password',
+                label: TranslationUtils.tr('create_password_new'),
                 controller: _changePasswordController.newPasswordController,
                 validator: _validateNewPassword,
                 obscureText: _obscureNewPassword,
@@ -170,7 +170,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 },
               ),
               _buildPasswordField(
-                label: 'Confirm Password',
+                label: TranslationUtils.tr('register_confirm_password'),
                 controller: _changePasswordController.confirmPasswordController,
                 validator: _validateConfirmPassword,
                 obscureText: _obscureConfirmPassword,

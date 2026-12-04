@@ -474,8 +474,8 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
       final activeAccount = accountController.activeMT5Account;
       if (activeAccount == null) {
         CustomToastService.showError(
-          title: 'Error',
-          message: 'No active account found',
+          title: TranslationUtils.tr('create_account_error'),
+          message: TranslationUtils.tr('chart_no_active_account'),
         );
         return;
       }
@@ -524,8 +524,8 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
       }
     } catch (e) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to modify order: ${e.toString()}',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('edit_order_screen_failed_to_modify_order', {'e': '${e.toString()}'}),
       );
     } finally {
       setState(() {
@@ -732,7 +732,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Edit Order',
+                        TranslationUtils.tr('edit_order_screen_edit_order'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.heading.copyWith(
@@ -857,7 +857,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                 border: Border.all(color: AppColors.border),
               ),
               child: AppSwitchTile(
-                title: 'Chart',
+                title: TranslationUtils.tr('chart_title'),
                 value: showChart,
                 onChanged: (value) {
                   setState(() {
@@ -960,7 +960,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
           Column(
             children: [
               Text(
-                'Bid',
+                TranslationUtils.tr('close_position_screen_bid'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -986,7 +986,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
           Column(
             children: [
               Text(
-                'Ask',
+                TranslationUtils.tr('close_position_screen_ask'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -1022,9 +1022,9 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
       ),
       child: Column(
         children: [
-          _buildDetailRow('Open Time', widget.position.openTime),
+          _buildDetailRow(TranslationUtils.tr('open_time'), widget.position.openTime),
           SizedBox(height: 12.h),
-          _buildDetailRow('Position ID', '#${widget.position.orderId}'),
+          _buildDetailRow(TranslationUtils.tr('edit_order_screen_position_id'), '#${widget.position.orderId}'),
         ],
       ),
     );
@@ -1357,7 +1357,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Order Price',
+            TranslationUtils.tr('edit_order_screen_order_price'),
             style: AppTextStyles.label.copyWith(
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
@@ -1787,7 +1787,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                   padding: EdgeInsets.zero,
                 ),
                 child: Text(
-                  'Discard',
+                  TranslationUtils.tr('edit_order_screen_discard'),
                   style: AppTextStyles.label.copyWith(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
@@ -1829,7 +1829,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                             ),
                             SizedBox(width: 12.w),
                             Text(
-                              'Processing...',
+                              TranslationUtils.tr('wallet_processing'),
                               style: AppTextStyles.label.copyWith(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w700,
@@ -1839,7 +1839,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                           ],
                         )
                         : Text(
-                          'Confirm',
+                          TranslationUtils.tr('navigation_confirm'),
                           style: AppTextStyles.label.copyWith(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w700,

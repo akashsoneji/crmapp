@@ -704,12 +704,12 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
     if (widget.selectedPendingOrderType.value == 0) {
       // Sell Limit - Stop Loss should be ABOVE entry price (safety net above)
       if (widget.stopLossPrice.value <= entryPrice) {
-        return 'Stop Loss should be above entry price ${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_stop_loss_should_be_above_entry', {'entry_price': '${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}'});
       }
     } else {
       // Buy Limit - Stop Loss should be BELOW entry price (safety net below)
       if (widget.stopLossPrice.value >= entryPrice) {
-        return 'Stop Loss should be below entry price ${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_stop_loss_should_be_below_entry', {'entry_price': '${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}'});
       }
     }
 
@@ -733,12 +733,12 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
     if (widget.selectedPendingOrderType.value == 0) {
       // Sell Limit - Take Profit should be BELOW entry price (profit when price drops)
       if (widget.takeProfitPrice.value >= entryPrice) {
-        return 'Take Profit should be below entry price ${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_take_profit_should_be_below_entry', {'entry_price': '${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}'});
       }
     } else {
       // Buy Limit - Take Profit should be ABOVE entry price (profit when price rises)
       if (widget.takeProfitPrice.value <= entryPrice) {
-        return 'Take Profit should be above entry price ${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_take_profit_should_be_above_entry', {'entry_price': '${PrecisionHelper.formatPrice(entryPrice, decimals: currentDigits)}'});
       }
     }
 
@@ -778,22 +778,22 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
     if (orderType == 'Sell Limit' || orderType == 'Buy Stop') {
       // These orders should be ABOVE current price
       if (roundedLimitPrice <= roundedCurrentPrice) {
-        return '$orderType price should be above ${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_price_should_be_above', {'order_type': '$orderType', 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     } else if (orderType == 'Buy Limit' || orderType == 'Sell Stop') {
       // These orders should be BELOW current price
       if (roundedLimitPrice >= roundedCurrentPrice) {
-        return '$orderType price should be below ${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_price_should_be_below', {'order_type': '$orderType', 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     } else if (orderType == 'Buy Stop Limit') {
       // Trigger Price should be ABOVE current price
       if (roundedOpenPrice <= roundedCurrentPrice) {
-        return 'Trigger price should be above ${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_trigger_price_should_be_above', {'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     } else if (orderType == 'Sell Stop Limit') {
       // Trigger Price should be BELOW current price
       if (roundedOpenPrice >= roundedCurrentPrice) {
-        return 'Trigger price should be below ${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}';
+        return TranslationUtils.trArgs('pending_order_content_trigger_price_should_be_below', {'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     }
 
@@ -912,14 +912,14 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                     return Column(
                       children: [
                         _buildDynamicPriceInput(
-                          label: 'Trigger Price',
+                          label: TranslationUtils.tr('pending_order_content_trigger_price'),
                           controller: widget.openPriceController,
                           priceNotifier: widget.openPrice,
                           onAdjust: _adjustOpenPrice,
                         ),
                         SizedBox(height: 12.h),
                         _buildDynamicPriceInput(
-                          label: 'Limit Price',
+                          label: TranslationUtils.tr('pending_order_content_limit_price'),
                           controller: widget.limitPriceController,
                           priceNotifier: widget.limitPrice,
                           onAdjust: _adjustPrice,
@@ -1024,7 +1024,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                                       ),
                                       SizedBox(width: 12.w),
                                       Text(
-                                        'Processing...',
+                                        TranslationUtils.tr('wallet_processing'),
                                         style: AppTextStyles.label.copyWith(
                                           fontSize: 16.sp,
                                           fontWeight: FontWeight.w700,
@@ -1035,8 +1035,8 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                                   )
                                   : Text(
                                     isValid
-                                        ? 'Place Pending Order'
-                                        : 'Fix validation errors',
+                                        ? TranslationUtils.tr('pending_order_content_place_pending_order')
+                                        : TranslationUtils.tr('pending_order_content_fix_validation_errors'),
                                     style: AppTextStyles.label.copyWith(
                                       fontSize: 16.sp,
                                       fontWeight: FontWeight.w700,
@@ -1069,7 +1069,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quantity (lots)',
+          TranslationUtils.tr('chart_screen_quantity_lots'),
           style: AppTextStyles.label.copyWith(
             fontSize: 16.sp,
             fontWeight: FontWeight.w600,
@@ -1153,7 +1153,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                       color: AppColors.textPrimary,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'Enter lots',
+                      hintText: TranslationUtils.tr('close_position_screen_enter_lots'),
                       hintStyle: AppTextStyles.label.copyWith(
                         fontSize: 12.sp,
                         color: AppColors.textGrey,
@@ -1286,7 +1286,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'When Price Is ${label.toLowerCase() == "price" ? "" : label}',
+            TranslationUtils.trArgs('pending_order_content_when_price_is', {'label': '${label.toLowerCase() == "price" ? "" : label}'}),
             style: AppTextStyles.label.copyWith(
               fontSize: 16.sp,
               fontWeight: FontWeight.w600,
@@ -1899,7 +1899,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                     SizedBox(height: 24.h),
                     // Title
                     Text(
-                      'Select Order Type',
+                      TranslationUtils.tr('enhanced_pending_order_content_select_order_type'),
                       style: TextStyle(
                         fontSize: 20.sp,
                         fontWeight: FontWeight.w600,
@@ -2246,7 +2246,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                     semanticsName: 'volume',
                     controller: volumeController,
                     focusNode: volumeFocusNode,
-                    hintText: 'Lots',
+                    hintText: TranslationUtils.tr('general_lots'),
                     inputFormatters: _volumeInputFormatters,
                     onDecrement: _decrementVolume,
                     onIncrement: _incrementVolume,
@@ -2327,13 +2327,13 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               PendingAdaptivePairNew(
                 sampleValue: _newLayoutPriceSample,
                 first: _buildNewPriceField(
-                  label: 'Trigger',
+                  label: TranslationUtils.tr('pending_order_content_trigger'),
                   controller: widget.openPriceController,
                   priceNotifier: widget.openPrice,
                   onAdjust: _adjustOpenPrice,
                 ),
                 second: _buildNewPriceField(
-                  label: 'Limit',
+                  label: TranslationUtils.tr('pending_order_content_limit'),
                   controller: widget.limitPriceController,
                   priceNotifier: widget.limitPrice,
                   onAdjust: _adjustPrice,
@@ -2461,7 +2461,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               ),
               SizedBox(height: 8.h),
               PendingPlaceButtonNew(
-                label: isValid ? 'Place $orderTypeStr' : 'Fix validation errors',
+                label: isValid ? TranslationUtils.trArgs('pending_order_content_place', {'order_type_str': '$orderTypeStr'}) : TranslationUtils.tr('pending_order_content_fix_validation_errors'),
                 isSell: isSell,
                 enabled: isValid,
                 isLoading: widget.isLoading,
@@ -2490,7 +2490,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
       if (isProfit && pnl >= 0) color = AppColors.success;
     }
     return PendingPnLLineNew(
-      label: isProfit ? 'Est. profit' : 'Est. loss',
+      label: isProfit ? TranslationUtils.tr('pending_order_content_est_profit') : TranslationUtils.tr('pending_order_content_est_loss'),
       value: value,
       color: color,
     );

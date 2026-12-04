@@ -24,6 +24,7 @@ import '../services/market_watch_v2_service.dart';
 import '../services/stream_websocket_service.dart';
 import '../flavor_config.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class AccountController extends GetxController with WidgetsBindingObserver {
   DateTime? _lastBackgroundAt;
   static const Duration _forcePriceReconnectAfterBackground = Duration(seconds: 30);
@@ -421,7 +422,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
           message: error,
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -1258,7 +1259,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       }
 
       if (success != null) {
-        _successMessage.value = 'MT5 account created successfully';
+        _successMessage.value = TranslationUtils.tr('account_controller_mt5_account_created_successfully');
         // Refresh all accounts to get the latest data
         await refreshAllAccounts();
         return success; // Return the account data
@@ -1269,7 +1270,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
         return null;
       }
     } catch (e) {
-      _errorMessage.value = 'Something went wrong';
+      _errorMessage.value = TranslationUtils.tr('general_something_went_wrong');
       return null;
     } finally {
       _setLoading(false);

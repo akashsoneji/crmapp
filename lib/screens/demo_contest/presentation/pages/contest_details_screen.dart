@@ -253,13 +253,13 @@ class _ContestDetailsScreenState extends State<ContestDetailsScreen> {
   ) async {
     if (!_acceptedTerms) {
       CustomToastService.showError(
-        message: 'Please accept the contest terms first.',
+        message: TranslationUtils.tr('contest_details_screen_please_accept_the_contest_terms_first'),
       );
       return;
     }
     final entry = await controller.joinContest(contest.id);
     if (entry != null) {
-      CustomToastService.showSuccess(message: 'Successfully joined!');
+      CustomToastService.showSuccess(message: TranslationUtils.tr('contest_details_screen_successfully_joined'));
       Get.toNamed(
         AppPages.DEMO_CONTEST_DETAILS,
         arguments: contest.id,

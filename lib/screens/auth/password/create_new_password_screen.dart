@@ -64,21 +64,21 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                 ),
                 SizedBox(height: 24.h),
-                const Text(
-                  'Create New Password',
+                 Text(
+                  TranslationUtils.tr('create_password_title'),
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Your new password must be different from previously used passwords.',
+                 Text(
+                  TranslationUtils.tr('create_new_password_screen_your_new_password_must_be_different'),
                   style: TextStyle(fontSize: 16),
                   textAlign: TextAlign.start,
                 ),
                 const SizedBox(height: 40),
                 RTLHelper.rtlTextField(
                   controller: passwordController,
-                  labelText: 'New Password',
-                  hintText: 'Enter new password',
+                  labelText: TranslationUtils.tr('create_password_new'),
+                  hintText: TranslationUtils.tr('dashboard_screen_enter_new_password'),
                   obscureText: obscurePassword,
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -92,10 +92,10 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Password is required';
+                      return TranslationUtils.tr('validation_password_required');
                     }
                     if (value.length < 8) {
-                      return 'Password must be at least 8 characters';
+                      return TranslationUtils.tr('create_new_password_screen_password_must_be_at_least_8');
                     }
                     return null;
                   },
@@ -103,8 +103,8 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                 const SizedBox(height: 16),
                 RTLHelper.rtlTextField(
                   controller: confirmPasswordController,
-                  labelText: 'Confirm Password',
-                  hintText: 'Confirm new password',
+                  labelText: TranslationUtils.tr('register_confirm_password'),
+                  hintText: TranslationUtils.tr('dashboard_screen_confirm_new_password'),
                   obscureText: obscureConfirmPassword,
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -120,10 +120,10 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please confirm your password';
+                      return TranslationUtils.tr('change_password_screen_please_confirm_your_password');
                     }
                     if (value != passwordController.text) {
-                      return 'Passwords do not match';
+                      return TranslationUtils.tr('validation_password_mismatch');
                     }
                     return null;
                   },

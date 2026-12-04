@@ -30,6 +30,7 @@ import 'package:crm_app/utils/android_style_extensions.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 
 
+import 'package:crm_app/services/language_service.dart';
 class InstrumentsController extends GetxController with WidgetsBindingObserver {
   final RxList<ListElement> allInstruments = <ListElement>[].obs;
   final RxList<ListElement> instruments = <ListElement>[].obs;
@@ -1979,7 +1980,7 @@ class InstrumentsController extends GetxController with WidgetsBindingObserver {
       final loaded = await _loadMarketWatchFromServer();
       if (!loaded) {
         CustomToastService.showError(
-          message: 'Unable to load watchlist. Please try again.',
+          message: TranslationUtils.tr('instruments_controller_unable_to_load_watchlist_please_try'),
         );
         return false;
       }
@@ -2024,7 +2025,7 @@ class InstrumentsController extends GetxController with WidgetsBindingObserver {
     CustomToastService.showError(
       message: message.isNotEmpty
           ? message
-          : 'Unable to update watchlist. Please try again.',
+          : TranslationUtils.tr('instruments_controller_unable_to_update_watchlist_please_try'),
     );
     return false;
   }
@@ -2038,7 +2039,7 @@ class InstrumentsController extends GetxController with WidgetsBindingObserver {
       CustomToastService.showError(
         message: message.isNotEmpty
             ? message
-            : 'Unable to reset watchlist. Please try again.',
+            : TranslationUtils.tr('instruments_controller_unable_to_reset_watchlist_please_try'),
       );
       return false;
     }

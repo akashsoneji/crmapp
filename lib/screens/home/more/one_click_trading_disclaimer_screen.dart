@@ -6,6 +6,7 @@ import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/services/one_click_trading_service.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class OneClickTradingDisclaimerScreen extends StatefulWidget {
   const OneClickTradingDisclaimerScreen({super.key});
 
@@ -33,7 +34,7 @@ class _OneClickTradingDisclaimerScreenState
           iconHeight: 30.h,
         ),
         title: Text(
-          'One Click Trading',
+          TranslationUtils.tr('more_screen_one_click_trading'),
           style: AppTextStyles.heading.copyWith(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
@@ -51,7 +52,7 @@ class _OneClickTradingDisclaimerScreenState
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Disclaimer',
+                  TranslationUtils.tr('one_click_trading_disclaimer_screen_disclaimer'),
                   style: AppTextStyles.heading.copyWith(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w700,
@@ -68,7 +69,7 @@ class _OneClickTradingDisclaimerScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'By clicking "I Accept these Terms and Conditions", you agree to activate One Click Trading mode and are bound by the terms and conditions set forth below.',
+                      TranslationUtils.tr('one_click_trading_disclaimer_screen_by_clicking_i_accept_these_t'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.textPrimary,
@@ -77,7 +78,7 @@ class _OneClickTradingDisclaimerScreenState
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'One Click Trading can be activated or deactivated in Chart settings.',
+                      TranslationUtils.tr('one_click_trading_disclaimer_screen_one_click_trading_can_be_act'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.textPrimary,
@@ -86,7 +87,7 @@ class _OneClickTradingDisclaimerScreenState
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'Order submission is a one-step process, triggered by tapping "bid (SELL)" or "ask (BUY)" price buttons on the One Click Trading panel of a chart, or by tapping "Sell, Close, Buy or order placing buttons in the Depth of Market window.',
+                      TranslationUtils.tr('one_click_trading_disclaimer_screen_order_submission_is_a_one_st'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.textPrimary,
@@ -95,7 +96,7 @@ class _OneClickTradingDisclaimerScreenState
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'THERE WILL BE NO SUBSEQUENT CONFIRMATION PROMPT FOR YOU TO CLICK. YOU WILL NOT BE ABLE TO WITHDRAW OR CHANGE YOUR ORDER ONCE YOU CLICK. UNDER NORMAL MARKET CONDITIONS AND SYSTEM PERFORMANCE, A MARKET ORDER WILL BE PROMPTLY FILLED AFTER SUBMISSION AND YOU WILL HAVE ENTERED INTO A BINDING TRANSACTION.',
+                      TranslationUtils.tr('one_click_trading_disclaimer_screen_there_will_be_no_subsequent'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.textPrimary,
@@ -105,7 +106,7 @@ class _OneClickTradingDisclaimerScreenState
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'You agree to accept all risks associated with the use of One Click Trading mode.',
+                      TranslationUtils.tr('one_click_trading_disclaimer_screen_you_agree_to_accept_all_risk'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.textPrimary,
@@ -150,7 +151,7 @@ class _OneClickTradingDisclaimerScreenState
                         });
                       },
                       child: Text(
-                        'I Accept these Terms and Conditions',
+                        TranslationUtils.tr('one_click_trading_disclaimer_screen_i_accept_these_terms_and_con'),
                         style: AppTextStyles.label.copyWith(
                           fontSize: 14.sp,
                           color: AppColors.textPrimary,

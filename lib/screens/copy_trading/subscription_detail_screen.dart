@@ -59,7 +59,7 @@ class _SubscriptionDetailScreenState extends State<SubscriptionDetailScreen>
         ),
         centerTitle: true,
         title: Text(
-          'Subscription Details',
+          TranslationUtils.tr('subscription_detail_screen_subscription_details'),
           style: AppTextStyles.screenTitle,
         ),
       ),
@@ -82,7 +82,7 @@ class _SubscriptionDetailScreenState extends State<SubscriptionDetailScreen>
                   Icon(Icons.error_outline, size: 40.r, color: AppColors.error),
                   SizedBox(height: 12.h),
                   Text(
-                    'Failed to Load',
+                    TranslationUtils.tr('subscription_detail_screen_failed_to_load'),
                     style: AppTextStyles.black16600,
                   ),
                   SizedBox(height: 4.h),
@@ -95,7 +95,7 @@ class _SubscriptionDetailScreenState extends State<SubscriptionDetailScreen>
                   TextButton.icon(
                     onPressed: controller.refresh,
                     icon: Icon(Icons.refresh),
-                    label: Text('Retry'),
+                    label: Text(TranslationUtils.tr('navigation_retry')),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.primary,
                     ),
@@ -157,9 +157,9 @@ class _SubscriptionDetailScreenState extends State<SubscriptionDetailScreen>
                   ),
                   padding: EdgeInsets.symmetric(horizontal: 4.r, vertical: 4.r),
                   tabs: [
-                    Tab(text: 'P&L History'),
-                    Tab(text: 'Trades'),
-                    Tab(text: 'Commission'),
+                    Tab(text: TranslationUtils.tr('subscription_detail_screen_p_l_history')),
+                    Tab(text: TranslationUtils.tr('ibm_trades')),
+                    Tab(text: TranslationUtils.tr('trade_metric_commission')),
                   ],
                 ),
               ),
@@ -214,7 +214,7 @@ class _SubscriptionHeaderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      detail.masterName.isNotEmpty ? detail.masterName : 'Master',
+                      detail.masterName.isNotEmpty ? detail.masterName : TranslationUtils.tr('copy_trading_master'),
                       style: AppTextStyles.black16600.copyWith(fontWeight: FontWeight.w700),
                     ),
                     SizedBox(height: 4.h),
@@ -252,14 +252,14 @@ class _SubscriptionHeaderCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MetricTile(
-                  label: 'Capital',
+                  label: TranslationUtils.tr('copy_trading_capital'),
                   value: '\$${detail.capitalAmount.toStringAsFixed(2)}',
                 ),
               ),
               SizedBox(width: 10.w),
               Expanded(
                 child: _MetricTile(
-                  label: 'Total P&L',
+                  label: TranslationUtils.tr('copy_trading_total_pnl'),
                   value: '\$${detail.totalPnl.toStringAsFixed(2)}',
                   valueColor: detail.totalPnl >= 0 ? AppColors.green : AppColors.error,
                 ),
@@ -267,7 +267,7 @@ class _SubscriptionHeaderCard extends StatelessWidget {
               SizedBox(width: 10.w),
               Expanded(
                 child: _MetricTile(
-                  label: 'Commission',
+                  label: TranslationUtils.tr('trade_metric_commission'),
                   value: '\$${detail.totalCommissionPaid.toStringAsFixed(2)}',
                   valueColor: AppColors.error,
                 ),
@@ -281,21 +281,21 @@ class _SubscriptionHeaderCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MetricTile(
-                  label: 'Account',
+                  label: TranslationUtils.tr('settings_account'),
                   value: detail.accountNumber,
                 ),
               ),
               SizedBox(width: 10.w),
               Expanded(
                 child: _MetricTile(
-                  label: 'Closed Trades',
+                  label: TranslationUtils.tr('subscription_detail_screen_closed_trades'),
                   value: '${detail.closedTradesCount}',
                 ),
               ),
               SizedBox(width: 10.w),
               Expanded(
                 child: _MetricTile(
-                  label: 'Copy Ratio',
+                  label: TranslationUtils.tr('subscription_detail_screen_copy_ratio'),
                   value: '${detail.copyRatio}',
                 ),
               ),
@@ -561,7 +561,7 @@ class _PnlHistoryTab extends StatelessWidget {
                 Icon(Icons.trending_up_outlined, size: 40.r, color: AppColors.textGrey),
                 SizedBox(height: 12.h),
                 Text(
-                  'No P&L History',
+                  TranslationUtils.tr('subscription_detail_screen_no_p_l_history'),
                   style: AppTextStyles.black16600,
                 ),
               ],
@@ -611,7 +611,7 @@ class _PnlHistoryRow extends StatelessWidget {
         ),
         _TradeFieldRow(
           left: _TradeField(
-            label: 'Settled',
+            label: TranslationUtils.tr('copy_trading_settled'),
             value: _formatDateString(item.settledAt),
           ),
         ),
@@ -644,7 +644,7 @@ class _TradesTab extends StatelessWidget {
                 Icon(Icons.swap_horiz_outlined, size: 40.r, color: AppColors.textGrey),
                 SizedBox(height: 12.h),
                 Text(
-                  'No Trades',
+                  TranslationUtils.tr('subscription_detail_screen_no_trades'),
                   style: AppTextStyles.black16600,
                 ),
               ],
@@ -961,7 +961,7 @@ class _CommissionTab extends StatelessWidget {
                 Icon(Icons.receipt_outlined, size: 40.r, color: AppColors.textGrey),
                 SizedBox(height: 12.h),
                 Text(
-                  'No Commission History',
+                  TranslationUtils.tr('subscription_detail_screen_no_commission_history'),
                   style: AppTextStyles.black16600,
                 ),
               ],
@@ -1036,7 +1036,7 @@ class _CommissionRow extends StatelessWidget {
         ),
         _TradeFieldRow(
           left: _TradeField(
-            label: 'Rate',
+            label: TranslationUtils.tr('fv2_rate'),
             value: '${item.commissionPercentage.toStringAsFixed(0)}%',
           ),
           right: _TradeField(
@@ -1050,7 +1050,7 @@ class _CommissionRow extends StatelessWidget {
             value: _formatDateString(item.closeTime),
           ),
           right: _TradeField(
-            label: 'Settled',
+            label: TranslationUtils.tr('copy_trading_settled'),
             value: _formatDateString(item.settledAt),
           ),
         ),

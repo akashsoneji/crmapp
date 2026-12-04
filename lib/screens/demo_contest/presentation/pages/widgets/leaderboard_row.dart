@@ -4,6 +4,7 @@ import 'package:crm_app/models/demo_contest/leaderboard_entry_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Row of a leaderboard entry. The first three ranks get coloured
 /// medals; the rest get a subtle grey chip. The current user's row
 /// is highlighted regardless of rank.
@@ -106,7 +107,7 @@ class LeaderboardRow extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          '🏅 ${entry.tradesCount} trades',
+                          TranslationUtils.trArgs('leaderboard_row_trades', {'trades_count': '${entry.tradesCount}'}),
                           style: AppTextStyles.bodyText.copyWith(
                             fontSize: 11.sp,
                             color: AppColors.textGrey,
@@ -114,7 +115,7 @@ class LeaderboardRow extends StatelessWidget {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          '· ${(entry.winRate * 100).toStringAsFixed(0)}% WR',
+                          TranslationUtils.trArgs('leaderboard_row_wr', {'win_rate': '${(entry.winRate * 100).toStringAsFixed(0)}'}),
                           style: AppTextStyles.bodyText.copyWith(
                             fontSize: 11.sp,
                             color: AppColors.textGrey,

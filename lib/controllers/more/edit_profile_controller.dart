@@ -7,6 +7,7 @@ import 'package:crm_app/models/settings_profile_model.dart';
 import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class EditProfileController extends GetxController {
   // Observable variables
   final RxBool isLoading = false.obs;
@@ -55,7 +56,7 @@ class EditProfileController extends GetxController {
       }
     } catch (e) {
       print('Error initializing profile data: $e');
-      errorMessage.value = 'Error loading profile data: $e';
+      errorMessage.value = TranslationUtils.trArgs('edit_profile_controller_error_loading_profile_data', {'e': '$e'});
     } finally {
       isInitializing.value = false;
     }
@@ -189,7 +190,7 @@ class EditProfileController extends GetxController {
       if (response.success) {
         // Show success toast
         CustomToastService.showSuccess(
-          message: response.message ?? 'Profile updated successfully!',
+          message: response.message ?? TranslationUtils.tr('auth_controller_profile_updated_successfully'),
         );
 
         // Refresh user data
@@ -211,7 +212,7 @@ class EditProfileController extends GetxController {
         return false;
       }
     } catch (e) {
-      errorMessage.value = 'Error updating profile: $e';
+      errorMessage.value = TranslationUtils.trArgs('edit_profile_controller_error_updating_profile', {'e': '$e'});
       print('Exception in updateProfile: $e');
       return false;
     } finally {

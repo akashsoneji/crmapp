@@ -4,6 +4,7 @@ import 'package:crm_app/models/demo_contest/demo_contest_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Big, eye-catching promo card shown at the top of the Join Contest
 /// screen. Uses gradient + emoji so it doesn't depend on image assets
 /// being provided.
@@ -154,12 +155,12 @@ class ContestPromoCard extends StatelessWidget {
                   SizedBox(width: 8.w),
                   _StatPill(
                     emoji: '💰',
-                    label: '\$${(contest.prizes.isNotEmpty ? contest.prizes.first.amount : 0).toStringAsFixed(0)} prize',
+                    label: TranslationUtils.trArgs('contest_promo_card_prize', {'is_not_empty': '${(contest.prizes.isNotEmpty ? contest.prizes.first.amount : 0).toStringAsFixed(0)}'}),
                   ),
                   SizedBox(width: 8.w),
                   _StatPill(
                     emoji: '📈',
-                    label: '\$${_formatK(contest.startingBalance)} start',
+                    label: TranslationUtils.trArgs('contest_promo_card_start', {'starting_balance': '${_formatK(contest.startingBalance)}'}),
                   ),
                 ],
               ),

@@ -180,6 +180,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'dart:io' show Platform;
 import 'dart:async';
 import 'package:http/http.dart' as http;
+import 'package:crm_app/services/language_service.dart';
 import 'package:flutter/services.dart'; // For rootBundle
 
 class FixedSizeWebView extends StatefulWidget {
@@ -943,7 +944,7 @@ class FixedSizeWebViewState extends State<FixedSizeWebView>
                       color: AppColors.whiteColor,
                       child: Center(
                         child: Text(
-                          'Chart unavailable',
+                          TranslationUtils.tr('chart_inapp_webview_chart_unavailable'),
                           style: AppTextStyles.label.copyWith(
                             color: AppColors.textGrey,
                           ),
@@ -990,8 +991,8 @@ class FixedSizeWebViewState extends State<FixedSizeWebView>
                           SizedBox(height: 16.h),
                           Text(
                             _retryCount == 0
-                                ? 'Failed to load chart'
-                                : 'Chart loading failed',
+                                ? TranslationUtils.tr('fixed_size_webview_failed_to_load_chart')
+                                : TranslationUtils.tr('fixed_size_webview_chart_loading_failed'),
                             style: TextStyle(
                               fontSize: 16.sp,
                               color: AppColors.textGrey,
@@ -1000,7 +1001,7 @@ class FixedSizeWebViewState extends State<FixedSizeWebView>
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            'Check your internet connection',
+                            TranslationUtils.tr('fixed_size_webview_check_your_internet_connection'),
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: AppColors.textGrey,
@@ -1009,7 +1010,7 @@ class FixedSizeWebViewState extends State<FixedSizeWebView>
                           if (_retryCount > 0) ...[
                             SizedBox(height: 8.h),
                             Text(
-                              'Attempt $_retryCount/$_maxRetries',
+                              TranslationUtils.trArgs('fixed_size_webview_attempt', {'retry_count': '$_retryCount', 'max_retries': '$_maxRetries'}),
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 color: AppColors.textGrey,
@@ -1033,8 +1034,8 @@ class FixedSizeWebViewState extends State<FixedSizeWebView>
                               ),
                               child: Text(
                                 _retryCount < _maxRetries
-                                    ? 'Retry'
-                                    : 'Max Retries Reached',
+                                    ? TranslationUtils.tr('navigation_retry')
+                                    : TranslationUtils.tr('fixed_size_webview_max_retries_reached'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w600,

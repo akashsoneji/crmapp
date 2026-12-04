@@ -5,6 +5,7 @@ import 'package:camera/camera.dart';
 import '../../../../controllers/kyc/kyc_docs_controller.dart';
 import '../../../../widgets/common_loading_widget.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class KycCameraScreen extends StatefulWidget {
   @override
   State<KycCameraScreen> createState() => _KycCameraScreenState();
@@ -72,7 +73,7 @@ class _KycCameraScreenState extends State<KycCameraScreen> {
             onPressed: _closeCamera,
           ),
           title:   Text(
-            'Take Document Photo',
+            TranslationUtils.tr('kyc_camera_screen_take_document_photo'),
             style: TextStyle(color: AppColors.onColoredBackground),
           ),
         ),

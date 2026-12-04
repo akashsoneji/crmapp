@@ -126,7 +126,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
       if (showInitialLoader) {
                   return Center(
                     child: CommonLoadingWidget(
-                      message: 'Loading instruments...',
+                      message: TranslationUtils.tr('instruments_loading'),
                       size: 50.0,
                       color: AppColors.primary,
                     ),
@@ -165,7 +165,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
               Padding(
                 padding: EdgeInsets.fromLTRB(8.w, 6.h, 8.w, 2.h),
                 child: Text(
-                  'marketwatchv2 (request / response)',
+                  TranslationUtils.tr('instruments_screen_marketwatchv2_request_response'),
                   style: AppTextStyles.subheading.copyWith(
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w600,
@@ -178,7 +178,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
                   padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 6.h),
                   child: SelectableText(
                     text.isEmpty
-                        ? '(no traffic yet — waiting for auth token or network)'
+                        ? TranslationUtils.tr('instruments_screen_no_traffic_yet_waiting_for_auth')
                         : text,
                     style: AppTextStyles.subheading.copyWith(
                       fontSize: 9.sp,
@@ -348,7 +348,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'By ${_controller.currentSort.value}',
+                TranslationUtils.trArgs('instruments_screen_by', {'current_sort': '${_controller.currentSort.value}'}),
                 style: AppTextStyles.input.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w400,
@@ -699,7 +699,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
               ),
               SizedBox(height: 16.h),
               Text(
-                'Sort by',
+                TranslationUtils.tr('instruments_screen_sort_by'),
                 style: AppTextStyles.heading.copyWith(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w700,

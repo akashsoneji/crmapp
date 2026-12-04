@@ -1036,7 +1036,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 languageService.tr('wallet_history_account'),
                 entry.account.isEmpty
                     ? languageService.tr('wallet_title')
-                    : 'MT5: ${entry.account}',
+                    : TranslationUtils.trArgs('wallet_screen_mt5', {'account': '${entry.account}'}),
               ),
               _buildDetailRow(languageService.tr('transaction_history_date'), dateText),
               if (entry.tab == WalletHistoryTab.rejected && entry.reason.isNotEmpty)

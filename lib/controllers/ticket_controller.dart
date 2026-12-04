@@ -132,7 +132,7 @@ class TicketController extends GetxController {
       hasMorePages.value = pagination.hasMore;
     } catch (e) {
       if (refresh) tickets.clear();
-      errorMessage.value = 'Load error: $e';
+      errorMessage.value = TranslationUtils.trArgs('subscribe_to_plan_screen_load_error', {'e': '$e'});
     } finally {
       isLoading.value = false;
       isLoadingMore.value = false;
@@ -212,7 +212,7 @@ class TicketController extends GetxController {
       );
       return false;
     } catch (e) {
-      CustomToastService.showError(message: 'Failed to create ticket: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ticket_controller_failed_to_create_ticket', {'e': '$e'}));
       return false;
     } finally {
       isSubmitting.value = false;
@@ -238,7 +238,7 @@ class TicketController extends GetxController {
           : (res.data as Map<String, dynamic>);
       ticketDetail.value = TicketDetail.fromJson(map);
     } catch (e) {
-      errorMessage.value = 'Load error: $e';
+      errorMessage.value = TranslationUtils.trArgs('subscribe_to_plan_screen_load_error', {'e': '$e'});
     } finally {
       isDetailLoading.value = false;
     }
@@ -271,7 +271,7 @@ class TicketController extends GetxController {
       );
       return false;
     } catch (e) {
-      CustomToastService.showError(message: 'Failed to post reply: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ticket_controller_failed_to_post_reply', {'e': '$e'}));
       return false;
     } finally {
       isSubmitting.value = false;
@@ -298,7 +298,7 @@ class TicketController extends GetxController {
       );
       return false;
     } catch (e) {
-      CustomToastService.showError(message: 'Failed to close ticket: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ticket_controller_failed_to_close_ticket', {'e': '$e'}));
       return false;
     } finally {
       isSubmitting.value = false;
@@ -359,7 +359,7 @@ class TicketController extends GetxController {
         );
       }
     } catch (e) {
-      CustomToastService.showError(message: 'Could not open attachment: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ticket_controller_could_not_open_attachment', {'e': '$e'}));
     } finally {
       isDownloading.value = false;
     }

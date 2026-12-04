@@ -9,6 +9,7 @@ library;
 
 import 'contest_participant_model.dart';
 
+import 'package:crm_app/services/language_service.dart';
 enum ContestStatus {
   upcoming,
   active,
@@ -190,28 +191,28 @@ class DemoContest {
       final tz = contestJson['timezone']?.toString();
 
       if (leverage != null && leverage.isNotEmpty) {
-        rawRules.add(ContestRule(title: 'Max Leverage', description: leverage));
+        rawRules.add(ContestRule(title: TranslationUtils.tr('demo_contest_model_max_leverage'), description: leverage));
       }
       if (duration != null) {
         final durationMin = (duration is num) ? (duration / 60).round() : duration;
-        rawRules.add(ContestRule(title: 'Min Trade Duration', description: '$durationMin min'));
+        rawRules.add(ContestRule(title: TranslationUtils.tr('demo_contest_model_min_trade_duration'), description: '$durationMin min'));
       }
       if (maxPositions != null) {
-        rawRules.add(ContestRule(title: 'Max Open Positions', description: '$maxPositions'));
+        rawRules.add(ContestRule(title: TranslationUtils.tr('demo_contest_model_max_open_positions'), description: '$maxPositions'));
       }
       if (allowedInstruments != null && allowedInstruments.isNotEmpty) {
         rawRules.add(ContestRule(
-          title: 'Allowed Instruments',
-          description: allowedInstruments.toLowerCase() == 'all' ? 'All Instruments' : allowedInstruments,
+          title: TranslationUtils.tr('demo_contest_model_allowed_instruments'),
+          description: allowedInstruments.toLowerCase() == 'all' ? TranslationUtils.tr('demo_contest_model_all_instruments') : allowedInstruments,
         ));
       }
       if (maxLots != null) {
         final lotsNum = (maxLots is num) ? maxLots : double.tryParse(maxLots.toString());
         final lotsStr = lotsNum != null ? (lotsNum == lotsNum.toInt() ? '${lotsNum.toInt()}' : '$lotsNum') : '$maxLots';
-        rawRules.add(ContestRule(title: 'Max Lots Per Trade', description: lotsStr));
+        rawRules.add(ContestRule(title: TranslationUtils.tr('demo_contest_model_max_lots_per_trade'), description: lotsStr));
       }
       if (tz != null && tz.isNotEmpty) {
-        rawRules.add(ContestRule(title: 'Timezone', description: tz));
+        rawRules.add(ContestRule(title: TranslationUtils.tr('demo_contest_model_timezone'), description: tz));
       }
     }
 

@@ -14,6 +14,7 @@ import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class CregisSuccessScreen extends StatefulWidget {
   final String referenceNumber;
   final String amount;
@@ -199,7 +200,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
         _statusText = 'Deposit failed';
       });
     }
-    CustomToastService.showError(message: 'Deposit failed');
+    CustomToastService.showError(message: TranslationUtils.tr('cregis_success_screen_deposit_failed'));
     _safeDepositCtrl()?.clearPollingState();
   }
 
@@ -213,7 +214,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
         _statusText = 'Deposit confirmed!';
       });
     }
-    CustomToastService.showSuccess(message: 'Deposit successful!');
+    CustomToastService.showSuccess(message: TranslationUtils.tr('deposit_deposit_successful'));
     try {
       Get.find<DashboardController>().markMT5AccountsAsStale();
     } catch (_) {}
@@ -237,8 +238,8 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
     }
     CustomToastService.showWarning(
       message:
-          'Transaction is processing. Please wait in Transaction History.',
-      title: 'Processing',
+          TranslationUtils.tr('cregis_address_screen_transaction_is_processing_please_wait_in'),
+      title: TranslationUtils.tr('cregis_address_screen_processing'),
     );
     _safeDepositCtrl()?.setPollingStatus('timeout');
     Get.offAllNamed(
@@ -254,7 +255,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cancel payment?'),
+        title:  Text(TranslationUtils.tr('cregis_address_screen_cancel_payment')),
         content: const Text(
           'Are you sure you want to cancel this payment? The transaction '
           'will not be processed and you will be returned to the home screen.',
@@ -262,11 +263,11 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('No, keep waiting'),
+            child:  Text(TranslationUtils.tr('cregis_address_screen_no_keep_waiting')),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Yes, cancel'),
+            child:  Text(TranslationUtils.tr('cregis_address_screen_yes_cancel')),
           ),
         ],
       ),
@@ -274,7 +275,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
     if (confirmed != true || _resolved) return;
     _resolved = true;
     _pollingTimer?.cancel();
-    CustomToastService.showError(message: 'Transaction cancelled');
+    CustomToastService.showError(message: TranslationUtils.tr('cregis_address_screen_transaction_cancelled'));
     _safeDepositCtrl()?.clearPollingState();
     Get.offAllNamed(Routes.TRADING);
   }
@@ -311,8 +312,8 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
           ),
           title: Text(
             widget.gatewayName.trim().isNotEmpty
-                ? '${widget.gatewayName.trim()} Payment'
-                : 'Payment',
+                ? TranslationUtils.trArgs('cregis_success_screen_payment', {'gateway_name': '${widget.gatewayName.trim()}'})
+                : TranslationUtils.tr('cregis_success_screen_payment_2'),
             style: TextStyle(color: AppColors.textPrimary, fontSize: 16.sp),
           ),
           centerTitle: true,
@@ -340,7 +341,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                 SizedBox(height: 32.h),
 
                 Text(
-                  'Payment Request Submitted',
+                  TranslationUtils.tr('cregis_success_screen_payment_request_submitted'),
                   style: TextStyle(
                     fontSize: 22.sp,
                     fontWeight: FontWeight.bold,
@@ -352,7 +353,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                 SizedBox(height: 12.h),
 
                 Text(
-                  'Amount: ${widget.amount} USD',
+                  TranslationUtils.trArgs('cregis_success_screen_amount_usd', {'amount': '${widget.amount}'}),
                   style: TextStyle(
                     fontSize: 16.sp,
                     color: AppColors.textGrey,
@@ -371,7 +372,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    'Ref: ${widget.referenceNumber}',
+                    TranslationUtils.trArgs('cregis_success_screen_ref', {'reference_number': '${widget.referenceNumber}'}),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.textGrey,
@@ -443,7 +444,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                         Icon(Icons.open_in_browser, size: 20),
                         SizedBox(width: 8.w),
                         Text(
-                          'Open Payment Link',
+                          TranslationUtils.tr('cregis_success_screen_open_payment_link'),
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
@@ -462,7 +463,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                   child: TextButton(
                     onPressed: _goToHistory,
                     child: Text(
-                      'Go to Transaction History',
+                      TranslationUtils.tr('cregis_address_screen_go_to_transaction_history'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textGrey,
@@ -490,7 +491,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Debug — last poll',
+                        TranslationUtils.tr('cregis_address_screen_debug_last_poll'),
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w700,

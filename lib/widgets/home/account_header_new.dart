@@ -14,6 +14,7 @@ import 'package:crm_app/models/websocket_trading_response.dart';
 import 'package:crm_app/utils/currency_format.dart';
 import 'package:crm_app/widgets/home/sheets/account_select_sheet_new.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Purple gradient account header used by the trading tabs in the new design.
 ///
 /// Shows the same value as [AccountHeaderWidget] (floating P&L when given,
@@ -76,7 +77,7 @@ class _LogoButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: onTap != null,
-      label: 'Menu',
+      label: TranslationUtils.tr('account_header_new_menu'),
       excludeSemantics: true,
       child: InkResponse(
         onTap: onTap,
@@ -131,7 +132,7 @@ class _AccountSummary extends StatelessWidget {
             LoadingAnimationWidget.fourRotatingDots(color: onHeader, size: 20.w),
             SizedBox(width: 8.w),
             Text(
-              'Loading account...',
+              TranslationUtils.tr('account_header_widget_loading_account'),
               style: AppTextStyles.subheading.copyWith(
                 fontSize: 12.sp,
                 color: onHeader.withValues(alpha: 0.85),
@@ -195,7 +196,7 @@ class _AccountSummary extends StatelessWidget {
           ),
           Semantics(
             button: true,
-            label: 'Switch account ${primaryAccount?.metaAccountNumber ?? ''}',
+            label: TranslationUtils.trArgs('account_header_new_switch_account', {'meta_account_number': '${primaryAccount?.metaAccountNumber ?? ''}'}),
             excludeSemantics: true,
             child: InkWell(
               onTap: () {

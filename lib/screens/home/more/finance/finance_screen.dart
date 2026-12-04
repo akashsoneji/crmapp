@@ -86,7 +86,7 @@ class FinanceScreen extends StatelessWidget {
                     ),
                   MoreMenuTile(
                     iconName: 'transaction_history',
-                    label: 'Internal Transfer History',
+                    label: TranslationUtils.tr('internal_transfer_history'),
                     onTap: () {
                       Get.toNamed(AppPages.INTERNAL_TRANSFER_HISTORY);
                     },
@@ -102,7 +102,7 @@ class FinanceScreen extends StatelessWidget {
                   ),
                   MoreMenuTile(
                     iconName: 'wallet',
-                    label: 'Withdrawal Method',
+                    label: TranslationUtils.tr('withdrawal_withdrawalMethod'),
                     onTap: () {
                       Get.toNamed(AppPages.BANK_LIST);
                     },

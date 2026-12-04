@@ -84,14 +84,14 @@ class _DemoContestScreenState extends State<DemoContestScreen> with SingleTicker
                 child: Row(
                   children: [
                     _PillTab(
-                      title: 'All Contests',
+                      title: TranslationUtils.tr('demo_contest_screen_all_contests'),
                       count: allContests.length,
                       isSelected: _tabController.index == 0,
                       onTap: () => setState(() => _tabController.animateTo(0)),
                     ),
                     SizedBox(width: 8.w),
                     _PillTab(
-                      title: 'My Enrollments',
+                      title: TranslationUtils.tr('demo_contest_screen_my_enrollments'),
                       count: myEnrollments.length,
                       isSelected: _tabController.index == 1,
                       onTap: () => setState(() => _tabController.animateTo(1)),
@@ -183,7 +183,7 @@ class _ContestList extends StatelessWidget {
       return CustomScrollView(
         slivers: [
           SliverFillRemaining(
-            child: Center(child: Text("No contests available.", style: AppTextStyles.bodyText)),
+            child: Center(child: Text(TranslationUtils.tr('demo_contest_screen_no_contests_available'), style: AppTextStyles.bodyText)),
           ),
         ],
       );
@@ -312,7 +312,7 @@ class _ContestCard extends StatelessWidget {
                             Icon(Icons.check_circle, color: const Color(0xFF2E7D32), size: 12.sp),
                             SizedBox(width: 4.w),
                             Text(
-                              'Enrolled (${contest.myEnrollmentsCount}/${contest.maxParticipations})',
+                              TranslationUtils.trArgs('demo_contest_screen_enrolled', {'my_enrollments_count': '${contest.myEnrollmentsCount}', 'max_participations': '${contest.maxParticipations}'}),
                               style: TextStyle(color: const Color(0xFF2E7D32), fontSize: 10.sp, fontWeight: FontWeight.w600),
                             ),
                           ],
@@ -338,15 +338,15 @@ class _ContestCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Expanded(child: _InfoCell(label: 'STARTING\nBALANCE', value: '\$${contest.startingBalance.toStringAsFixed(0)}', iconData: Icons.account_balance_wallet, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
-                          Expanded(child: _InfoCell(label: 'MAX\nLEVERAGE', value: contest.tradingMaxLeverage.isNotEmpty ? contest.tradingMaxLeverage : '-', iconData: Icons.bolt, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
+                          Expanded(child: _InfoCell(label: TranslationUtils.tr('demo_contest_screen_starting_balance'), value: '\$${contest.startingBalance.toStringAsFixed(0)}', iconData: Icons.account_balance_wallet, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
+                          Expanded(child: _InfoCell(label: TranslationUtils.tr('demo_contest_screen_max_leverage'), value: contest.tradingMaxLeverage.isNotEmpty ? contest.tradingMaxLeverage : '-', iconData: Icons.bolt, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
                         ],
                       ),
                       SizedBox(height: 12.h),
                       Row(
                         children: [
-                          Expanded(child: _InfoCell(label: 'WIN CRITERIA', value: contest.rankingBy.isNotEmpty ? contest.rankingBy.replaceAll('_', ' ') : 'Highest Return %', iconData: Icons.emoji_events, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
-                          Expanded(child: _InfoCell(label: 'ENTRY FEE', value: contest.enrollmentType == 'free' ? 'FREE' : '\$${contest.entryFee}', iconData: Icons.card_giftcard, iconBg: const Color(0xFFE8F5E9), iconColor: const Color(0xFF2E7D32), valueColor: const Color(0xFF10B981))),
+                          Expanded(child: _InfoCell(label: TranslationUtils.tr('demo_contest_screen_win_criteria'), value: contest.rankingBy.isNotEmpty ? contest.rankingBy.replaceAll('_', ' ') : 'Highest Return %', iconData: Icons.emoji_events, iconBg: const Color(0xFFF3E5F5), iconColor: const Color(0xFF7B1FA2))),
+                          Expanded(child: _InfoCell(label: TranslationUtils.tr('demo_contest_screen_entry_fee'), value: contest.enrollmentType == 'free' ? 'FREE' : '\$${contest.entryFee}', iconData: Icons.card_giftcard, iconBg: const Color(0xFFE8F5E9), iconColor: const Color(0xFF2E7D32), valueColor: const Color(0xFF10B981))),
                         ],
                       ),
                       SizedBox(height: 12.h),
@@ -358,7 +358,7 @@ class _ContestCard extends StatelessWidget {
                             child: Icon(Icons.emoji_events, color: const Color(0xFF7B1FA2), size: 14.sp),
                           ),
                           SizedBox(width: 10.w),
-                          Text('Top Prize ', style: TextStyle(fontSize: 11.sp, color: AppColors.textPrimary)),
+                          Text(TranslationUtils.tr('demo_contest_screen_top_prize'), style: TextStyle(fontSize: 11.sp, color: AppColors.textPrimary)),
                           Text('\$${topPrize.toStringAsFixed(0)}', style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                         ],
                       ),
@@ -405,7 +405,7 @@ class _ContestCard extends StatelessWidget {
                     children: [
                       Icon(Icons.language, size: 14.sp, color: isDark ? Colors.white60 : Colors.grey.shade600),
                       SizedBox(width: 4.w),
-                      Text('Dubai Time (UTC+4)', style: TextStyle(fontSize: 12.sp, color: AppColors.textGrey)),
+                      Text(TranslationUtils.tr('demo_contest_screen_dubai_time_utc_4'), style: TextStyle(fontSize: 12.sp, color: AppColors.textGrey)),
                     ],
                   ),
                 ),
@@ -437,7 +437,7 @@ class _ContestCard extends StatelessWidget {
                         Icon(contest.isEnrolled ? Icons.show_chart : Icons.arrow_forward, color: isDark ? AppColors.pureBlack : Colors.white, size: 18.sp),
                         SizedBox(width: 8.w),
                         Text(
-                          contest.isEnrolled ? 'Go to Dashboard' : 'Join Now',
+                          contest.isEnrolled ? TranslationUtils.tr('demo_contest_screen_go_to_dashboard') : TranslationUtils.tr('dc_join_now'),
                           style: TextStyle(color: isDark ? AppColors.pureBlack : Colors.white, fontSize: 14.sp, fontWeight: FontWeight.bold),
                         ),
                         if (contest.isEnrolled)

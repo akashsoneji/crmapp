@@ -582,7 +582,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentBidPrice.value != null &&
           limitPrice <= currentBidPrice.value!) {
         _limitPriceError.value =
-            'Sell Limit should be above current price ${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_sell_limit_should_be_above_current', {'current_bid_price': '${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _limitPriceError.value = null;
       }
@@ -591,7 +591,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentAskPrice.value != null &&
           limitPrice >= currentAskPrice.value!) {
         _limitPriceError.value =
-            'Buy Limit should be below current price ${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_buy_limit_should_be_below_current', {'current_ask_price': '${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _limitPriceError.value = null;
       }
@@ -609,7 +609,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentBidPrice.value != null &&
           stopLossPrice <= currentBidPrice.value!) {
         _stopLossError.value =
-            'Stop Loss should be above current price ${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_stop_loss_should_be_above_current', {'current_bid_price': '${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _stopLossError.value = null;
       }
@@ -618,7 +618,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentAskPrice.value != null &&
           stopLossPrice >= currentAskPrice.value!) {
         _stopLossError.value =
-            'Stop Loss should be below current price ${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_stop_loss_should_be_below_current', {'current_ask_price': '${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _stopLossError.value = null;
       }
@@ -636,7 +636,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentAskPrice.value != null &&
           takeProfitPrice >= currentAskPrice.value!) {
         _takeProfitError.value =
-            'Take Profit should be below current price ${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_take_profit_should_be_below_current', {'current_ask_price': '${PrecisionHelper.formatPrice(currentAskPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _takeProfitError.value = null;
       }
@@ -645,7 +645,7 @@ class _ChartScreenState extends State<ChartScreen> with WidgetsBindingObserver {
       if (currentBidPrice.value != null &&
           takeProfitPrice <= currentBidPrice.value!) {
         _takeProfitError.value =
-            'Take Profit should be above current price ${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}';
+            TranslationUtils.trArgs('chart_screen_take_profit_should_be_above_current', {'current_bid_price': '${PrecisionHelper.formatPrice(currentBidPrice.value!, decimals: _getCurrentDigits())}'});
       } else {
         _takeProfitError.value = null;
       }
@@ -824,8 +824,8 @@ Placing Order:
 
         // Show success message (non-blocking)
         CustomToastService.showSuccess(
-          title: 'Success',
-          message: 'Order placed successfully',
+          title: TranslationUtils.tr('create_account_success'),
+          message: TranslationUtils.tr('chart_order_placed_success'),
         );
 
         // Pre-connect WebSocket in background (non-blocking, fire and forget)
@@ -847,16 +847,16 @@ Placing Order:
         // Show error message from TradingController
         final errorMessage = tradingController.errorMessage;
         CustomToastService.showError(
-          title: 'Error',
+          title: TranslationUtils.tr('create_account_error'),
           message:
-              errorMessage.isNotEmpty ? errorMessage : 'Failed to place order',
+              errorMessage.isNotEmpty ? errorMessage : TranslationUtils.tr('chart_order_place_failed'),
         );
       }
     } catch (e) {
       AppLogger.error('Exception in _placePendingOrder: $e', error: e);
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to place order: $e',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('chart_screen_failed_to_place_order', {'e': '$e'}),
       );
     } finally {
       // Always reset the flag
@@ -1132,25 +1132,25 @@ Placing Order:
         context: context,
         builder:
             (context) => AlertDialog(
-              title: Text('Price Debug Info'),
+              title: Text(TranslationUtils.tr('chart_price_debug_info')),
               content: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Symbol: $selectedSymbol',
+                      TranslationUtils.trArgs('chart_screen_symbol', {'selected_symbol': '$selectedSymbol'}),
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Bid Price (SELL): ${PrecisionHelper.formatPrice(bidPrice, decimals: _getCurrentDigits())}',
+                      TranslationUtils.trArgs('chart_screen_bid_price_sell', {'bid_price': '${PrecisionHelper.formatPrice(bidPrice, decimals: _getCurrentDigits())}'}),
                     ),
                     Text(
-                      'Ask Price (BUY): ${PrecisionHelper.formatPrice(askPrice, decimals: _getCurrentDigits())}',
+                      TranslationUtils.trArgs('chart_screen_ask_price_buy', {'ask_price': '${PrecisionHelper.formatPrice(askPrice, decimals: _getCurrentDigits())}'}),
                     ),
                     Text(
-                      'Market Price (Alert): ${PrecisionHelper.formatPrice(marketPrice, decimals: _getCurrentDigits())}',
+                      TranslationUtils.trArgs('chart_screen_market_price_alert', {'market_price': '${PrecisionHelper.formatPrice(marketPrice, decimals: _getCurrentDigits())}'}),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: AppColors.blue,
@@ -1158,16 +1158,16 @@ Placing Order:
                     ),
                     SizedBox(height: 16),
                     Text(
-                      'Monitoring Status:',
+                      TranslationUtils.tr('chart_screen_monitoring_status'),
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    Text('Active: ${status['isMonitoring']}'),
-                    Text('Active Alerts: ${status['activeAlertsCount']}'),
+                    Text(TranslationUtils.trArgs('chart_screen_active', {'status': '${status['isMonitoring']}'})),
+                    Text(TranslationUtils.trArgs('chart_screen_active_alerts', {'status': '${status['activeAlertsCount']}'})),
                     SizedBox(height: 16),
                     if (status['alerts'] != null &&
                         (status['alerts'] as List).isNotEmpty) ...[
                       Text(
-                        'Active Alerts:',
+                        TranslationUtils.tr('chart_screen_active_alerts_2'),
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                       ...(status['alerts'] as List).map(
@@ -1180,12 +1180,12 @@ Placing Order:
                       ),
                     ] else
                       Text(
-                        'No active alerts',
+                        TranslationUtils.tr('chart_screen_no_active_alerts'),
                         style: TextStyle(color: AppColors.textGrey),
                       ),
                     SizedBox(height: 16),
                     Text(
-                      'Test Actions:',
+                      TranslationUtils.tr('chart_screen_test_actions'),
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: 8),
@@ -1207,7 +1207,7 @@ Placing Order:
                               >()) {
                                 Get.find<AppNotificationController>().showInfo(
                                   message:
-                                      'Test alert added: $selectedSymbol above 1.80950',
+                                      TranslationUtils.trArgs('chart_screen_test_alert_added_above_1_80950', {'selected_symbol': '$selectedSymbol'}),
                                 );
                               }
                             },
@@ -1215,7 +1215,7 @@ Placing Order:
                               backgroundColor: AppColors.blue,
                             ),
                             child: Text(
-                              'Add Test Alert\n(1.80950 above)',
+                              TranslationUtils.tr('chart_screen_add_test_alert_1_80950_above'),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: AppColors.whiteColor,
@@ -1239,7 +1239,7 @@ Placing Order:
                               backgroundColor: AppColors.warning,
                             ),
                             child: Text(
-                              'Test Trigger\nNow',
+                              TranslationUtils.tr('chart_screen_test_trigger_now'),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: AppColors.whiteColor,
@@ -1260,7 +1260,7 @@ Placing Order:
                               >()) {
                                 Get.find<AppNotificationController>()
                                     .showSuccess(
-                                      message: 'Test notification sent!',
+                                      message: TranslationUtils.tr('chart_test_notification_sent'),
                                     );
                               }
                             },
@@ -1268,7 +1268,7 @@ Placing Order:
                               backgroundColor: AppColors.green,
                             ),
                             child: Text(
-                              'Test Notification\nSystem',
+                              TranslationUtils.tr('chart_screen_test_notification_system'),
                               style: TextStyle(
                                 fontSize: 9,
                                 color: AppColors.whiteColor,
@@ -1294,7 +1294,7 @@ Placing Order:
                                 AppNotificationController
                               >()) {
                                 Get.find<AppNotificationController>().showInfo(
-                                  message: 'ChartSocket connection checked!',
+                                  message: TranslationUtils.tr('chart_screen_chartsocket_connection_checked'),
                                 );
                               }
                             },
@@ -1302,7 +1302,7 @@ Placing Order:
                               backgroundColor: AppColors.quickActionPurple,
                             ),
                             child: Text(
-                              'Fix WebSocket\nConnection',
+                              TranslationUtils.tr('chart_screen_fix_websocket_connection'),
                               style: TextStyle(
                                 fontSize: 9,
                                 color: AppColors.whiteColor,
@@ -1318,7 +1318,7 @@ Placing Order:
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: Text('Close'),
+                  child: Text(TranslationUtils.tr('navigation_close')),
                 ),
               ],
             ),
@@ -1326,7 +1326,7 @@ Placing Order:
     } catch (e) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Debug info error: $e',
+          message: TranslationUtils.trArgs('chart_screen_debug_info_error', {'e': '$e'}),
         );
       }
     }
@@ -1348,14 +1348,14 @@ Placing Order:
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showSuccess(
           message:
-              'Test alert triggered! Check notifications. Current: $selectedSymbol at \$${PrecisionHelper.formatPrice(currentPrice, decimals: _getCurrentDigits())}',
+              TranslationUtils.trArgs('chart_screen_test_alert_triggered_check_notifications_current', {'selected_symbol': '$selectedSymbol', 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: _getCurrentDigits())}'}),
         );
       }
     } catch (e) {
       print('Error testing price alert: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Test failed: $e',
+          message: TranslationUtils.trArgs('chart_screen_test_failed', {'e': '$e'}),
         );
       }
     }
@@ -1517,7 +1517,7 @@ Placing Order:
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Exit full screen',
+            tooltip: TranslationUtils.tr('chart_screen_exit_full_screen'),
             // maybePop goes through the page's PopScope, so the exit button
             // and system back share the same cover -> hand back -> swing out.
             onPressed: () => Navigator.of(pageContext).maybePop(),
@@ -1558,7 +1558,7 @@ Placing Order:
   Widget _buildLandscapeSymbolSwitch(VoidCallback openSymbolPicker) {
     return Semantics(
       button: true,
-      label: 'Change symbol',
+      label: TranslationUtils.tr('chart_screen_change_symbol'),
       child: InkWell(
         onTap: openSymbolPicker,
         borderRadius: BorderRadius.circular(10),
@@ -1617,7 +1617,7 @@ Placing Order:
         children: [
           Expanded(
             child: Text(
-              'Symbols',
+              TranslationUtils.tr('chart_screen_symbols'),
               style: AppTextStyles.label.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -1625,7 +1625,7 @@ Placing Order:
             ),
           ),
           IconButton(
-            tooltip: 'Close',
+            tooltip: TranslationUtils.tr('navigation_close'),
             onPressed: closePicker,
             icon: Icon(
               Icons.close_rounded,
@@ -1656,7 +1656,7 @@ Placing Order:
       if (filtered.isEmpty) {
         return Center(
           child: Text(
-            'No favourite symbols',
+            TranslationUtils.tr('chart_screen_no_favourite_symbols'),
             style: AppTextStyles.label.copyWith(fontSize: 13),
           ),
         );
@@ -1834,7 +1834,7 @@ Placing Order:
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildLandscapeLotButton(
-            label: 'Decrease lot',
+            label: TranslationUtils.tr('chart_screen_decrease_lot'),
             icon: Icons.remove_rounded,
             onTap: () => _stepLandscapeVolume(-0.01),
           ),
@@ -1861,7 +1861,7 @@ Placing Order:
                         ),
                   ),
                   Text(
-                    'Spread $spread',
+                    TranslationUtils.trArgs('chart_screen_spread', {'spread': '$spread'}),
                     maxLines: 1,
                     style: AppTextStyles.label.copyWith(
                       fontSize: 9,
@@ -1874,7 +1874,7 @@ Placing Order:
             ),
           ),
           _buildLandscapeLotButton(
-            label: 'Increase lot',
+            label: TranslationUtils.tr('chart_screen_increase_lot'),
             icon: Icons.add_rounded,
             onTap: () => _stepLandscapeVolume(0.01),
           ),
@@ -2297,7 +2297,7 @@ Placing Order:
         child: Row(
           children: [
             Text(
-              'Loading...',
+              TranslationUtils.tr('common_loading'),
               style: AppTextStyles.label.copyWith(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
@@ -2320,7 +2320,7 @@ Placing Order:
       child: Row(
         children: [
           Text(
-            'Change: ${isPositive ? '+' : ''}${changePercent.toStringAsFixed(2)}%',
+            TranslationUtils.trArgs('chart_screen_change', {'is_positive': '${isPositive ? '+' : ''}', 'change_percent': '${changePercent.toStringAsFixed(2)}'}),
             style: AppTextStyles.label.copyWith(
               fontSize: 12.sp,
               fontWeight: FontWeight.w600,
@@ -2329,7 +2329,7 @@ Placing Order:
           ),
           SizedBox(width: 16.w),
           Text(
-            'Low: ${firstCandle['low'] != null ? PrecisionHelper.formatPrice(firstCandle['low'], decimals: _getCurrentDigits()) : PrecisionHelper.formatPrice(0.0, decimals: _getCurrentDigits())}',
+            TranslationUtils.trArgs('chart_screen_low', {'first_candle': '${firstCandle['low'] != null ? PrecisionHelper.formatPrice(firstCandle['low'], decimals: _getCurrentDigits()) : PrecisionHelper.formatPrice(0.0, decimals: _getCurrentDigits())}'}),
             style: AppTextStyles.label.copyWith(
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
@@ -2338,7 +2338,7 @@ Placing Order:
           ),
           SizedBox(width: 16.w),
           Text(
-            'High: ${firstCandle['high'] != null ? PrecisionHelper.formatPrice(firstCandle['high'], decimals: _getCurrentDigits()) : PrecisionHelper.formatPrice(0.0, decimals: _getCurrentDigits())}',
+            TranslationUtils.trArgs('chart_screen_high', {'first_candle': '${firstCandle['high'] != null ? PrecisionHelper.formatPrice(firstCandle['high'], decimals: _getCurrentDigits()) : PrecisionHelper.formatPrice(0.0, decimals: _getCurrentDigits())}'}),
             style: AppTextStyles.label.copyWith(
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
@@ -2774,7 +2774,7 @@ Placing Order:
           SizedBox(width: 8.w),
           Semantics(
             button: true,
-            label: 'Full screen chart',
+            label: TranslationUtils.tr('chart_screen_full_screen_chart'),
             child: GestureDetector(
               onTap: _openLandscapeChart,
               child: Container(
@@ -3049,15 +3049,15 @@ Placing Order:
                         } else {
                           // API validation error - show error and stay on chart screen
                           CustomToastService.showError(
-                            title: 'Error',
-                            message: result['error'] ?? 'Failed to place order',
+                            title: TranslationUtils.tr('create_account_error'),
+                            message: result['error'] ?? TranslationUtils.tr('chart_order_place_failed'),
                           );
                           // Stay on chart screen - don't navigate
                         }
                       } catch (error) {
                         CustomToastService.showError(
-                          title: 'Error',
-                          message: 'Failed to place order: $error',
+                          title: TranslationUtils.tr('create_account_error'),
+                          message: TranslationUtils.trArgs('chart_screen_failed_to_place_order_2', {'error': '$error'}),
                         );
                         // Stay on chart screen - don't navigate
                       } finally {
@@ -3303,15 +3303,15 @@ Placing Order:
                         } else {
                           // API validation error - show error and stay on chart screen
                           CustomToastService.showError(
-                            title: 'Error',
-                            message: result['error'] ?? 'Failed to place order',
+                            title: TranslationUtils.tr('create_account_error'),
+                            message: result['error'] ?? TranslationUtils.tr('chart_order_place_failed'),
                           );
                           // Stay on chart screen - don't navigate
                         }
                       } catch (error) {
                         CustomToastService.showError(
-                          title: 'Error',
-                          message: 'Failed to place order: $error',
+                          title: TranslationUtils.tr('create_account_error'),
+                          message: TranslationUtils.trArgs('chart_screen_failed_to_place_order_2', {'error': '$error'}),
                         );
                         // Stay on chart screen - don't navigate
                       } finally {
@@ -3469,7 +3469,7 @@ Placing Order:
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Quantity (lots)',
+                    TranslationUtils.tr('chart_screen_quantity_lots'),
                     style: AppTextStyles.labelOnTradeQuantity,
                   ),
                   // SizedBox(height: 1.h),
@@ -3677,7 +3677,7 @@ Placing Order:
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Monetary equivalent',
+              TranslationUtils.tr('trading_order_monetary_equivalent'),
               style: AppTextStyles.label.copyWith(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
@@ -3720,7 +3720,7 @@ Placing Order:
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Required margin',
+                      TranslationUtils.tr('trading_order_required_margin'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
@@ -3746,7 +3746,7 @@ Placing Order:
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      'Free margin',
+                      TranslationUtils.tr('chart_free_margin'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
@@ -4223,7 +4223,7 @@ Placing Order:
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Confirm Buy order',
+                TranslationUtils.tr('trading_order_confirm_buy_order'),
                 style: AppTextStyles.button.copyWith(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
@@ -4327,7 +4327,7 @@ Placing Order:
       // Show error notification
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to place order: $error',
+          message: TranslationUtils.trArgs('chart_screen_failed_to_place_order_2', {'error': '$error'}),
         );
       }
     } finally {
@@ -4413,7 +4413,7 @@ Placing Order:
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Volume',
+                      TranslationUtils.tr('trading_order_volume'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
@@ -4628,7 +4628,7 @@ Placing Order:
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Quantity (lots)',
+                    TranslationUtils.tr('chart_screen_quantity_lots'),
                     style: AppTextStyles.labelOnTradeQuantity,
                   ),
                   // SizedBox(height: 1.h),
@@ -4919,7 +4919,7 @@ Placing Order:
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Advanced settings',
+                      TranslationUtils.tr('trading_order_advanced_settings'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
@@ -5046,7 +5046,7 @@ Placing Order:
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
-                      'Date',
+                      TranslationUtils.tr('transaction_history_date'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
@@ -5091,7 +5091,7 @@ Placing Order:
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Time',
+                      TranslationUtils.tr('chart_screen_time'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
@@ -5183,7 +5183,7 @@ Placing Order:
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Distance, points',
+          TranslationUtils.tr('trading_order_distance_points'),
           style: AppTextStyles.label.copyWith(
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
@@ -5410,11 +5410,11 @@ Placing Order:
               items: [
                 DropdownMenuItem<String>(
                   value: 'Asset Price',
-                  child: Text('Asset Price'),
+                  child: Text(TranslationUtils.tr('chart_asset_price')),
                 ),
                 DropdownMenuItem<String>(
                   value: 'Profit in \$',
-                  child: Text('Profit in \$'),
+                  child: Text(TranslationUtils.tr('chart_profit_in_usd')),
                 ),
               ],
               onChanged: (String? newValue) {

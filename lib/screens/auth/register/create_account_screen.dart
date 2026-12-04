@@ -382,7 +382,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       _showOtpVerificationBottomSheet();
     } catch (e) {
       _hideLoadingDialog();
-      _showError('Failed to send OTP: $e');
+      _showError(TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {'e': '$e'}));
     }
   }
 
@@ -415,7 +415,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   // ... existing code ...
   Future<void> _verifyOtpAndCompleteRegistration(String otp) async {
     try {
-      _showLoadingDialog('Verifying OTP...');
+      _showLoadingDialog(TranslationUtils.tr('create_account_screen_verifying_otp'));
       final registrationData = {
         "first_name": _firstNameController.text.trim(),
         "last_name": _lastNameController.text.trim(),
@@ -450,8 +450,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
         // Show success message
         CustomToastService.showSuccess(
-          title: 'Success',
-          message: 'Account created successfully!',
+          title: TranslationUtils.tr('create_account_success'),
+          message: TranslationUtils.tr('create_account_success_created'),
         );
 
         // Navigate to next screen
@@ -459,7 +459,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError('OTP verification failed: $e');
+      _showError(TranslationUtils.trArgs('create_account_screen_otp_verification_failed', {'e': '$e'}));
     }
   }
 
@@ -468,16 +468,16 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     final email = _emailController.text.trim();
     if (email.isEmpty) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Please enter your email address',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_account_screen_please_enter_your_email_address'),
       );
       return;
     }
 
     if (!_isValidEmail(email)) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Please check email, email is not valid',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('create_account_screen_please_check_email_email_is_not'),
       );
       return;
     }
@@ -542,7 +542,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   void _showError(String message) {
-    CustomToastService.showError(title: 'Error', message: message);
+    CustomToastService.showError(title: TranslationUtils.tr('create_account_error'), message: message);
   }
 
   // ==================== DATE & COUNTRY SELECTION ====================
@@ -584,8 +584,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           topRight: Radius.circular(20.0),
         ),
         inputDecoration: InputDecoration(
-          labelText: 'Search',
-          hintText: 'Start typing to search',
+          labelText: TranslationUtils.tr('common_search'),
+          hintText: TranslationUtils.tr('kyc_details_screen_start_typing_to_search'),
           prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
           border: OutlineInputBorder(
             borderSide: BorderSide(color: AppColors.border),
@@ -1197,7 +1197,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         color: AppColors.textPrimary,
         iconSize: 20.h,
         padding: EdgeInsets.zero,
-        tooltip: 'Back to home',
+        tooltip: TranslationUtils.tr('get_started_screen_back_to_home'),
       ),
     );
   }
@@ -1260,7 +1260,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       return _languageService.tr('validation_required');
     }
     if (!_isValidEmail(value)) {
-      return 'Please check email, email is not valid';
+      return TranslationUtils.tr('create_account_screen_please_check_email_email_is_not');
     }
     return null;
   }

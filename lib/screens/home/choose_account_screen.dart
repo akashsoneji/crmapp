@@ -92,7 +92,7 @@ class _ChooseAccountScreenState extends State<ChooseAccountScreen> {
     return Padding(
       padding: EdgeInsets.only(left: 40.w, right: 40.w, top: 16.h, bottom: 8.h),
       child: Text(
-        'Choose an account type you\'d like to start trading with',
+        TranslationUtils.tr('choose_account_screen_choose_an_account_type_you_d'),
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 17.sp,
@@ -202,7 +202,7 @@ class _ChooseAccountScreenState extends State<ChooseAccountScreen> {
                 onTap: () => _onOpenAccount(accountType),
                 child: Center(
                   child: Text(
-                    'Open Account',
+                    TranslationUtils.tr('dashboard_open_account'),
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,

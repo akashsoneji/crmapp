@@ -2,6 +2,7 @@ import 'package:crm_app/constants/api_const.dart';
 import 'package:crm_app/services/api_service.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // MODELS
 // ─────────────────────────────────────────────────────────────────────────────
@@ -309,7 +310,7 @@ class SubscriptionDetailController extends GetxController {
         _fetchCommissionHistory(),
       ]);
     } catch (e) {
-      errorMessage.value = 'Failed to load data: $e';
+      errorMessage.value = TranslationUtils.trArgs('subscription_detail_controller_failed_to_load_data', {'e': '$e'});
       print('Error loading subscription detail: $e');
     } finally {
       isLoading.value = false;
@@ -458,7 +459,7 @@ class SubscriptionDetailController extends GetxController {
       errorMessage.value = res.message ?? 'Failed to pause subscription';
       return false;
     } catch (e) {
-      errorMessage.value = 'Error: $e';
+      errorMessage.value = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
       return false;
     }
   }
@@ -475,7 +476,7 @@ class SubscriptionDetailController extends GetxController {
       errorMessage.value = res.message ?? 'Failed to resume subscription';
       return false;
     } catch (e) {
-      errorMessage.value = 'Error: $e';
+      errorMessage.value = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
       return false;
     }
   }
@@ -492,7 +493,7 @@ class SubscriptionDetailController extends GetxController {
       errorMessage.value = res.message ?? 'Failed to stop subscription';
       return false;
     } catch (e) {
-      errorMessage.value = 'Error: $e';
+      errorMessage.value = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
       return false;
     }
   }

@@ -14,19 +14,19 @@ class PrivacyPolicyScreen extends StatelessWidget {
         title: Text(Get.find<LanguageService>().tr('privacy_policy_title')),
         backgroundColor: AppColors.whiteColor,
       ),
-      body: const Padding(
+      body:  Padding(
         padding: EdgeInsets.all(24.0),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Privacy Policy',
+                TranslationUtils.tr('privacy_policy_title'),
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 16),
               Text(
-                'This is a placeholder for the privacy policy content. You can replace this with your actual privacy policy text.',
+                TranslationUtils.tr('privacy_policy_screen_this_is_a_placeholder_for_the'),
                 style: TextStyle(fontSize: 16),
               ),
               // Add more privacy policy content here

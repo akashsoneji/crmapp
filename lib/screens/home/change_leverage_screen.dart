@@ -7,6 +7,7 @@ import 'package:crm_app/services/auth_service.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 import 'package:crm_app/utils/trl_helper.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class ChangeLeverageScreen extends StatefulWidget {
   final String accountNumber;
   final int? currentLeverage; // Optional current leverage value
@@ -88,7 +89,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
                     child: Row(
                       children: [
                         Text(
-                          'Select Leverage',
+                          TranslationUtils.tr('change_leverage_screen_select_leverage'),
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w600,
@@ -175,7 +176,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
 
   Future<void> _submitLeverageChange() async {
     if (_selectedLeverage == null) {
-      CustomToastService.showError(message: 'Please select a leverage value');
+      CustomToastService.showError(message: TranslationUtils.tr('change_leverage_screen_please_select_a_leverage_value'));
       return;
     }
 
@@ -191,16 +192,16 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: response.data?['message'] ?? 'Leverage changed successfully',
+          message: response.data?['message'] ?? TranslationUtils.tr('change_leverage_screen_leverage_changed_successfully'),
         );
         Get.back(closeOverlays: true);
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to change leverage',
+          message: response.message ?? TranslationUtils.tr('change_leverage_screen_failed_to_change_leverage'),
         );
       }
     } catch (e) {
-      CustomToastService.showError(message: 'Error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}));
     } finally {
       setState(() {
         _isLoading = false;
@@ -211,7 +212,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Change Leverage'), centerTitle: true,leading: AppSvgBackButton(onPressed: () => Get.back(closeOverlays: true), iconWidth: 30.w, iconHeight: 30.h),),
+      appBar: AppBar(title: Text(TranslationUtils.tr('change_leverage_screen_change_leverage')), centerTitle: true,leading: AppSvgBackButton(onPressed: () => Get.back(closeOverlays: true), iconWidth: 30.w, iconHeight: 30.h),),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(24.w),
         child: Column(
@@ -231,7 +232,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
                   ),
                   SizedBox(width: 12.w),
                   Text(
-                    'Account: ${widget.accountNumber}',
+                    TranslationUtils.trArgs('change_leverage_screen_account', {'account_number': '${widget.accountNumber}'}),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -245,7 +246,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
 
             // Leverage Dropdown
             Text(
-              'Select Leverage',
+              TranslationUtils.tr('change_leverage_screen_select_leverage'),
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
@@ -273,7 +274,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
                 ),
               ),
               decoration: InputDecoration(
-                hintText: 'Select leverage',
+                hintText: TranslationUtils.tr('change_leverage_screen_select_leverage_2'),
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 16.w,
                   vertical: 16.h,
@@ -320,7 +321,7 @@ class _ChangeLeverageScreenState extends State<ChangeLeverageScreen> {
                           ),
                         )
                         : Text(
-                          'Change Leverage',
+                          TranslationUtils.tr('change_leverage_screen_change_leverage'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w600,

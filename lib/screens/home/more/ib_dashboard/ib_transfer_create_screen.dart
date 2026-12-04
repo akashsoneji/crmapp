@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IbTransferCreateScreen extends StatefulWidget {
   const IbTransferCreateScreen({super.key});
 
@@ -39,21 +40,21 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
 
   void _submitTransfer() async {
     if (_selectedClientId == null) {
-      CustomToastService.showError(message: 'Please select a recipient client.');
+      CustomToastService.showError(message: TranslationUtils.tr('ib_transfer_create_screen_please_select_a_recipient_client'));
       return;
     }
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      CustomToastService.showError(message: 'Please enter a valid amount.');
+      CustomToastService.showError(message: TranslationUtils.tr('ib_transfer_create_screen_please_enter_a_valid_amount'));
       return;
     }
     final initData = _controller.initData.value;
     if (initData != null && initData.minAmount != null && amount < initData.minAmount!) {
-      CustomToastService.showError(message: 'Minimum transfer amount is \$${initData.minAmount}.');
+      CustomToastService.showError(message: TranslationUtils.trArgs('ib_transfer_create_screen_minimum_transfer_amount_is', {'min_amount': '${initData.minAmount}'}));
       return;
     }
     if (initData != null && initData.availableBalance != null && amount > initData.availableBalance!) {
-      CustomToastService.showError(message: 'Amount exceeds available balance.');
+      CustomToastService.showError(message: TranslationUtils.tr('ib_transfer_create_screen_amount_exceeds_available_balance'));
       return;
     }
 
@@ -96,7 +97,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                 ),
               ),
               Text(
-                'Select Recipient',
+                TranslationUtils.tr('ib_transfer_create_screen_select_recipient'),
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 18.sp,
@@ -110,7 +111,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                   style: TextStyle(color: AppColors.textPrimary),
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
-                    hintText: 'Search by name or email...',
+                    hintText: TranslationUtils.tr('ib_transfer_create_screen_search_by_name_or_email'),
                     hintStyle: TextStyle(color: AppColors.textGrey),
                     filled: true,
                     fillColor: AppColors.cardBackGround,
@@ -136,7 +137,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                   if (_controller.searchResults.isEmpty) {
                     return Center(
                       child: Text(
-                        'No clients found.',
+                        TranslationUtils.tr('ib_transfer_create_screen_no_clients_found'),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: AppColors.textGrey, fontSize: 14.sp),
                       ),
@@ -195,7 +196,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
         elevation: 0,
         leading: AppSvgBackButton(onPressed: () => Get.back()),
         title: Text(
-          'New Transfer',
+          TranslationUtils.tr('ib_transfer_create_screen_new_transfer'),
           style: AppTextStyles.bodyText.copyWith(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
@@ -222,7 +223,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                 Icon(Icons.block, color: AppColors.error, size: 48.sp),
                 SizedBox(height: 12.h),
                 Text(
-                  'Transfers are currently disabled.',
+                  TranslationUtils.tr('ib_transfer_create_screen_transfers_are_currently_disabled'),
                   style: TextStyle(color: AppColors.textGrey, fontSize: 14.sp),
                 ),
               ],
@@ -236,7 +237,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Form Fields
-              _buildLabel('Recipient Client *'),
+              _buildLabel(TranslationUtils.tr('ib_transfer_create_screen_recipient_client')),
               GestureDetector(
                 onTap: _showClientSearchSheet,
                 child: Container(
@@ -250,7 +251,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        _selectedClientName ?? 'Select a client',
+                        _selectedClientName ?? TranslationUtils.tr('ib_transfer_create_screen_select_a_client'),
                         style: TextStyle(
                           color: _selectedClientName == null ? AppColors.textGrey : AppColors.textPrimary,
                           fontSize: 14.sp,
@@ -263,7 +264,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
               ),
               SizedBox(height: 20.h),
 
-              _buildLabel('Transfer Amount (USD) *'),
+              _buildLabel(TranslationUtils.tr('ib_transfer_create_screen_transfer_amount_usd')),
               Row(
                 children: [
                   Expanded(
@@ -316,7 +317,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
               ),
               SizedBox(height: 20.h),
 
-              _buildLabel('Note / Comment (Optional)'),
+              _buildLabel(TranslationUtils.tr('ib_transfer_create_screen_note_comment_optional')),
               TextFormField(
                 controller: _commentController,
                 maxLines: 3,
@@ -325,7 +326,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: AppColors.cardBackGround,
-                  hintText: 'Add a note for admin...',
+                  hintText: TranslationUtils.tr('ib_transfer_create_screen_add_a_note_for_admin'),
                   hintStyle: TextStyle(color: AppColors.textGrey),
                   contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
                   enabledBorder: OutlineInputBorder(
@@ -359,7 +360,7 @@ class _IbTransferCreateScreenState extends State<IbTransferCreateScreen> {
                         ),
                       )
                     : Text(
-                        'Submit Request',
+                        TranslationUtils.tr('id_upload_screen_submit_request'),
                         style: TextStyle(
                           color: AppColors.onColoredBackground,
                           fontSize: 17.sp,

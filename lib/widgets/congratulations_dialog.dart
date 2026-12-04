@@ -10,6 +10,7 @@ import '../screens/home/more/finance/deposit_screen.dart';
 import '../controllers/dashboard_controller.dart';
 import '../services/account_websocket_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Result of a promo bonus code sent with the create call (`bonus_code` block).
 enum BonusCodeOutcome {
   /// `credited: true` — the bonus is already on the account.
@@ -118,7 +119,7 @@ class CongratulationsDialog extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Text(
-                              'Congratulations!',
+                              TranslationUtils.tr('congratulations_dialog_congratulations'),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w500,
@@ -155,7 +156,7 @@ class CongratulationsDialog extends StatelessWidget {
                         ),
                         SizedBox(height: 12),
                         Text(
-                          'You have successfully Created trading account',
+                          TranslationUtils.tr('congratulations_dialog_you_have_successfully_created_trading_acc'),
                           style: TextStyle(
                             fontSize: 11,
                             color: AppColors.icongrey,
@@ -187,7 +188,7 @@ class CongratulationsDialog extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Account Number',
+                                  TranslationUtils.tr('wallet_account_number'),
                                   style: TextStyle(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -220,8 +221,8 @@ class CongratulationsDialog extends StatelessWidget {
                                           Get.find<AppNotificationController>()
                                               .showSuccess(
                                                 message:
-                                                    'Account number copied to clipboard',
-                                                title: 'Copied!',
+                                                    TranslationUtils.tr('congratulations_dialog_account_number_copied_to_clipboard'),
+                                                title: TranslationUtils.tr('congratulations_dialog_copied'),
                                               );
                                         }
                                       },
@@ -243,7 +244,7 @@ class CongratulationsDialog extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Server Name',
+                                  TranslationUtils.tr('congratulations_dialog_server_name'),
                                   style: TextStyle(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -353,7 +354,7 @@ class CongratulationsDialog extends StatelessWidget {
                             }
                           });
                         },
-                        child: Text('Make Deposit'),
+                        child: Text(TranslationUtils.tr('congratulations_dialog_make_deposit')),
                       ),
                     ),
 
@@ -361,7 +362,7 @@ class CongratulationsDialog extends StatelessWidget {
 
                     // Information Text
                     Text(
-                      'Please remember your password. And also note that your real Account ID & Password has been sent to your email ID, you can always change your password in Account setting reset',
+                      TranslationUtils.tr('congratulations_dialog_please_remember_your_password_and_also'),
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColors.icongrey,
@@ -379,7 +380,7 @@ class CongratulationsDialog extends StatelessWidget {
                         _refreshAccountsAndNavigateBack();
                       },
                       child: Text(
-                        'See account list',
+                        TranslationUtils.tr('congratulations_dialog_see_account_list'),
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w500,

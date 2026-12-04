@@ -5,6 +5,7 @@ import 'package:crm_app/constants/color.dart';
 
 import '../../../controllers/chat_with_us_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class ChatWithUsScreen extends StatelessWidget {
   const ChatWithUsScreen({super.key});
 
@@ -24,7 +25,7 @@ class ChatWithUsScreen extends StatelessWidget {
           onPressed: () => Get.back(closeOverlays: true),
         ),
         title: Text(
-          'Chat with us',
+          TranslationUtils.tr('chat_with_us'),
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 18,
@@ -190,7 +191,7 @@ class ChatWithUsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Please select the department where you want to get assistance.",
+                  TranslationUtils.tr('chat_with_us_screen_please_select_the_department_where_you'),
                   style: TextStyle(fontSize: 14, color: AppColors.textGrey),
                 ),
                 const SizedBox(height: 12),
@@ -305,7 +306,7 @@ class ChatWithUsScreen extends StatelessWidget {
                 child: TextField(
                   controller: controller.messageController,
                   decoration: InputDecoration(
-                    hintText: 'Ask me anything...',
+                    hintText: TranslationUtils.tr('chat_with_us_screen_ask_me_anything'),
                     hintStyle: TextStyle(color: AppColors.textGrey, fontSize: 15),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 20,

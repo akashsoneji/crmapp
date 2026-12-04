@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 
 import 'package:crm_app/services/chart_datafeed_bridge.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ChartInAppWebView
 //
@@ -492,7 +493,7 @@ class ChartInAppWebViewState extends State<ChartInAppWebView> {
               color: Colors.transparent,
               child: Center(
                 child: CommonLoadingWidget(
-                  message: 'Loading chart...',
+                  message: TranslationUtils.tr('chart_inapp_webview_loading_chart'),
                   size: 40.0,
                   color: AppColors.primary,
                 ),
@@ -514,7 +515,7 @@ class ChartInAppWebViewState extends State<ChartInAppWebView> {
                     ),
                     SizedBox(height: 12.h),
                     Text(
-                      'Chart unavailable',
+                      TranslationUtils.tr('chart_inapp_webview_chart_unavailable'),
                       style: AppTextStyles.subheading.copyWith(
                         color: AppColors.textGrey,
                       ),
@@ -532,7 +533,7 @@ class ChartInAppWebViewState extends State<ChartInAppWebView> {
                           ),
                         ),
                         child: Text(
-                          'Retry',
+                          TranslationUtils.tr('navigation_retry'),
                           style: AppTextStyles.label.copyWith(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,

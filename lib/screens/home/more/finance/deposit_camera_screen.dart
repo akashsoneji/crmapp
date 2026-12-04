@@ -5,6 +5,7 @@ import 'package:camera/camera.dart';
 import '../../../../controllers/finance/deposit_instrction_controller.dart';
 import '../../../../widgets/common_loading_widget.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class DepositCameraScreen extends StatefulWidget {
   @override
   State<DepositCameraScreen> createState() => _DepositCameraScreenState();
@@ -73,7 +74,7 @@ class _DepositCameraScreenState extends State<DepositCameraScreen> {
             onPressed: _closeCamera,
           ),
           title:   Text(
-            'Take Payment Proof Photo',
+            TranslationUtils.tr('deposit_camera_screen_take_payment_proof_photo'),
             style: TextStyle(color: AppColors.onColoredBackground),
           ),
         ),

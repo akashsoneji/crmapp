@@ -137,7 +137,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'New Price Alert',
+                    TranslationUtils.tr('price_alert_dialog_new_price_alert'),
                     style: AppTextStyles.heading.copyWith(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -210,7 +210,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            'Price',
+                            TranslationUtils.tr('common_price'),
                             style: AppTextStyles.labelOnTradeQuantity,
                           ),
                           TextField(
@@ -313,7 +313,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
 
               // Condition selection using Radio Buttons
               Text(
-                "Condition",
+                TranslationUtils.tr('price_alert_dialog_condition'),
                 style: AppTextStyles.labelOnTradePriceAlertGrey,
               ),
               SizedBox(height: 4.h),
@@ -322,7 +322,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                   Expanded(
                     child: RadioListTile<String>(
                       title: Text(
-                        'Above',
+                        TranslationUtils.tr('price_alerts_above'),
                         style: AppTextStyles.labelOnTradePriceAlertBlack,
                       ),
                       value: 'above',
@@ -341,7 +341,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                   Expanded(
                     child: RadioListTile<String>(
                       title: Text(
-                        'Below',
+                        TranslationUtils.tr('price_alerts_below'),
                         style: AppTextStyles.labelOnTradePriceAlertBlack,
                       ),
                       value: 'below',
@@ -365,7 +365,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Current bid price",
+                    TranslationUtils.tr('price_alert_dialog_current_bid_price'),
                     style: AppTextStyles.labelOnTradePriceAlertGrey,
                   ),
                   Text(
@@ -411,7 +411,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
                                     ),
                                   ),
                                 )
-                                : const Text('Set Alert'),
+                                :  Text(TranslationUtils.tr('price_alert_set_alert')),
                       ),
                     ),
                   ],
@@ -429,7 +429,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
     if (_priceController.text.isEmpty) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter a price',
+          message: TranslationUtils.tr('price_alert_enter_price_required'),
         );
       }
       return;
@@ -473,7 +473,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
             message:
-                'Price alert set successfully! You will be notified when ${widget.symbol} reaches \$${PrecisionHelper.formatPrice(price, decimals: _decimalDigits)}.',
+                TranslationUtils.trArgs('price_alert_dialog_price_alert_set_successfully_you_will', {'symbol': '${widget.symbol}', 'price': '${PrecisionHelper.formatPrice(price, decimals: _decimalDigits)}'}),
           );
         }
       }
@@ -481,7 +481,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
       if (mounted) {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Error setting price alert: $e',
+            message: TranslationUtils.trArgs('price_alert_sheet_controller_error_setting_price_alert', {'e': '$e'}),
           );
         }
       }
@@ -500,7 +500,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
       if (mounted) {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showInfo(
-            message: 'Test notification sent! Check your notification panel.',
+            message: TranslationUtils.tr('price_alert_dialog_test_notification_sent_check_your_notificatio'),
           );
         }
       }
@@ -508,7 +508,7 @@ class _PriceAlertDialogState extends State<PriceAlertDialog> {
       if (mounted) {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Test notification failed: $e',
+            message: TranslationUtils.trArgs('price_alert_dialog_test_notification_failed', {'e': '$e'}),
           );
         }
       }

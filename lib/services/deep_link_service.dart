@@ -19,6 +19,7 @@ import 'package:crm_app/services/api_service.dart';
 import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:crm_app/services/tenax_broker_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Broker and referral code carried by a Tenax invite link.
 class DeepLinkIntent {
   const DeepLinkIntent({
@@ -369,7 +370,7 @@ class DeepLinkService {
   Future<bool> _confirmBrokerSwitch() async {
     final confirmed = await Get.dialog<bool>(
       AlertDialog(
-        title: const Text('Switch broker?'),
+        title:  Text(TranslationUtils.tr('deep_link_service_switch_broker')),
         content: const Text(
           'This invite link is for a different broker. Switch now? You can '
           'return to your current account with the Home button.',
@@ -377,11 +378,11 @@ class DeepLinkService {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Cancel'),
+            child:  Text(TranslationUtils.tr('ticket_cancel')),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
-            child: const Text('Switch'),
+            child:  Text(TranslationUtils.tr('deep_link_service_switch')),
           ),
         ],
       ),

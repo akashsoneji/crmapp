@@ -303,7 +303,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
       readOnly: true, // field is non-editable
       onTap: null, // disable dropdown tap
       decoration: InputDecoration(
-        labelText: 'Payment Mode',
+        labelText: TranslationUtils.tr('deposit_payment_mode'),
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -343,7 +343,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
         ),
       ),
       decoration: InputDecoration(
-        labelText: 'Deposit to',
+        labelText: TranslationUtils.tr('fv2_deposit_to'),
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -381,9 +381,9 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
       String? error;
       if (entered > 0) {
         if (minLimit != null && usdValue < minLimit) {
-          error = 'Minimum deposit is ${_formatLimit(minLimit)}';
+          error = TranslationUtils.trArgs('deposit_real_screen_minimum_deposit_is', {'min_limit': '${_formatLimit(minLimit)}'});
         } else if (maxLimit != null && usdValue > maxLimit) {
-          error = 'Maximum deposit is ${_formatLimit(maxLimit)}';
+          error = TranslationUtils.trArgs('deposit_real_screen_maximum_deposit_is', {'max_limit': '${_formatLimit(maxLimit)}'});
         }
       }
       final limitText = (minLimit != null && maxLimit != null)
@@ -410,7 +410,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
           _SingleDecimalTextFormatter(),
         ],
         decoration: _amountDecoration(
-          label: 'Amount',
+          label: TranslationUtils.tr('trade_amount'),
           currency: sourceCurrency,
           hasError: error != null,
         ),
@@ -450,7 +450,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
                     style: amountStyle.copyWith(fontWeight: FontWeight.w600),
                     textDirection: TextDirection.ltr,
                     decoration: _amountDecoration(
-                      label: 'You will receive',
+                      label: TranslationUtils.tr('deposit_real_screen_you_will_receive'),
                       currency: targetCurrency,
                     ).copyWith(
                       filled: true,
@@ -488,7 +488,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
           if (_hasConversion && _conversionRate > 0) ...[
             SizedBox(height: 4.h),
             Text(
-              '1 USD = ${NumberFormat('#,##0.00', 'en_US').format(_conversionRate)} $sourceCurrency',
+              TranslationUtils.trArgs('deposit_real_screen_1_usd', {'en__u_s': '${NumberFormat('#,##0.00', 'en_US').format(_conversionRate)}', 'source_currency': '$sourceCurrency'}),
               style: helperStyle,
             ),
           ],
@@ -592,7 +592,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
   String _formatLimit(double usdLimit) {
     final usd = '${usdLimit.toStringAsFixed(2)} USD';
     if (!_isCentAccount) return usd;
-    return '$usd (${(usdLimit * 100).toStringAsFixed(2)} USC)';
+    return TranslationUtils.trArgs('deposit_real_screen_usc', {'usd': '$usd', 'usd_limit': '${(usdLimit * 100).toStringAsFixed(2)}'});
   }
 
   /// Converts the entered source-currency amount into USD, which is what
@@ -668,7 +668,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
           children: [
             Expanded(
               child: Text(
-                'To be deposited',
+                TranslationUtils.tr('deposit_to_be_deposited'),
                 style: TextStyle(fontSize: 13.sp, color: AppColors.textGrey),
               ),
             ),
@@ -701,7 +701,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
         padding: EdgeInsets.zero,
       ),
       child: Text(
-        'Confirm',
+        TranslationUtils.tr('navigation_confirm'),
         style: TextStyle(
           fontSize: 14.sp,
           height: 1.71,
@@ -718,7 +718,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
     final raw = amountController.text.trim();
     final entered = double.tryParse(raw);
     if (entered == null || entered <= 0) {
-      CustomToastService.showError(message: 'Please enter a valid amount');
+      CustomToastService.showError(message: TranslationUtils.tr('deposit_validation_amount'));
       return;
     }
 
@@ -729,13 +729,13 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
       final converted = _convertedAmount(entered);
       if (minLimit != null && converted < minLimit) {
         CustomToastService.showError(
-          message: 'Amount cannot be less than minimum limit of ${_formatLimit(minLimit)}',
+          message: TranslationUtils.trArgs('withdrawal_screen_amount_cannot_be_less_than_minimum', {'min_limit': '${_formatLimit(minLimit)}'}),
         );
         return;
       }
       if (maxLimit != null && converted > maxLimit) {
         CustomToastService.showError(
-          message: 'Amount cannot be more than maximum limit of ${_formatLimit(maxLimit)}',
+          message: TranslationUtils.trArgs('withdrawal_screen_amount_cannot_be_more_than_maximum', {'max_limit': '${_formatLimit(maxLimit)}'}),
         );
         return;
       }
@@ -792,7 +792,7 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
               padding: const EdgeInsets.all(24.0),
               child: Center(
                 child: Text(
-                  "No accounts available",
+                  TranslationUtils.tr('common_no_accounts'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w500,

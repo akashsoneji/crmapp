@@ -430,7 +430,7 @@ class _TradeRow extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  '#${row.order} · MT5 ${row.mt5Account}',
+                  TranslationUtils.trArgs('ibm_commission_report_screen_mt5', {'order': '${row.order}', 'mt5_account': '${row.mt5Account}'}),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

@@ -12,6 +12,7 @@ import 'package:crm_app/constants/api_const.dart';
 import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:crm_app/controllers/account_controller.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class PriceAlertMonitorService extends GetxController {
   static final PriceAlertMonitorService _instance =
       PriceAlertMonitorService._internal();
@@ -288,8 +289,8 @@ class PriceAlertMonitorService extends GetxController {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
           message:
-              '$symbol reached \$${targetPrice.toString()} but notification failed',
-          title: 'Alert Triggered (No Notification)',
+              TranslationUtils.trArgs('price_alert_monitor_service_reached_but_notification_failed', {'symbol': '$symbol', 'target_price': '${targetPrice.toString()}'}),
+          title: TranslationUtils.tr('price_alert_monitor_service_alert_triggered_no_notification'),
         );
       }
     }
@@ -635,7 +636,7 @@ class PriceAlertMonitorService extends GetxController {
         targetPrice: targetPrice,
         condition: condition,
         currentPrice: currentPrice,
-        message: 'Test alert for debugging',
+        message: TranslationUtils.tr('price_alert_monitor_service_test_alert_for_debugging'),
       );
 
       debugPrint('✅ Test alert added successfully');

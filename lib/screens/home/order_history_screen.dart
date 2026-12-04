@@ -139,16 +139,16 @@ class CloseOrderScreen extends StatelessWidget {
           Expanded(
             child: ListView(
               children: [
-                _buildDetailRow('Open Time', position.openTime),
-                _buildDetailRow('Close Time', position.closeTime),
-                _buildDetailRow('Close Price', position.currentPrice),
-                _buildDetailRow('Reason', position.reason),
-                _buildDetailRow('Order No.', position.orderNo),
-                _buildDetailRow('Commission', '\$${position.commission}'),
-                _buildDetailRow('Swap', '\$${position.swap}'),
-                _buildDetailRow('TP (Take Profit)', position.takeProfit),
+                _buildDetailRow(TranslationUtils.tr('open_time'), position.openTime),
+                _buildDetailRow(TranslationUtils.tr('close_time'), position.closeTime),
+                _buildDetailRow(TranslationUtils.tr('close_price'), position.currentPrice),
+                _buildDetailRow(TranslationUtils.tr('order_history_screen_reason'), position.reason),
+                _buildDetailRow(TranslationUtils.tr('order_no'), position.orderNo),
+                _buildDetailRow(TranslationUtils.tr('trade_metric_commission'), '\$${position.commission}'),
+                _buildDetailRow(TranslationUtils.tr('trade_metric_swap'), '\$${position.swap}'),
+                _buildDetailRow(TranslationUtils.tr('order_history_screen_tp_take_profit'), position.takeProfit),
                 _buildDetailRow(
-                  'SL (Stop Loss)',
+                  TranslationUtils.tr('order_history_screen_sl_stop_loss'),
                   position.stopLoss == '-' ? '-' : position.stopLoss,
                 ),
               ],
@@ -193,7 +193,7 @@ class CloseOrderScreen extends StatelessWidget {
             minimumSize: Size(327.w, 46.h),
           ),
           child: Text(
-            'History',
+            TranslationUtils.tr('dashboard_history'),
             style: AppTextStyles.label.copyWith(
               fontSize: 16.sp,
               fontWeight: FontWeight.w600,

@@ -7,6 +7,7 @@ import 'package:crm_app/flavor_config.dart';
 import 'package:crm_app/services/chart/crm_tenax_chart_data_source.dart';
 import 'package:crm_app/widgets/custom_toast.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// The Tenax chart wired to this app: the stream-socket data source, the
 /// brand's theme and a per-flavor storage key. Use this instead of
 /// [TenaxChartView] directly anywhere in the app.
@@ -58,7 +59,7 @@ class _AppTenaxChartState extends State<AppTenaxChart> {
     if (!mounted) return;
     final text = error.toString().replaceFirst(RegExp(r'^\w*(Exception|Error): '), '');
     CustomToastService.show(
-      message: text.isEmpty ? 'Chart action failed' : text,
+      message: text.isEmpty ? TranslationUtils.tr('app_tenax_chart_chart_action_failed') : text,
       type: ToastType.error,
     );
   }

@@ -425,7 +425,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     child: FlavorConfig.usesNewHomeDesign
                                         ? PositionsEmptyState(
                                           illustration: _buildEmptyIllustration(),
-                                          message: 'You have no data',
+                                          message: TranslationUtils.tr('trade_screen_you_have_no_data'),
                                         )
                                         : Column(
                                       mainAxisAlignment:
@@ -446,7 +446,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                         SizedBox(height: 16.h),
                                         SizedBox(height: 8.h),
                                         Text(
-                                          'You have no data',
+                                          TranslationUtils.tr('trade_screen_you_have_no_data'),
                                           style: AppTextStyles.subheading
                                               .copyWith(
                                             color: AppColors.textGrey,
@@ -634,14 +634,14 @@ class _TradeScreenState extends State<TradeScreen> {
           onSelected: tradingController.setSelectedTab,
           tabs: [
             PositionsTabData(
-              label: 'Market',
+              label: TranslationUtils.tr('trade_screen_market'),
               count: tradingController.marketPositions.length,
             ),
             PositionsTabData(
-              label: 'Pending',
+              label: TranslationUtils.tr('transaction_history_pending'),
               count: tradingController.pendingPositions.length,
             ),
-            const PositionsTabData(label: 'History'),
+             PositionsTabData(label: TranslationUtils.tr('dashboard_history')),
           ],
         ),
       );
@@ -848,8 +848,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       TextSpan(
                         text:
                             tradingController.selectedTab == 1
-                                ? 'Pending orders:\n'
-                                : 'Floating profit:\n',
+                                ? TranslationUtils.tr('trade_screen_pending_orders')
+                                : TranslationUtils.tr('trade_screen_floating_profit'),
                       ),
                       TextSpan(
                         text:
@@ -1173,7 +1173,7 @@ class _TradeScreenState extends State<TradeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Loading more history',
+                  TranslationUtils.tr('trade_screen_loading_more_history'),
                   style: AppTextStyles.heading.copyWith(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -1182,7 +1182,7 @@ class _TradeScreenState extends State<TradeScreen> {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  'Please wait…',
+                  TranslationUtils.tr('trade_screen_please_wait'),
                   style: AppTextStyles.label.copyWith(
                     fontSize: 12.sp,
                     color: AppColors.textGrey,
@@ -1513,7 +1513,7 @@ class _TradeScreenState extends State<TradeScreen> {
               ),
               SizedBox(width: 8.w),
               Text(
-                'Close',
+                TranslationUtils.tr('navigation_close'),
                 style: TextStyle(
                   color: AppColors.whiteColor,
                   fontSize: 14.sp,
@@ -1694,7 +1694,7 @@ class _TradeScreenState extends State<TradeScreen> {
                       tradingController.availableInstruments.isEmpty
                           ? Center(
                             child: Text(
-                              'No Trade',
+                              TranslationUtils.tr('trade_screen_no_trade'),
                               style: AppTextStyles.heading,
                             ),
                           )
@@ -1846,7 +1846,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                 // Removed maximumSize to avoid constraint conflicts
                               ),
                               child: Text(
-                                'Confirm',
+                                TranslationUtils.tr('navigation_confirm'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -2109,7 +2109,7 @@ class _TradeScreenState extends State<TradeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Filter History',
+                          TranslationUtils.tr('trade_screen_filter_history'),
                           style: AppTextStyles.heading.copyWith(
                             fontSize:
                                 FlavorConfig.usesNewHomeDesign ? 15.sp : 18.sp,
@@ -2285,7 +2285,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Start',
+                                      TranslationUtils.tr('transaction_history_start'),
                                       style: AppTextStyles.label.copyWith(
                                         fontSize: 11.sp,
                                         color: AppColors.textGrey,
@@ -2295,7 +2295,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     Text(
                                       startDate != null
                                           ? '${startDate!.day}/${startDate!.month}/${startDate!.year}'
-                                          : 'Select',
+                                          : TranslationUtils.tr('common_select'),
                                       style: AppTextStyles.label.copyWith(
                                         fontSize: 13.sp,
                                         fontWeight: FontWeight.w600,
@@ -2366,7 +2366,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'End',
+                                      TranslationUtils.tr('trade_screen_end'),
                                       style: AppTextStyles.label.copyWith(
                                         fontSize: 11.sp,
                                         color: AppColors.textGrey,
@@ -2376,7 +2376,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     Text(
                                       endDate != null
                                           ? '${endDate!.day}/${endDate!.month}/${endDate!.year}'
-                                          : 'Select',
+                                          : TranslationUtils.tr('common_select'),
                                       style: AppTextStyles.label.copyWith(
                                         fontSize: 13.sp,
                                         fontWeight: FontWeight.w600,
@@ -2421,7 +2421,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                 ),
                               ),
                               child: Text(
-                                'Reset All',
+                                TranslationUtils.tr('trade_screen_reset_all'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -2443,7 +2443,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     (startDate == null || endDate == null)) {
                                   CustomToastService.showError(
                                     message:
-                                        'Please select both start and end dates',
+                                        TranslationUtils.tr('trade_select_dates'),
                                   );
                                   return;
                                 }
@@ -2452,7 +2452,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     endDate!.isBefore(startDate!)) {
                                   CustomToastService.showError(
                                     message:
-                                        'End date must be after start date',
+                                        TranslationUtils.tr('trade_date_range_error'),
                                   );
                                   return;
                                 }
@@ -2521,7 +2521,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                 ),
                               ),
                               child: Text(
-                                'Apply Filter',
+                                TranslationUtils.tr('trade_screen_apply_filter'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 15.sp,
                                   fontWeight: FontWeight.w600,
@@ -2710,7 +2710,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             ),
                             Text(
                               tradingController.selectedTab == 1
-                                  ? 'Pending'
+                                  ? TranslationUtils.tr('transaction_history_pending')
                                   : '\$${PrecisionHelper.formatPnL(currentProfitLoss)}',
                               style: AppTextStyles.heading.copyWith(
                                 fontSize: 14.sp,
@@ -2765,7 +2765,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             SizedBox(height: 4.h),
                             Text(
                               tradingController.selectedTab == 1
-                                  ? 'Order: ${currentPosition.entryPrice} | Current: ${currentPosition.currentPrice}'
+                                  ? TranslationUtils.trArgs('trade_screen_order_current', {'entry_price': '${currentPosition.entryPrice}', 'current_price': '${currentPosition.currentPrice}'})
                                   : '${currentPosition.entryPrice} → ${currentPosition.currentPrice}',
                               style: AppTextStyles.label.copyWith(
                                 fontSize: 12.sp,
@@ -2788,7 +2788,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     currentPosition.stopLoss != '0' &&
                                     currentPosition.stopLoss != '0.0') ...[
                                   Text(
-                                    'SL: ${currentPosition.stopLoss}',
+                                    TranslationUtils.trArgs('trade_screen_sl', {'stop_loss': '${currentPosition.stopLoss}'}),
                                     style: AppTextStyles.label.copyWith(
                                       fontSize: 10.sp,
                                       fontWeight: FontWeight.w400,
@@ -2803,7 +2803,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                     currentPosition.takeProfit != '0' &&
                                     currentPosition.takeProfit != '0.0') ...[
                                   Text(
-                                    'TP: ${currentPosition.takeProfit}',
+                                    TranslationUtils.trArgs('trade_screen_tp', {'take_profit': '${currentPosition.takeProfit}'}),
                                     style: AppTextStyles.label.copyWith(
                                       fontSize: 10.sp,
                                       fontWeight: FontWeight.w400,
@@ -2821,7 +2821,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                         currentPosition.takeProfit == '0' ||
                                         currentPosition.takeProfit == '0.0'))
                                   Text(
-                                    'SL: -  TP: -',
+                                    TranslationUtils.tr('trade_screen_sl_tp'),
                                     style: AppTextStyles.label.copyWith(
                                       fontSize: 10.sp,
                                       fontWeight: FontWeight.w400,
@@ -2832,7 +2832,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             ),
                             // Right side: Position ID
                             Text(
-                              'ID: ${currentPosition.orderId}',
+                              TranslationUtils.trArgs('trade_screen_id', {'order_id': '${currentPosition.orderId}'}),
                               style: AppTextStyles.label.copyWith(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w400,
@@ -2846,7 +2846,7 @@ class _TradeScreenState extends State<TradeScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Open: ${_formatPositionTime(displayOpenTime)}',
+                              TranslationUtils.trArgs('trade_screen_open', {'display_open_time': '${_formatPositionTime(displayOpenTime)}'}),
                               style: AppTextStyles.label.copyWith(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w400,
@@ -2854,7 +2854,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               ),
                             ),
                             Text(
-                              'Swap: ${_formatSwapValue(displaySwap)}',
+                              TranslationUtils.trArgs('trade_screen_swap', {'display_swap': '${_formatSwapValue(displaySwap)}'}),
                               style: AppTextStyles.label.copyWith(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w400,
@@ -2882,8 +2882,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       // Pending order actions
                       _buildActionOption(
                         icon: Icons.cancel,
-                        title: 'Cancel Order',
-                        subtitle: 'Cancel this pending order',
+                        title: TranslationUtils.tr('trade_cancel_order'),
+                        subtitle: TranslationUtils.tr('trade_cancel_order_subtitle'),
                         onTap: () async {
                           Get.back(closeOverlays: true);
                           await _showCancelOrderConfirmation(
@@ -2895,9 +2895,9 @@ class _TradeScreenState extends State<TradeScreen> {
                       ),
                       _buildActionOption(
                         icon: Icons.edit,
-                        title: 'Modify Order',
+                        title: TranslationUtils.tr('trade_modify_order'),
                         subtitle:
-                            'Change order price, stop loss or take profit',
+                            TranslationUtils.tr('trade_screen_change_order_price_stop_loss_or'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           Get.to(
@@ -2911,8 +2911,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       ),
                       _buildActionOption(
                         icon: Icons.add,
-                        title: 'New Order',
-                        subtitle: 'Place a new order for this instrument',
+                        title: TranslationUtils.tr('trade_new_order'),
+                        subtitle: TranslationUtils.tr('trade_new_order_subtitle'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           // Use callback to navigate to chart tab in TradingMainScreen
@@ -2924,8 +2924,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       ),
                       _buildActionOption(
                         icon: Icons.show_chart,
-                        title: 'Chart',
-                        subtitle: 'View detailed chart for this instrument',
+                        title: TranslationUtils.tr('chart_title'),
+                        subtitle: TranslationUtils.tr('trade_chart_subtitle'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           // Use callback to navigate to chart tab in TradingMainScreen
@@ -2940,8 +2940,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       // Market position actions
                       _buildActionOption(
                         icon: Icons.close,
-                        title: 'Close / Modify Position',
-                        subtitle: 'Close / Modify this position immediately',
+                        title: TranslationUtils.tr('trade_close_modify_position'),
+                        subtitle: TranslationUtils.tr('trade_close_modify_subtitle'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           Get.to(() => ClosePositionScreen(position: position));
@@ -2960,8 +2960,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       // ),
                       _buildActionOption(
                         icon: Icons.add,
-                        title: 'New Order',
-                        subtitle: 'Place a new order for this instrument',
+                        title: TranslationUtils.tr('trade_new_order'),
+                        subtitle: TranslationUtils.tr('trade_new_order_subtitle'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           // Use callback to navigate to chart tab in TradingMainScreen
@@ -2973,8 +2973,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       ),
                       _buildActionOption(
                         icon: Icons.show_chart,
-                        title: 'Chart',
-                        subtitle: 'View detailed chart for this instrument',
+                        title: TranslationUtils.tr('chart_title'),
+                        subtitle: TranslationUtils.tr('trade_chart_subtitle'),
                         onTap: () {
                           Get.back(closeOverlays: true);
                           // Use callback to navigate to chart tab in TradingMainScreen
@@ -3077,16 +3077,16 @@ class _TradeScreenState extends State<TradeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                     if (FlavorConfig.usesNewHomeDesign)
-                      const PositionsSheetHeader(
-                        title: 'Close positions',
+                       PositionsSheetHeader(
+                        title: TranslationUtils.tr('trade_screen_close_positions'),
                         subtitle:
-                            'Which positions would you like to close at market prices?',
+                            TranslationUtils.tr('trade_screen_which_positions_would_you_like_to'),
                       )
                     else
                     Padding(
                       padding: EdgeInsets.all(16.w),
                       child: Text(
-                        'Which positions would you like to close at market prices?',
+                        TranslationUtils.tr('trade_screen_which_positions_would_you_like_to'),
                         style: AppTextStyles.heading.copyWith(
                           fontSize:
                               FlavorConfig.usesNewHomeDesign ? 15.sp : 18.sp,
@@ -3188,7 +3188,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                   // Removed maximumSize to avoid constraint conflicts
                                 ),
                                 child: Text(
-                                  'Cancel',
+                                  TranslationUtils.tr('ticket_cancel'),
                                   style: AppTextStyles.label.copyWith(
                                     fontSize:
                                         FlavorConfig.usesNewHomeDesign
@@ -3440,8 +3440,8 @@ class _TradeScreenState extends State<TradeScreen> {
 
     if (activeAccount == null) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'No active account found',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.tr('chart_no_active_account'),
       );
       return;
     }
@@ -3498,8 +3498,8 @@ class _TradeScreenState extends State<TradeScreen> {
       // The controller will show the API response error message
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to close positions: ${e.toString()}',
-          title: 'Error',
+          message: TranslationUtils.trArgs('trade_screen_failed_to_close_positions', {'e': '${e.toString()}'}),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     }
@@ -3541,7 +3541,7 @@ class _TradeScreenState extends State<TradeScreen> {
                   children: [
                     // Title
                     Text(
-                      isPendingOrder ? 'Cancel Order' : 'Close Position',
+                      isPendingOrder ? TranslationUtils.tr('trade_cancel_order') : TranslationUtils.tr('trade_screen_close_position'),
                       style: AppTextStyles.heading.copyWith(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
@@ -3554,8 +3554,8 @@ class _TradeScreenState extends State<TradeScreen> {
                       child: SingleChildScrollView(
                         child: Text(
                           isPendingOrder
-                              ? 'Are you sure you want to cancel ${_getDisplaySymbol(position.symbol)} ${position.action} ${position.volume} order?'
-                              : 'Are you sure you want to close ${_getDisplaySymbol(position.symbol)} ${position.action} ${position.volume}?',
+                              ? TranslationUtils.trArgs('trade_screen_are_you_sure_you_want_to', {'symbol': '${_getDisplaySymbol(position.symbol)}', 'action': '${position.action}', 'volume': '${position.volume}'})
+                              : TranslationUtils.trArgs('trade_screen_are_you_sure_you_want_to_2', {'symbol': '${_getDisplaySymbol(position.symbol)}', 'action': '${position.action}', 'volume': '${position.volume}'}),
                           style: AppTextStyles.label.copyWith(
                             fontSize: 14.sp,
                             color: AppColors.textGrey,
@@ -3594,7 +3594,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                'Cancel',
+                                TranslationUtils.tr('ticket_cancel'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -3652,8 +3652,8 @@ class _TradeScreenState extends State<TradeScreen> {
                               } else {
                                 print('❌ No active account found');
                                 CustomToastService.showError(
-                                  title: 'Error',
-                                  message: 'No active account found',
+                                  title: TranslationUtils.tr('create_account_error'),
+                                  message: TranslationUtils.tr('chart_no_active_account'),
                                 );
                               }
                             },
@@ -3672,7 +3672,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                isPendingOrder ? 'Cancel Order' : 'Close',
+                                isPendingOrder ? TranslationUtils.tr('trade_cancel_order') : TranslationUtils.tr('navigation_close'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -3722,7 +3722,7 @@ class _TradeScreenState extends State<TradeScreen> {
                   children: [
                     // Title
                     Text(
-                      'Cancel Order',
+                      TranslationUtils.tr('trade_cancel_order'),
                       style: AppTextStyles.heading.copyWith(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
@@ -3734,7 +3734,7 @@ class _TradeScreenState extends State<TradeScreen> {
                     Flexible(
                       child: SingleChildScrollView(
                         child: Text(
-                          'Are you sure you want to cancel ${_getDisplaySymbol(position.symbol)} ${position.action} ${position.volume} order?',
+                          TranslationUtils.trArgs('trade_screen_are_you_sure_you_want_to', {'symbol': '${_getDisplaySymbol(position.symbol)}', 'action': '${position.action}', 'volume': '${position.volume}'}),
                           style: AppTextStyles.label.copyWith(
                             fontSize: 14.sp,
                             color: AppColors.textGrey,
@@ -3773,7 +3773,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                'Cancel',
+                                TranslationUtils.tr('ticket_cancel'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -3815,8 +3815,8 @@ class _TradeScreenState extends State<TradeScreen> {
                               } else {
                                 print('❌ No active account found');
                                 CustomToastService.showError(
-                                  title: 'Error',
-                                  message: 'No active account found',
+                                  title: TranslationUtils.tr('create_account_error'),
+                                  message: TranslationUtils.tr('chart_no_active_account'),
                                 );
                               }
                             },
@@ -3835,7 +3835,7 @@ class _TradeScreenState extends State<TradeScreen> {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                'Cancel Order',
+                                TranslationUtils.tr('trade_cancel_order'),
                                 style: AppTextStyles.label.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
@@ -3966,7 +3966,7 @@ class _TradeScreenState extends State<TradeScreen> {
 
       final buttons = <Widget>[
           PositionsFilterIconButton(
-            tooltip: 'Date filter',
+            tooltip: TranslationUtils.tr('trade_screen_date_filter'),
             active: hasDateFilter,
             badgeCount: hasDateFilter ? filteredCount : null,
             onTap: () => _showFilterBottomSheet(tradingController),
@@ -3974,7 +3974,7 @@ class _TradeScreenState extends State<TradeScreen> {
                 (color) => Icon(Icons.calendar_today, size: 15.r, color: color),
           ),
           PositionsFilterIconButton(
-            tooltip: 'Instruments',
+            tooltip: TranslationUtils.tr('instruments_title'),
             active: isInstrumentFilterActive,
             badgeCount: isInstrumentFilterActive ? filteredCount : null,
             onTap: () => _showInstrumentsBottomSheet(tradingController),
@@ -3988,7 +3988,7 @@ class _TradeScreenState extends State<TradeScreen> {
                 ),
           ),
           PositionsFilterIconButton(
-            tooltip: 'Direction',
+            tooltip: TranslationUtils.tr('trade_direction'),
             active: isDirectionFilterActive,
             badgeCount: isDirectionFilterActive ? filteredCount : null,
             onTap: () => _showDirectionBottomSheet(tradingController),
@@ -4000,7 +4000,7 @@ class _TradeScreenState extends State<TradeScreen> {
           ),
           if (isAnyActive)
             PositionsFilterIconButton(
-              tooltip: 'Reset filters',
+              tooltip: TranslationUtils.tr('trade_screen_reset_filters'),
               active: false,
               onTap: () async {
                 await tradingController.resetAllFilters();

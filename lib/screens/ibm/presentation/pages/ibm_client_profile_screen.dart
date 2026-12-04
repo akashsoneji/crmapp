@@ -925,7 +925,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
                 return Padding(
                   padding: EdgeInsets.only(bottom: 8.h),
                   child: _buildLinkRow(
-                    linkMap['label']?.toString() ?? 'Default Link',
+                    linkMap['label']?.toString() ?? TranslationUtils.tr('ibm_client_profile_screen_default_link'),
                     linkMap['code']?.toString() ?? '--',
                     '${linkMap['signups'] ?? linkMap['visits'] ?? 0}',
                     '${linkMap['funded'] ?? 0}',
@@ -1437,7 +1437,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
-              'On',
+              TranslationUtils.tr('ibm_client_profile_screen_on'),
               style: TextStyle(
                 color: Colors.green,
                 fontSize: 10.sp,
@@ -2587,7 +2587,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
                           ...rates
                               .map(
                                 (r) => _buildRateRow(
-                                  r['category'] ?? 'Unknown',
+                                  r['category'] ?? TranslationUtils.tr('ib_status_unknown'),
                                   _parseDouble(r['rate_per_lot']),
                                 ),
                               )

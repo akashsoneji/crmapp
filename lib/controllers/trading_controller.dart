@@ -16,6 +16,7 @@ import 'package:crm_app/services/trading_websocket_service.dart';
 import 'package:crm_app/services/audio_service.dart';
 import 'package:crm_app/constants/color.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // Trade Position Model
 class TradePosition {
   final String symbol;
@@ -1861,14 +1862,14 @@ class TradingController extends GetxController {
     _errorMessage.value = error;
     if (error.isNotEmpty) {
       // Get.snackbar('Error', error, snackPosition: SnackPosition.TOP);
-      CustomToastService.showError(title: 'Error', message: error);
+      CustomToastService.showError(title: TranslationUtils.tr('create_account_error'), message: error);
     }
   }
 
   void _setSuccess(String message) {
     _successMessage.value = message;
     if (message.isNotEmpty) {
-      CustomToastService.showSuccess(title: 'Success', message: message);
+      CustomToastService.showSuccess(title: TranslationUtils.tr('create_account_success'), message: message);
       // Get.snackbar('Success', message, snackPosition: SnackPosition.TOP);
     }
   }
@@ -2632,14 +2633,14 @@ class TradingController extends GetxController {
   String? validateOrderPrice(String price, OrderType orderType) {
     if (price.isEmpty) {
       if (orderType.requiresPrice) {
-        return "Please add price!!";
+        return TranslationUtils.tr('trading_controller_please_add_price');
       }
       return null;
     }
 
     final priceValue = double.tryParse(price);
     if (priceValue == null || priceValue <= 0) {
-      return "Please enter a valid price";
+      return TranslationUtils.tr('price_alert_validation_price');
     }
 
     final currentPrice =
@@ -2650,27 +2651,27 @@ class TradingController extends GetxController {
       case OrderType.buyLimit:
         final difference = currentPrice - priceValue;
         if (difference < pipGap) {
-          return "Price too close to current market price (need ${pipGap.toStringAsFixed(2)} gap, have ${difference.toStringAsFixed(2)})";
+          return TranslationUtils.trArgs('trading_controller_price_too_close_to_current_market', {'pip_gap': '${pipGap.toStringAsFixed(2)}', 'difference': '${difference.toStringAsFixed(2)}'});
         }
         break;
       case OrderType.sellLimit:
         final difference = priceValue - currentPrice;
         if (difference < pipGap) {
-          return "Price too close to current market price (need ${pipGap.toStringAsFixed(2)} gap, have ${difference.toStringAsFixed(2)})";
+          return TranslationUtils.trArgs('trading_controller_price_too_close_to_current_market', {'pip_gap': '${pipGap.toStringAsFixed(2)}', 'difference': '${difference.toStringAsFixed(2)}'});
         }
         break;
       case OrderType.buyStop:
       case OrderType.buyStopLimit:
         final difference = priceValue - currentPrice;
         if (difference < pipGap) {
-          return "Price too close to current market price (need ${pipGap.toStringAsFixed(2)} gap, have ${difference.toStringAsFixed(2)})";
+          return TranslationUtils.trArgs('trading_controller_price_too_close_to_current_market', {'pip_gap': '${pipGap.toStringAsFixed(2)}', 'difference': '${difference.toStringAsFixed(2)}'});
         }
         break;
       case OrderType.sellStop:
       case OrderType.sellStopLimit:
         final difference = currentPrice - priceValue;
         if (difference < pipGap) {
-          return "Price too close to current market price (need ${pipGap.toStringAsFixed(2)} gap, have ${difference.toStringAsFixed(2)})";
+          return TranslationUtils.trArgs('trading_controller_price_too_close_to_current_market', {'pip_gap': '${pipGap.toStringAsFixed(2)}', 'difference': '${difference.toStringAsFixed(2)}'});
         }
         break;
       default:
@@ -2699,12 +2700,12 @@ class TradingController extends GetxController {
       if (orderType.isBuyOrder) {
         // For buy orders, TP should be above entry price
         if (tpPriceValue <= entryPriceValue + sltpGap) {
-          return "Take Profit should be above entry price";
+          return TranslationUtils.tr('trading_controller_take_profit_should_be_above_entry');
         }
       } else {
         // For sell orders, TP should be below entry price
         if (tpPriceValue >= entryPriceValue - sltpGap) {
-          return "Take Profit should be below entry price";
+          return TranslationUtils.tr('trading_controller_take_profit_should_be_below_entry');
         }
       }
     }
@@ -2714,12 +2715,12 @@ class TradingController extends GetxController {
       if (orderType.isBuyOrder) {
         // For buy orders, SL should be below entry price
         if (slPriceValue >= entryPriceValue - sltpGap) {
-          return "Stop Loss should be below entry price";
+          return TranslationUtils.tr('trading_controller_stop_loss_should_be_below_entry');
         }
       } else {
         // For sell orders, SL should be above entry price
         if (slPriceValue <= entryPriceValue + sltpGap) {
-          return "Stop Loss should be above entry price";
+          return TranslationUtils.tr('trading_controller_stop_loss_should_be_above_entry');
         }
       }
     }

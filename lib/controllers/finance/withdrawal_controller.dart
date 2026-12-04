@@ -12,6 +12,7 @@ import '../../models/mt5_account.dart';
 import '../../services/api_service.dart';
 import '../../services/secure_storage_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class WithdrawalMethodDetailResponse {
   final bool? status;
   final String? message;
@@ -566,7 +567,7 @@ class WithdrawalController extends GetxController {
         Get.back(closeOverlays: true);
       }
     } catch (e) {
-      errorMessage.value = "Error while fetching withdrawal methods: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_fetching_withdrawal_methods', {'e': '$e'});
       Get.back(closeOverlays: true);
     } finally {
       _setLoading(false);
@@ -792,7 +793,7 @@ class WithdrawalController extends GetxController {
           }
         } catch (parseError) {
           print("JSON parsing error: $parseError");
-          errorMessage.value = "Error parsing response data";
+          errorMessage.value = TranslationUtils.tr('withdrawal_controller_error_parsing_response_data');
           // If parsing fails, don't show no data view, just show error toast
           shouldShowNoData = false;
         }
@@ -859,7 +860,7 @@ class WithdrawalController extends GetxController {
       hasReceivedInitialResponse.value = true;
     } catch (e, t) {
       print(" erorore is on withdraelae Controller-->$t");
-      errorMessage.value = "Error while fetching withdrawal method details: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_fetching_withdrawal_method_det', {'e': '$e'});
       // DO NOT call Get.back(closeOverlays: true) - error message will be shown automatically
       // Don't show no data view for exceptions
       showNoDataView.value = false;
@@ -904,13 +905,13 @@ class WithdrawalController extends GetxController {
           }
         } else {
           // Handle case where data is empty array or unexpected format
-          errorMessage.value = "Invalid response format";
+          errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
         errorMessage.value = response.message ?? "Something went wrong";
       }
     } catch (e) {
-      errorMessage.value = "Error while submitting withdrawal: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_submitting_withdrawal', {'e': '$e'});
     } finally {
       isOtpLoading.value = false;
     }
@@ -1001,13 +1002,13 @@ class WithdrawalController extends GetxController {
                 data['message'] ?? "Failed to add withdrawal method";
           }
         } else {
-          errorMessage.value = "Invalid response format";
+          errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
         errorMessage.value = response.message ?? "Something went wrong";
       }
     } catch (e) {
-      errorMessage.value = "Error while adding withdrawal method: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_adding_withdrawal_method', {'e': '$e'});
     } finally {
       _setLoading(false);
     }
@@ -1038,13 +1039,13 @@ class WithdrawalController extends GetxController {
             errorMessage.value = data['message'] ?? "Failed to send OTP";
           }
         } else {
-          errorMessage.value = "Invalid response format";
+          errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
         errorMessage.value = response.message ?? "Something went wrong";
       }
     } catch (e) {
-      errorMessage.value = "Error while sending OTP: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_sending_otp', {'e': '$e'});
     } finally {
       isOtpLoading.value = false;
     }
@@ -1174,7 +1175,7 @@ class WithdrawalController extends GetxController {
 
       // Check for 401 status code
       if (response.statusCode == 401) {
-        return ApiResponse(success: false, message: 'Unauthorized', data: null);
+        return ApiResponse(success: false, message: TranslationUtils.tr('withdrawal_controller_unauthorized'), data: null);
       }
 
       // Parse response
@@ -1182,20 +1183,20 @@ class WithdrawalController extends GetxController {
         final responseData = jsonDecode(response.body);
         return ApiResponse(
           success: response.statusCode >= 200 && response.statusCode < 300,
-          message: responseData['message'] ?? 'Request completed',
+          message: responseData['message'] ?? TranslationUtils.tr('withdrawal_controller_request_completed'),
           data: responseData,
         );
       } catch (e) {
         return ApiResponse(
           success: false,
-          message: 'Invalid response format: $e',
+          message: TranslationUtils.trArgs('withdrawal_controller_invalid_response_format', {'e': '$e'}),
           data: null,
         );
       }
     } catch (e) {
       return ApiResponse(
         success: false,
-        message: 'Upload failed: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_upload_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1275,17 +1276,17 @@ class WithdrawalController extends GetxController {
                 Get.back(closeOverlays: true);
               });
             } else {
-              errorMessage.value = "Invalid response format";
+              errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
             }
           } else {
-            errorMessage.value = "Invalid response format";
+            errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
           }
         }
       } else {
         errorMessage.value = response.message ?? "Something went wrong";
       }
     } catch (e) {
-      errorMessage.value = "Error while submitting withdrawal: $e";
+      errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_submitting_withdrawal', {'e': '$e'});
     } finally {
       _setLoading(false);
     }

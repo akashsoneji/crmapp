@@ -9,6 +9,7 @@ import 'package:crm_app/routes/app_pages.dart';
 import 'package:crm_app/widgets/brand_logo.dart';
 import 'dart:async';
 
+import 'package:crm_app/services/language_service.dart';
 class KycSuccessScreen extends StatefulWidget {
   const KycSuccessScreen({Key? key}) : super(key: key);
 
@@ -233,7 +234,7 @@ class _KycSuccessScreenState extends State<KycSuccessScreen>
                     child: FadeTransition(
                       opacity: _titleOpacity,
                       child: Text(
-                        'Verification Successful!',
+                        TranslationUtils.tr('kyc_success_screen_verification_successful'),
                         style: AppTextStyles.centerbodyHeading,
                         textAlign: TextAlign.center,
                       ),
@@ -253,7 +254,7 @@ class _KycSuccessScreenState extends State<KycSuccessScreen>
                     child: FadeTransition(
                       opacity: _messageOpacity,
                       child: Text(
-                        'Your identity and residential proof have been successfully verified.',
+                        TranslationUtils.tr('kyc_success_screen_your_identity_and_residential_proof_have'),
                         style: AppTextStyles.grey14400h57,
                         textAlign: TextAlign.center,
                       ),

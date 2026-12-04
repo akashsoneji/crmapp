@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:crm_app/models/tenax_broker_model.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class TenaxBrokerInfoScreen extends StatelessWidget {
   const TenaxBrokerInfoScreen({super.key});
 
@@ -28,7 +29,7 @@ class TenaxBrokerInfoScreen extends StatelessWidget {
           onPressed: () => Get.back(),
         ),
         title: Text(
-          'Broker Information',
+          TranslationUtils.tr('tenax_broker_info_screen_broker_information'),
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 17.sp,
@@ -153,7 +154,7 @@ class TenaxBrokerInfoScreen extends StatelessWidget {
               ),
               onPressed: () => _showReportDialog(context),
               child: Text(
-                'Report a Problem to the Broker',
+                TranslationUtils.tr('tenax_broker_info_screen_report_a_problem_to_the_broker'),
                 style: TextStyle(
                   color: AppColors.whiteColor,
                   fontSize: 15.sp,
@@ -183,7 +184,7 @@ class TenaxBrokerInfoScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'To report a problem to the broker, you need to have a trading account with it.',
+                  TranslationUtils.tr('tenax_broker_info_screen_to_report_a_problem_to_the'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.textPrimary,

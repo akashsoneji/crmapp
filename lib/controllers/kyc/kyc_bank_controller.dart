@@ -243,7 +243,7 @@ class KycBankController extends GetxController {
       _autoSelectWithdrawalMethod();
       print('✅ Loaded ${activeMethods.length} active withdrawal methods');
     } catch (e) {
-      methodsError.value = 'Error fetching withdrawal methods: $e';
+      methodsError.value = TranslationUtils.trArgs('kyc_bank_controller_error_fetching_withdrawal_methods', {'e': '$e'});
       print('❌ Error fetching withdrawal methods: $e');
     } finally {
       isMethodsLoading.value = false;
@@ -295,7 +295,7 @@ class KycBankController extends GetxController {
         print('❌ Failed to fetch currency list: ${response.message}');
       }
     } catch (e) {
-      errorMessage.value = 'Error fetching currency list: $e';
+      errorMessage.value = TranslationUtils.trArgs('kyc_bank_controller_error_fetching_currency_list', {'e': '$e'});
       print('❌ Error fetching currency list: $e');
     } finally {
       isLoading.value = false;
@@ -330,7 +330,7 @@ class KycBankController extends GetxController {
         print('❌ Failed to fetch currency list: ${response.message}');
       }
     } catch (e) {
-      errorMessage.value = 'Error fetching currency list: $e';
+      errorMessage.value = TranslationUtils.trArgs('kyc_bank_controller_error_fetching_currency_list', {'e': '$e'});
       print('❌ Error fetching currency list: $e');
     } finally {
       isLoading.value = false;
@@ -520,7 +520,7 @@ class KycBankController extends GetxController {
         // Use AppNotificationController for consistent notifications
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
-            message: response.message ?? 'OTP sent successfully',
+            message: response.message ?? TranslationUtils.tr('wallet_controller_otp_sent_successfully'),
           );
         }
       } else {
@@ -529,17 +529,17 @@ class KycBankController extends GetxController {
         // Use AppNotificationController for consistent notifications
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: response.message ?? 'Failed to send OTP',
+            message: response.message ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp'),
           );
         }
       }
     } catch (e) {
-      errorMessage.value = 'Error sending OTP: $e';
+      errorMessage.value = TranslationUtils.trArgs('kyc_bank_controller_error_sending_otp', {'e': '$e'});
       print('❌ Error sending OTP: $e');
       // Use AppNotificationController for consistent notifications
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Error sending OTP: $e',
+          message: TranslationUtils.trArgs('kyc_bank_controller_error_sending_otp', {'e': '$e'}),
         );
       }
     } finally {
@@ -555,11 +555,11 @@ class KycBankController extends GetxController {
 
       // Validate OTP
       if (otp.value.isEmpty) {
-        errorMessage.value = 'Please enter OTP';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_otp');
         // Use AppNotificationController for consistent notifications
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter OTP',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_otp'),
           );
         }
         return;
@@ -591,7 +591,7 @@ class KycBankController extends GetxController {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showSuccess(
             message:
-                response.message ?? 'Withdrawal request submitted successfully',
+                response.message ?? TranslationUtils.tr('kyc_bank_controller_withdrawal_request_submitted_successfully'),
           );
         }
 // Prefer 'crypto' as the default selected withdrawal method when available.
@@ -626,17 +626,17 @@ class KycBankController extends GetxController {
         // Use AppNotificationController for consistent notifications
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: response.message ?? 'Failed to submit withdrawal',
+            message: response.message ?? TranslationUtils.tr('kyc_bank_controller_failed_to_submit_withdrawal'),
           );
         }
       }
     } catch (e) {
-      errorMessage.value = 'Error submitting withdrawal: $e';
+      errorMessage.value = TranslationUtils.trArgs('kyc_bank_controller_error_submitting_withdrawal', {'e': '$e'});
       print('❌ Error submitting withdrawal: $e');
       // Use AppNotificationController for consistent notifications
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Error submitting withdrawal: $e',
+          message: TranslationUtils.trArgs('kyc_bank_controller_error_submitting_withdrawal', {'e': '$e'}),
         );
       }
     } finally {
@@ -648,30 +648,30 @@ class KycBankController extends GetxController {
   bool _validateRequiredFields() {
     // Common validation
     if (selectedAccountType.value.isEmpty) {
-      errorMessage.value = 'Please select account type';
+      errorMessage.value = TranslationUtils.tr('account_management_validation_type');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please select account type',
+          message: TranslationUtils.tr('account_management_validation_type'),
         );
       }
       return false;
     }
 
     if (selectedCurrency.value.isEmpty) {
-      errorMessage.value = 'Please select currency';
+      errorMessage.value = TranslationUtils.tr('account_management_validation_currency');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please select currency',
+          message: TranslationUtils.tr('account_management_validation_currency'),
         );
       }
       return false;
     }
 
     if (accountTypeCategory != 'crypto' && accountHolderName.value.isEmpty) {
-      errorMessage.value = 'Please enter account holder name';
+      errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_account_holder_name');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please enter account holder name',
+          message: TranslationUtils.tr('kyc_bank_controller_please_enter_account_holder_name'),
         );
       }
       return false;
@@ -680,65 +680,65 @@ class KycBankController extends GetxController {
     // Dynamic validation based on account type
     if (accountTypeCategory == "bank") {
       if (ifscIbanCode.value.isEmpty) {
-        errorMessage.value = 'Please enter IFSC/IBAN code';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_ifsc_iban_code');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter IFSC/IBAN code',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_ifsc_iban_code'),
           );
         }
         return false;
       }
       if (bankName.value.isEmpty) {
-        errorMessage.value = 'Please enter bank name';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_bank_name');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter bank name',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_bank_name'),
           );
         }
         return false;
       }
       if (bankAccountNumber.value.isEmpty) {
-        errorMessage.value = 'Please enter bank account number';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_bank_account_number');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter bank account number',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_bank_account_number'),
           );
         }
         return false;
       }
       if (confirmBankAccountNumber.value.isEmpty) {
-        errorMessage.value = 'Please confirm bank account number';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_confirm_bank_account_number');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please confirm bank account number',
+            message: TranslationUtils.tr('kyc_bank_controller_please_confirm_bank_account_number'),
           );
         }
         return false;
       }
       if (bankAccountNumber.value != confirmBankAccountNumber.value) {
-        errorMessage.value = 'Bank account numbers do not match';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_bank_account_numbers_do_not_match');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Bank account numbers do not match',
+            message: TranslationUtils.tr('kyc_bank_controller_bank_account_numbers_do_not_match'),
           );
         }
         return false;
       }
     } else if (accountTypeCategory == "crypto") {
       if (selectedCryptoNetwork.value.isEmpty) {
-        errorMessage.value = 'Please select network';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_select_network');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please select network',
+            message: TranslationUtils.tr('kyc_bank_controller_please_select_network'),
           );
         }
         return false;
       }
       if (cryptoAddress.value.isEmpty) {
-        errorMessage.value = 'Please enter crypto address';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_crypto_address');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter crypto address',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_crypto_address'),
           );
         }
         return false;
@@ -746,11 +746,11 @@ class KycBankController extends GetxController {
       if (accountHolderName.value.isNotEmpty &&
           !_isValidCryptoHolderName(accountHolderName.value)) {
         errorMessage.value =
-            'Crypto holder name can only contain letters, spaces, hyphens, apostrophes, and periods';
+            TranslationUtils.tr('kyc_bank_controller_crypto_holder_name_can_only_contain');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
             message:
-                'Crypto holder name can only contain letters, spaces, hyphens, apostrophes, and periods',
+                TranslationUtils.tr('kyc_bank_controller_crypto_holder_name_can_only_contain'),
           );
         }
         return false;
@@ -758,10 +758,10 @@ class KycBankController extends GetxController {
     } else {
       // UPI case
       if (upiAddress.value.isEmpty) {
-        errorMessage.value = 'Please enter UPI address';
+        errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_upi_address');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'Please enter UPI address',
+            message: TranslationUtils.tr('kyc_bank_controller_please_enter_upi_address'),
           );
         }
         return false;
@@ -769,10 +769,10 @@ class KycBankController extends GetxController {
     }
 
     if (isProofRequired && proofFile.value == null) {
-      errorMessage.value = 'Please upload proof image';
+      errorMessage.value = TranslationUtils.tr('kyc_bank_controller_please_upload_proof_image');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Please upload proof image',
+          message: TranslationUtils.tr('kyc_bank_controller_please_upload_proof_image'),
         );
       }
       return false;
@@ -894,14 +894,14 @@ class KycBankController extends GetxController {
 
       return ApiResponse(
         success: response.statusCode >= 200 && response.statusCode < 300,
-        message: responseData['message'] ?? 'Upload completed',
+        message: responseData['message'] ?? TranslationUtils.tr('kyc_bank_controller_upload_completed'),
         data: responseData,
       );
     } catch (e) {
       print('❌ Error uploading withdrawal with file: $e');
       return ApiResponse(
         success: false,
-        message: 'Upload failed: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_upload_failed', {'e': '$e'}),
         data: null,
       );
     }
@@ -1098,7 +1098,7 @@ class KycBankController extends GetxController {
       if (cameras == null || cameras!.isEmpty) {
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
-            message: 'No camera available on this device.',
+            message: TranslationUtils.tr('kyc_bank_controller_no_camera_available_on_this_device'),
           );
         }
         return;
@@ -1131,7 +1131,7 @@ class KycBankController extends GetxController {
       print('Error starting camera: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to start camera. Please try again.',
+          message: TranslationUtils.tr('kyc_bank_controller_failed_to_start_camera_please_try'),
         );
       }
       await _disposeCamera();
@@ -1147,7 +1147,7 @@ class KycBankController extends GetxController {
     if (cameraController == null || !cameraController!.value.isInitialized) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Camera is not ready. Please wait.',
+          message: TranslationUtils.tr('kyc_bank_controller_camera_is_not_ready_please_wait'),
         );
       }
       return;
@@ -1182,14 +1182,14 @@ class KycBankController extends GetxController {
 
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showSuccess(
-          message: 'Image captured successfully!',
+          message: TranslationUtils.tr('kyc_bank_controller_image_captured_successfully'),
         );
       }
     } catch (e) {
       print('❌ Error capturing image: $e');
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to capture image: ${e.toString()}',
+          message: TranslationUtils.trArgs('kyc_bank_controller_failed_to_capture_image', {'e': '${e.toString()}'}),
         );
       }
 

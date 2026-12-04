@@ -1364,7 +1364,7 @@ class AccountMenuBottomSheet extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'Account: ${account.metaAccountNumber}',
+                      TranslationUtils.trArgs('dashboard_screen_account', {'meta_account_number': '${account.metaAccountNumber}'}),
                       style: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textGrey,
@@ -1384,10 +1384,10 @@ class AccountMenuBottomSheet extends StatelessWidget {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Password is required';
+                            return TranslationUtils.tr('validation_password_required');
                           }
                           if (value.length < 6) {
-                            return 'Password must be at least 6 characters';
+                            return TranslationUtils.tr('create_password_requirements');
                           }
                           return null;
                         },
@@ -1399,8 +1399,8 @@ class AccountMenuBottomSheet extends StatelessWidget {
                           floatingLabelStyle: TextStyle(
                             color: AppColors.textGrey,
                           ),
-                          labelText: 'New Password',
-                          hintText: 'Enter new password',
+                          labelText: TranslationUtils.tr('create_password_new'),
+                          hintText: TranslationUtils.tr('dashboard_screen_enter_new_password'),
                           suffixIcon: IconButton(
                             icon: Icon(
                               obscurePassword.value
@@ -1436,16 +1436,16 @@ class AccountMenuBottomSheet extends StatelessWidget {
                         obscureText: obscureConfirmPassword.value,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please confirm your password';
+                            return TranslationUtils.tr('change_password_screen_please_confirm_your_password');
                           }
                           if (value != passwordController.text) {
-                            return 'Passwords do not match';
+                            return TranslationUtils.tr('validation_password_mismatch');
                           }
                           return null;
                         },
                         decoration: InputDecoration(
-                          labelText: 'Confirm Password',
-                          hintText: 'Confirm new password',
+                          labelText: TranslationUtils.tr('register_confirm_password'),
+                          hintText: TranslationUtils.tr('dashboard_screen_confirm_new_password'),
                           floatingLabelStyle: TextStyle(
                             color: AppColors.textGrey,
                           ),
@@ -1512,19 +1512,19 @@ class AccountMenuBottomSheet extends StatelessWidget {
                                           CustomToastService.showSuccess(
                                             message:
                                                 response.data?['message'] ??
-                                                'Password changed successfully',
+                                                TranslationUtils.tr('dashboard_screen_password_changed_successfully'),
                                           );
                                           Get.back(closeOverlays: true);
                                         } else {
                                           CustomToastService.showError(
                                             message:
                                                 response.message ??
-                                                'Failed to change password',
+                                                TranslationUtils.tr('dashboard_screen_failed_to_change_password'),
                                           );
                                         }
                                       } catch (e) {
                                         CustomToastService.showError(
-                                          message: 'Error: $e',
+                                          message: TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'}),
                                         );
                                       } finally {
                                         isLoading.value = false;
@@ -1551,7 +1551,7 @@ class AccountMenuBottomSheet extends StatelessWidget {
                                     ),
                                   )
                                   : Text(
-                                    'Change Password',
+                                    TranslationUtils.tr('change_password'),
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
@@ -1688,7 +1688,7 @@ class AccountMenuBottomSheet extends StatelessWidget {
                   SizedBox(height: 8),
                   _buildMenuItem(
                     icon: Icons.trending_up,
-                    label: 'Leverage',
+                    label: TranslationUtils.tr('trade_leverage'),
                     onTap: () {
                       print('Leverage: ${account.leverageId}');
                       Get.back(closeOverlays: true);

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/constants/text_styles.dart';
 
+import 'package:crm_app/services/language_service.dart';
 // Presentational widgets for the new-design pending order sheet. They only
 // take values and callbacks; all order logic stays in PendingOrderScreen /
 // PendingOrderContent.
@@ -236,7 +237,7 @@ class PendingChartCardNew extends StatelessWidget {
           Semantics(
             button: true,
             expanded: expanded,
-            label: expanded ? 'Hide chart' : 'Show chart',
+            label: expanded ? TranslationUtils.tr('pending_order_widgets_new_hide_chart') : TranslationUtils.tr('pending_order_widgets_new_show_chart'),
             excludeSemantics: true,
             child: InkWell(
               onTap: onToggle,
@@ -254,7 +255,7 @@ class PendingChartCardNew extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Expanded(
                         child: Text(
-                          'Chart',
+                          TranslationUtils.tr('chart_title'),
                           style: AppTextStyles.label.copyWith(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
@@ -263,7 +264,7 @@ class PendingChartCardNew extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        expanded ? 'Hide' : 'Show',
+                        expanded ? TranslationUtils.tr('pending_order_widgets_new_hide') : TranslationUtils.tr('pending_order_widgets_new_show'),
                         style: AppTextStyles.label.copyWith(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w500,
@@ -646,7 +647,7 @@ class PendingTpSlCardNew extends StatelessWidget {
                     : Padding(
                       padding: EdgeInsetsDirectional.only(top: 2.h),
                       child: Text(
-                        'Not set',
+                        TranslationUtils.tr('pending_order_widgets_new_not_set'),
                         style: AppTextStyles.label.copyWith(
                           fontSize: 12.sp,
                           color: AppColors.textGrey,
@@ -785,7 +786,7 @@ class PendingOrderSummaryNew extends StatelessWidget {
           ),
           TextSpan(text: '  ·  ', style: muted),
           TextSpan(text: volume, style: strong),
-          TextSpan(text: ' lot  @  ', style: muted),
+          TextSpan(text: TranslationUtils.tr('pending_order_widgets_new_lot'), style: muted),
           TextSpan(text: price, style: strong),
         ],
       ),
@@ -854,7 +855,7 @@ class PendingPlaceButtonNew extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 10.w),
-                    Text('Processing...', style: textStyle),
+                    Text(TranslationUtils.tr('wallet_processing'), style: textStyle),
                   ],
                 )
                 : Row(

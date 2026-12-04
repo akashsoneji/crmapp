@@ -12,6 +12,7 @@ import 'package:crm_app/controllers/ib_controller.dart';
 import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:crm_app/models/ib_models.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class MyClientsScreen extends StatefulWidget {
   const MyClientsScreen({super.key});
 
@@ -88,8 +89,8 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
     final clientId = client.id;
     if (clientId == null) {
       Get.snackbar(
-        'Unavailable',
-        'Cannot load trade history without a client ID',
+        TranslationUtils.tr('ib_unavailable'),
+        TranslationUtils.tr('my_clients_screen_cannot_load_trade_history_without_a'),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.error,
         colorText: AppColors.whiteColor,
@@ -460,7 +461,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
         title: Obx(() {
           final ibType = ibController.ibStatusResponse.value?.data?.ibType ?? 'dynamic';
           return Text(
-            ibType == 'traditional' ? 'My Network' : 'My Client',
+            ibType == 'traditional' ? TranslationUtils.tr('ib_network_title') : TranslationUtils.tr('my_clients_screen_my_client'),
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w400,
@@ -492,7 +493,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
             if (controller.isLoading.value) {
               return Center(
                 child: CommonLoadingWidget(
-                  message: 'Loading data...',
+                  message: TranslationUtils.tr('ib_clients_screen_loading_data'),
                   size: 50.0,
                   color: AppColors.primary,
                 ),
@@ -530,7 +531,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                       ),
                       SizedBox(height: 24.h),
                       Text(
-                        'No Data Found',
+                        TranslationUtils.tr('my_clients_screen_no_data_found'),
                         style: TextStyle(
                           fontSize: 22.sp,
                           fontWeight: FontWeight.w400,
@@ -539,7 +540,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                       ),
                       SizedBox(height: 8.h),
                       Text(
-                        'We couldn\'t find any records for this IB. Please check your connection or try again.',
+                        TranslationUtils.tr('my_clients_screen_we_couldn_t_find_any_records'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14.sp,
@@ -553,7 +554,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                             () =>
                                 _loadMyClientsData(subIbId: _selectedSubIB?.id),
                         icon: Icon(Icons.refresh, size: 20.sp),
-                        label: Text('Retry Now'),
+                        label: Text(TranslationUtils.tr('my_clients_screen_retry_now')),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           foregroundColor: AppColors.whiteColor,
@@ -677,7 +678,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
           hasScrollBody: false,
           child: Center(
             child: Text(
-              'No clients found',
+              TranslationUtils.tr('ibm_no_clients_found'),
               style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
             ),
           ),
@@ -710,7 +711,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
           hasScrollBody: false,
           child: Center(
             child: Text(
-              'No Sub-IBs found',
+              TranslationUtils.tr('my_clients_screen_no_sub_ibs_found'),
               style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
             ),
           ),
@@ -770,7 +771,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
           hasScrollBody: false,
           child: Center(
             child: Text(
-              'No trade history found.',
+              TranslationUtils.tr('investment_detail_no_trade_history'),
               style: TextStyle(fontSize: 14.sp, color: AppColors.textGrey),
             ),
           ),
@@ -818,7 +819,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                 Icon(Icons.arrow_back, size: 18.sp, color: AppColors.primary),
                 SizedBox(width: 6.w),
                 Text(
-                  'Select Client',
+                  TranslationUtils.tr('my_clients_screen_select_client'),
                   style: TextStyle(
                     fontSize: 15.sp,
                     color: AppColors.primary,
@@ -836,7 +837,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
               borderRadius: BorderRadius.circular(6.r),
             ),
             child: Text(
-              controller.selectedClientName.value ?? 'Client',
+              controller.selectedClientName.value ?? TranslationUtils.tr('ibm_client'),
               style: TextStyle(
                 fontSize: 13.sp,
                 color: AppColors.primary,
@@ -928,8 +929,8 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                           SizedBox(width: 4.w),
                           Text(
                             _ibHierarchy.length > 1
-                                ? 'Back to Sub IB'
-                                : 'Back to Master IB',
+                                ? TranslationUtils.tr('ib_clients_screen_back_to_sub_ib')
+                                : TranslationUtils.tr('ib_clients_screen_back_to_master_ib'),
                             style: TextStyle(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
@@ -944,7 +945,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    '${ibController.ibClients.length} clients under ${_selectedSubIB?.name ?? "Sub IB"}',
+                    TranslationUtils.trArgs('my_clients_screen_clients_under', {'ib_clients': '${ibController.ibClients.length}', 'name': '${_selectedSubIB?.name ?? "Sub IB"}'}),
                     style: TextStyle(fontSize: 11.sp, color: AppColors.textGrey),
                     textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
@@ -994,7 +995,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Show More',
+                              TranslationUtils.tr('my_clients_screen_show_more'),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w400,
@@ -1003,7 +1004,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              'View statistics & performance overview',
+                              TranslationUtils.tr('my_clients_screen_view_statistics_performance_overview'),
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 color: AppColors.textGrey,
@@ -1248,56 +1249,56 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
           // Row 1: First card - Show "Master IB" or "Sub IB" based on selection
           _buildStatCard(
             icon: Icons.account_balance_wallet,
-            label: _selectedSubIB == null ? 'Master IB' : 'Sub IB',
+            label: _selectedSubIB == null ? TranslationUtils.tr('my_clients_screen_master_ib') : TranslationUtils.tr('ib_clients_screen_sub_ib_2'),
             value: _selectedSubIB?.name ?? userFullName,
           ),
           _buildStatCard(
             icon: Icons.trending_up,
-            label: 'Total Clients',
+            label: TranslationUtils.tr('ib_dashboard_new_screen_total_clients'),
             value:
                 (stats.totalClients ?? ibController.ibClients.length)
                     .toString(),
           ),
           _buildStatCard(
             icon: Icons.arrow_downward,
-            label: 'Total Deposit',
+            label: TranslationUtils.tr('ib_clients_screen_total_deposit'),
             value: '\$${(stats.totalDeposited ?? 0.0).toStringAsFixed(2)}',
           ),
           _buildStatCard(
             icon: Icons.arrow_upward,
-            label: 'Total Withdraw',
+            label: TranslationUtils.tr('ib_clients_screen_total_withdraw'),
             value: '\$${(stats.totalWithdrawal ?? 0.0).toStringAsFixed(2)}',
           ),
           // Row 2: Next 4 cards
           _buildStatCard(
             icon: Icons.account_balance_wallet,
-            label: 'Total Equity',
+            label: TranslationUtils.tr('ib_dashboard_new_screen_total_equity'),
             value: '\$${(stats.totalEquity ?? 0.0).toStringAsFixed(2)}',
           ),
           _buildStatCard(
             icon: Icons.people,
-            label: 'Total Sub IB',
+            label: TranslationUtils.tr('my_clients_screen_total_sub_ib'),
             value: totalSubIBs.toString(),
           ),
           _buildStatCard(
             icon: Icons.description,
-            label: 'Total Lots',
+            label: TranslationUtils.tr('tw_total_lots'),
             value: (stats.totalLots ?? 0.0).toStringAsFixed(2),
           ),
           _buildStatCard(
             icon: Icons.account_balance,
-            label: 'Total Rebate',
+            label: TranslationUtils.tr('ib_clients_screen_total_rebate'),
             value: '\$${totalRebateValue.toStringAsFixed(2)}',
           ),
           // Row 3: Last 2 cards
           _buildStatCard(
             icon: Icons.wallet,
-            label: 'Total Withdrawal Rebate',
+            label: TranslationUtils.tr('my_clients_screen_total_withdrawal_rebate'),
             value: '\$${(stats.ibWithdrawalRebate ?? 0.0).toStringAsFixed(2)}',
           ),
           _buildStatCard(
             icon: Icons.wallet,
-            label: 'Available Rebate',
+            label: TranslationUtils.tr('ib_clients_screen_available_rebate'),
             value: '\$${availableRebateValue.toStringAsFixed(2)}',
             isHighlighted: true,
           ),
@@ -1504,7 +1505,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     child: IconButton(
                       iconSize: 20.sp,
                       padding: EdgeInsets.zero,
-                      tooltip: 'View details',
+                      tooltip: TranslationUtils.tr('my_clients_screen_view_details'),
                       icon: Icon(
                         Icons.visibility_outlined,
                         size: 18.sp,
@@ -1524,7 +1525,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     child: IconButton(
                       iconSize: 20.sp,
                       padding: EdgeInsets.zero,
-                      tooltip: 'Trade history',
+                      tooltip: TranslationUtils.tr('master_plan_detail_screen_trade_history'),
                       icon: Icon(
                         Icons.menu,
                         size: 18.sp,
@@ -1548,7 +1549,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                       ),
                       child: IconButton(
                         padding: EdgeInsets.zero,
-                        tooltip: 'Open Sub IB',
+                        tooltip: TranslationUtils.tr('my_clients_screen_open_sub_ib'),
                         icon: Icon(
                           Icons.arrow_forward,
                           size: 16.sp,
@@ -1575,33 +1576,33 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildDetailRow(
-                    'Account Number',
+                    TranslationUtils.tr('wallet_account_number'),
                     client.accountNumber ?? 'N/A',
                   ),
-                  _buildDetailRow('Total Clients', '${clientCount}'),
+                  _buildDetailRow(TranslationUtils.tr('ib_dashboard_new_screen_total_clients'), '${clientCount}'),
                   _buildDetailRow(
-                    'Total Deposit',
+                    TranslationUtils.tr('ib_clients_screen_total_deposit'),
                     '\$${(client.deposit ?? client.totalDeposit ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Total Withdraw',
+                    TranslationUtils.tr('ib_clients_screen_total_withdraw'),
                     '\$${(client.withdraw ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Total Rebate',
+                    TranslationUtils.tr('ib_clients_screen_total_rebate'),
                     '\$${(client.rebate ?? client.totalRebate ?? 0.0).toStringAsFixed(2)}',
                   ),
                   if (client.lots != null)
                     _buildDetailRow(
-                      'Total Lots',
+                      TranslationUtils.tr('tw_total_lots'),
                       client.lots!.toStringAsFixed(2),
                     ),
                   if (client.equity != null)
                     _buildDetailRow(
-                      'Total Equity',
+                      TranslationUtils.tr('ib_dashboard_new_screen_total_equity'),
                       '\$${client.equity!.toStringAsFixed(2)}',
                     ),
-                  _buildDetailRow('Total Sub IBs', '$subIbCount'),
+                  _buildDetailRow(TranslationUtils.tr('my_clients_screen_total_sub_ibs'), '$subIbCount'),
                 ],
               ),
             ),
@@ -1727,7 +1728,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              '${clientCount} Clients',
+                              TranslationUtils.trArgs('my_clients_screen_clients', {'client_count': '${clientCount}'}),
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 color: AppColors.textGrey,
@@ -1741,7 +1742,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              '$subIbCount Sub IBs',
+                              TranslationUtils.trArgs('my_clients_screen_sub_ibs', {'sub_ib_count': '$subIbCount'}),
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 color: AppColors.textGrey,
@@ -1753,7 +1754,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'View details',
+                    tooltip: TranslationUtils.tr('my_clients_screen_view_details'),
                     icon: Icon(
                       Icons.visibility_outlined,
                       size: 18.sp,
@@ -1762,7 +1763,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     onPressed: () => _toggleExpand(index),
                   ),
                   IconButton(
-                    tooltip: 'Trade history',
+                    tooltip: TranslationUtils.tr('master_plan_detail_screen_trade_history'),
                     icon: Icon(
                       Icons.history_rounded,
                       size: 18.sp,
@@ -1779,7 +1780,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     ),
                     child: IconButton(
                       padding: EdgeInsets.zero,
-                      tooltip: 'Open Sub IB',
+                      tooltip: TranslationUtils.tr('my_clients_screen_open_sub_ib'),
                       icon: Icon(
                         Icons.arrow_forward,
                         size: 16.sp,
@@ -1806,33 +1807,33 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildDetailRow(
-                    'Account Number',
+                    TranslationUtils.tr('wallet_account_number'),
                     subIB.accountNumber ?? 'N/A',
                   ),
-                  _buildDetailRow('Total Clients', '${clientCount}'),
+                  _buildDetailRow(TranslationUtils.tr('ib_dashboard_new_screen_total_clients'), '${clientCount}'),
                   _buildDetailRow(
-                    'Total Deposit',
+                    TranslationUtils.tr('ib_clients_screen_total_deposit'),
                     '\$${(subIB.deposit ?? subIB.totalDeposit ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Total Withdraw',
+                    TranslationUtils.tr('ib_clients_screen_total_withdraw'),
                     '\$${(subIB.withdraw ?? 0.0).toStringAsFixed(2)}',
                   ),
                   _buildDetailRow(
-                    'Total Rebate',
+                    TranslationUtils.tr('ib_clients_screen_total_rebate'),
                     '\$${(subIB.rebate ?? subIB.totalRebate ?? 0.0).toStringAsFixed(2)}',
                   ),
                   if (subIB.lots != null)
                     _buildDetailRow(
-                      'Total Lots',
+                      TranslationUtils.tr('tw_total_lots'),
                       subIB.lots!.toStringAsFixed(2),
                     ),
                   if (subIB.equity != null)
                     _buildDetailRow(
-                      'Total Equity',
+                      TranslationUtils.tr('ib_dashboard_new_screen_total_equity'),
                       '\$${subIB.equity!.toStringAsFixed(2)}',
                     ),
-                  _buildDetailRow('Total Sub IBs', '$subIbCount'),
+                  _buildDetailRow(TranslationUtils.tr('my_clients_screen_total_sub_ibs'), '$subIbCount'),
                 ],
               ),
             ),
@@ -1857,7 +1858,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                   focusNode: _tradeHistorySearchFocusNode,
                   style: TextStyle(fontSize: 13.sp),
                   decoration: InputDecoration(
-                    hintText: 'Search name, email, or account...',
+                    hintText: TranslationUtils.tr('my_clients_screen_search_name_email_or_account'),
                     hintStyle: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textGrey,
@@ -1912,7 +1913,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    'Search',
+                    TranslationUtils.tr('common_search'),
                     style: TextStyle(
                       fontSize: 15.sp,
                       color: AppColors.whiteColor,
@@ -1957,7 +1958,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
               child: Padding(
                 padding: EdgeInsets.all(16.w),
                 child: Text(
-                  'No clients found for "${_clientSearchController.text}"',
+                  TranslationUtils.trArgs('my_clients_screen_no_clients_found_for', {'text': '${_clientSearchController.text}'}),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13.sp,
@@ -1986,7 +1987,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.w),
                   child: Text(
-                    'Search for a client to view their trade history',
+                    TranslationUtils.tr('my_clients_screen_search_for_a_client_to_view'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 13.sp,
@@ -2049,7 +2050,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                   ),
                 )
               : Text(
-                  'Load More',
+                  TranslationUtils.tr('my_clients_screen_load_more'),
                   style: TextStyle(
                     fontSize: 15.sp,
                     color: AppColors.primary,
@@ -2263,7 +2264,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          'Vol: ${trade.volume?.toStringAsFixed(2) ?? '0.00'} | ${_formatDate(trade.openTime)}',
+                          TranslationUtils.trArgs('my_clients_screen_vol', {'volume': '${trade.volume?.toStringAsFixed(2) ?? '0.00'}', 'open_time': '${_formatDate(trade.openTime)}'}),
                           style: TextStyle(
                             fontSize: 11.sp,
                             color: AppColors.textGrey,
@@ -2286,7 +2287,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        'Comm: \$${trade.commission?.toStringAsFixed(2) ?? '0.00'}',
+                        TranslationUtils.trArgs('my_clients_screen_comm', {'commission': '${trade.commission?.toStringAsFixed(2) ?? '0.00'}'}),
                         style: TextStyle(
                           fontSize: 10.sp,
                           color: AppColors.textGrey,
@@ -2317,14 +2318,14 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
               ),
               child: Column(
                 children: [
-                  _buildDetailRow('Account', trade.mt5Account ?? 'N/A'),
-                  _buildDetailRow('Open Price', trade.openPrice ?? 'N/A'),
-                  _buildDetailRow('Close Price', trade.closePrice ?? 'N/A'),
-                  _buildDetailRow('Volume', '${trade.volume?.toString() ?? '0'} lots'),
-                  _buildDetailRow('Commission', '\$${trade.commission?.toStringAsFixed(2) ?? '0.00'}'),
+                  _buildDetailRow(TranslationUtils.tr('settings_account'), trade.mt5Account ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('trading_order_open_price'), trade.openPrice ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('close_price'), trade.closePrice ?? 'N/A'),
+                  _buildDetailRow(TranslationUtils.tr('trading_order_volume'), '${trade.volume?.toString() ?? '0'} lots'),
+                  _buildDetailRow(TranslationUtils.tr('trade_metric_commission'), '\$${trade.commission?.toStringAsFixed(2) ?? '0.00'}'),
                   _buildDetailRow('P/L', '${isProfit ? '+' : ''}\$${trade.profit?.toStringAsFixed(2) ?? '0.00'}'),
-                  _buildDetailRow('Open Time', _formatDateTime(trade.openTime)),
-                  _buildDetailRow('Close Time', _formatDateTime(trade.closeTime)),
+                  _buildDetailRow(TranslationUtils.tr('open_time'), _formatDateTime(trade.openTime)),
+                  _buildDetailRow(TranslationUtils.tr('close_time'), _formatDateTime(trade.closeTime)),
                 ],
               ),
             ),

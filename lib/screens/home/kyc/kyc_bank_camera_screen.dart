@@ -6,6 +6,7 @@ import '../../../../controllers/kyc/kyc_bank_controller.dart';
 import '../../../../widgets/common_loading_widget.dart';
 import '../../../../widgets/custom_toast.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class KycBankCameraScreen extends StatefulWidget {
   @override
   State<KycBankCameraScreen> createState() => _KycBankCameraScreenState();
@@ -81,7 +82,7 @@ class _KycBankCameraScreenState extends State<KycBankCameraScreen> {
             onPressed: _closeCamera,
           ),
           title:   Text(
-            'Take Proof Photo',
+            TranslationUtils.tr('kyc_bank_camera_screen_take_proof_photo'),
             style: TextStyle(color: AppColors.onColoredBackground),
           ),
         ),
@@ -116,7 +117,7 @@ class _KycBankCameraScreenState extends State<KycBankCameraScreen> {
                       if (mounted && !_isDisposed) {
                         CustomToastService.showError(
                           message:
-                              'Camera initialization failed. Please try again.',
+                              TranslationUtils.tr('kyc_bank_camera_screen_camera_initialization_failed_please_try_a'),
                         );
                         _closeCamera();
                       }

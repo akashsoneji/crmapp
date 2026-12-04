@@ -58,7 +58,7 @@ class PriceAlertSheetNew extends GetView<PriceAlertSheetController> {
   @override
   Widget build(BuildContext context) {
     return SheetScaffoldNew(
-      title: 'New Price Alert',
+      title: TranslationUtils.tr('price_alert_dialog_new_price_alert'),
       trailing: _MyAlertsButton(onPressed: () {
         Navigator.of(context).pop();
         Get.to(() => const PriceAlertsScreen());
@@ -107,7 +107,7 @@ class PriceAlertSheetNew extends GetView<PriceAlertSheetController> {
 
   String _ctaLabel(PriceAlertSheetController c) {
     final sign = c.isAbove ? '≥' : '≤';
-    return 'Alert me when ${c.symbol} $sign ${c.priceText}';
+    return TranslationUtils.trArgs('price_alert_sheet_new_alert_me_when', {'symbol': '${c.symbol}', 'sign': '$sign', 'price_text': '${c.priceText}'});
   }
 
   Future<void> _submit(BuildContext context) async {
@@ -164,7 +164,7 @@ class _QuoteRow extends StatelessWidget {
         final bid = controller.format(controller.liveBid.value);
         return Semantics(
           button: true,
-          label: '${controller.symbol}, bid $bid, tap to use it as the price',
+          label: TranslationUtils.trArgs('price_alert_sheet_new_bid_tap_to_use_it_as', {'symbol': '${controller.symbol}', 'bid': '$bid'}),
           excludeSemantics: true,
           child: InkWell(
             borderRadius: radius,
@@ -257,7 +257,7 @@ class _DistanceChip extends StatelessWidget {
       final pct = controller.distancePercent.abs().toStringAsFixed(2);
       final direction = distance == 0 ? 'at' : (isUp ? 'above' : 'below');
       return Semantics(
-        label: '$amount, $pct percent $direction bid',
+        label: TranslationUtils.trArgs('price_alert_sheet_new_percent_bid', {'amount': '$amount', 'pct': '$pct', 'direction': '$direction'}),
         excludeSemantics: true,
         child: Container(
           padding: EdgeInsetsDirectional.symmetric(
@@ -350,7 +350,7 @@ class _NoteSection extends StatelessWidget {
                     SizedBox(width: 8.w),
                     Expanded(
                       child: Text(
-                        'Add a note (optional)',
+                        TranslationUtils.tr('price_alert_sheet_new_add_a_note_optional'),
                         style: AppTextStyles.label.copyWith(
                           fontSize: 13.sp,
                           color: AppColors.textGrey,
@@ -386,7 +386,7 @@ class _NoteSection extends StatelessWidget {
             ),
             decoration: InputDecoration(
               isDense: true,
-              hintText: 'e.g. Take profit zone',
+              hintText: TranslationUtils.tr('price_alert_sheet_new_e_g_take_profit_zone'),
               hintStyle: TextStyle(color: AppColors.textGrey),
               filled: true,
               fillColor: AppColors.chartPillBackground,

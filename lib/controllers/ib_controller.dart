@@ -116,7 +116,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB status: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_status', {'e': '$e'});
       ibStatusResponse.value = null;
       return null;
     } finally {
@@ -168,7 +168,7 @@ class IBController extends GetxController {
           CustomToastService.showSuccess(
             message:
                 applicationResponse.message ??
-                'IB application submitted successfully',
+                TranslationUtils.tr('ib_controller_ib_application_submitted_successfully'),
           );
           return true;
         } else {
@@ -183,7 +183,7 @@ class IBController extends GetxController {
         return false;
       }
     } catch (e) {
-      errorMessage.value = 'Error submitting IB application: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_submitting_ib_application', {'e': '$e'});
       CustomToastService.showError(message: errorMessage.value);
       return false;
     } finally {
@@ -220,7 +220,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB dashboard: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_dashboard', {'e': '$e'});
       ibDashboardResponse.value = null;
       ibDashboardData.value = null;
       return null;
@@ -266,7 +266,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB clients: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_clients', {'e': '$e'});
       ibClients.clear();
       return null;
     } finally {
@@ -318,7 +318,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB Sub-IBs: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_sub_ibs', {'e': '$e'});
       ibSubIBs.clear();
       return null;
     } finally {
@@ -365,7 +365,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB trade history: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_trade_history', {'e': '$e'});
       ibTradeHistory.clear();
       return null;
     } finally {
@@ -432,7 +432,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting trade history: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_trade_history', {'e': '$e'});
       return null;
     } finally {
       if (showLoading) isHistoryLoading.value = false;
@@ -587,7 +587,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB stats: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_stats', {'e': '$e'});
       ibStats.value = null;
       return null;
     } finally {
@@ -627,7 +627,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting Sub-IB stats: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_sub_ib_stats', {'e': '$e'});
       ibStats.value = null;
       return null;
     } finally {
@@ -676,7 +676,7 @@ class IBController extends GetxController {
         await getIBTradeHistory(subIbId: subIbId, showLoading: false);
       }
     } catch (e) {
-      errorMessage.value = 'Error loading My Clients data: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_loading_my_clients_data', {'e': '$e'});
     } finally {
       isLoading.value = false;
       isHistoryLoading.value = false;
@@ -699,7 +699,7 @@ class IBController extends GetxController {
         getBanners(showLoading: false),
       ]);
     } catch (e) {
-      errorMessage.value = 'Error loading Dashboard data: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_loading_dashboard_data', {'e': '$e'});
     } finally {
       isLoading.value = false;
       update();
@@ -728,7 +728,7 @@ class IBController extends GetxController {
         update(['ib_dashboard']);
       }
     } catch (e) {
-      errorMessage.value = 'Error getting progressive stats: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_progressive_stats', {'e': '$e'});
       progressiveStatsData.value = null;
     } finally {
       if (showLoading) isLoading.value = false;
@@ -785,7 +785,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB structure: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_structure', {'e': '$e'});
       ibStructureData.value = null;
       return null;
     } finally {
@@ -826,7 +826,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting Sub-IB structure: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_sub_ib_structure', {'e': '$e'});
       ibStructureData.value = null;
       return null;
     } finally {
@@ -875,7 +875,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting IB approval requests: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_ib_approval_requests', {'e': '$e'});
       ibApprovalRequests.clear();
       return null;
     } finally {
@@ -980,7 +980,7 @@ class IBController extends GetxController {
       // Load trade history in background
       await getIBTradeHistory(subIbId: subIbId, showLoading: false);
     } catch (e) {
-      errorMessage.value = 'Error loading IB data: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_loading_ib_data', {'e': '$e'});
       isLoading.value = false;
     } finally {
       isLoading.value = false;
@@ -1021,7 +1021,7 @@ class IBController extends GetxController {
         return null;
       }
     } catch (e) {
-      errorMessage.value = 'Error getting commission groups: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_getting_commission_groups', {'e': '$e'});
       commissionGroups.clear();
       return null;
     } finally {
@@ -1064,8 +1064,8 @@ class IBController extends GetxController {
         CustomToastService.showSuccess(
           message:
               groupId != null
-                  ? 'Commission group updated successfully'
-                  : 'Commission group created successfully',
+                  ? TranslationUtils.tr('ib_controller_commission_group_updated_successfully')
+                  : TranslationUtils.tr('ib_controller_commission_group_created_successfully'),
         );
         await getCommissionGroups(showLoading: false);
         return true;
@@ -1076,7 +1076,7 @@ class IBController extends GetxController {
         return false;
       }
     } catch (e) {
-      errorMessage.value = 'Error managing commission group: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_managing_commission_group', {'e': '$e'});
       CustomToastService.showError(message: errorMessage.value);
       return false;
     } finally {
@@ -1096,7 +1096,7 @@ class IBController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: 'Commission group deleted successfully',
+          message: TranslationUtils.tr('ib_controller_commission_group_deleted_successfully'),
         );
         await getCommissionGroups(showLoading: false);
         return true;
@@ -1107,7 +1107,7 @@ class IBController extends GetxController {
         return false;
       }
     } catch (e) {
-      errorMessage.value = 'Error deleting commission group: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_deleting_commission_group', {'e': '$e'});
       CustomToastService.showError(message: errorMessage.value);
       return false;
     } finally {
@@ -1159,7 +1159,7 @@ class IBController extends GetxController {
 
       if (response.success) {
         CustomToastService.showSuccess(
-          message: response.message ?? 'Status updated successfully',
+          message: response.message ?? TranslationUtils.tr('ib_controller_status_updated_successfully'),
         );
         await getIBApprovalRequests(showLoading: false);
         return true;
@@ -1169,7 +1169,7 @@ class IBController extends GetxController {
         return false;
       }
     } catch (e) {
-      errorMessage.value = 'Error updating status: $e';
+      errorMessage.value = TranslationUtils.trArgs('ib_controller_error_updating_status', {'e': '$e'});
       CustomToastService.showError(message: errorMessage.value);
       return false;
     } finally {

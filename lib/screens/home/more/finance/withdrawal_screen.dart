@@ -361,7 +361,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           ),
         ),
         decoration: InputDecoration(
-          labelText: 'Payment Method',
+          labelText: TranslationUtils.tr('wallet_history_payment_method'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -409,7 +409,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           ),
         ),
         decoration: InputDecoration(
-          labelText: 'Withdraw From',
+          labelText: TranslationUtils.tr('withdrawal_withdrawFrom'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -488,7 +488,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           ),
         ),
         decoration: InputDecoration(
-          labelText: 'Bank Account',
+          labelText: TranslationUtils.tr('withdrawal_screen_bank_account'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -542,7 +542,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   SizedBox(width: 12.w),
                   Expanded(
                     child: Text(
-                      'No crypto withdrawal methods available',
+                      TranslationUtils.tr('withdrawal_screen_no_crypto_withdrawal_methods_available'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textGrey,
@@ -576,7 +576,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   Icon(Icons.add, size: 20.sp),
                   SizedBox(width: 8.w),
                   Text(
-                    'Add Method',
+                    TranslationUtils.tr('withdrawal_screen_add_method'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -606,7 +606,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           ),
         ),
         decoration: InputDecoration(
-          labelText: 'To Account',
+          labelText: TranslationUtils.tr('withdrawal_screen_to_account'),
           labelStyle: TextStyle(color: AppColors.textGrey),
           floatingLabelStyle: TextStyle(color: AppColors.primary),
           contentPadding: EdgeInsets.symmetric(
@@ -638,7 +638,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
   String _formatLimit(double usdLimit) {
     final usd = '${usdLimit.toStringAsFixed(2)} USD';
     if (!controller.isSelectedAccountCent) return usd;
-    return '$usd (${(usdLimit * 100).toStringAsFixed(2)} USC)';
+    return TranslationUtils.trArgs('deposit_real_screen_usc', {'usd': '$usd', 'usd_limit': '${(usdLimit * 100).toStringAsFixed(2)}'});
   }
 
   Widget _buildAmountField() {
@@ -657,9 +657,9 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
       String? error;
       if (entered > 0) {
         if (minLimit != null && usdValue < minLimit) {
-          error = 'Minimum withdrawal is ${_formatLimit(minLimit)}';
+          error = TranslationUtils.trArgs('withdrawal_screen_minimum_withdrawal_is', {'min_limit': '${_formatLimit(minLimit)}'});
         } else if (maxLimit != null && usdValue > maxLimit) {
-          error = 'Maximum withdrawal is ${_formatLimit(maxLimit)}';
+          error = TranslationUtils.trArgs('withdrawal_screen_maximum_withdrawal_is', {'max_limit': '${_formatLimit(maxLimit)}'});
         }
       }
       final limitText = (minLimit != null && maxLimit != null)
@@ -682,7 +682,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           _SingleDecimalTextFormatter(),
         ],
         decoration: _amountDecoration(
-          label: 'Amount',
+          label: TranslationUtils.tr('trade_amount'),
           currency: sourceCurrency,
           hasError: error != null,
         ),
@@ -715,7 +715,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                     style: amountStyle.copyWith(fontWeight: FontWeight.w600),
                     textDirection: TextDirection.ltr,
                     decoration: _amountDecoration(
-                      label: 'You will receive',
+                      label: TranslationUtils.tr('deposit_real_screen_you_will_receive'),
                       currency: controller.payoutCurrency,
                     ).copyWith(
                       filled: true,
@@ -741,7 +741,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
             Directionality(
               textDirection: TextDirection.ltr,
               child: Text(
-                '${entered.toStringAsFixed(2)} USC → ${usdValue.toStringAsFixed(2)} USD',
+                TranslationUtils.trArgs('withdrawal_screen_usc_usd', {'entered': '${entered.toStringAsFixed(2)}', 'usd_value': '${usdValue.toStringAsFixed(2)}'}),
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
@@ -753,7 +753,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
           if (hasConversion) ...[
             SizedBox(height: 4.h),
             Text(
-              'Exchange rate: 1 USD = ${controller.conversionRate.toStringAsFixed(2)} ${controller.payoutCurrency}',
+              TranslationUtils.trArgs('withdrawal_screen_exchange_rate_1_usd', {'conversion_rate': '${controller.conversionRate.toStringAsFixed(2)}', 'payout_currency': '${controller.payoutCurrency}'}),
               style: helperStyle,
             ),
           ],
@@ -830,7 +830,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
         children: [
           Expanded(
             child: Text(
-              'Total withdrawal',
+              TranslationUtils.tr('withdrawal_screen_total_withdrawal'),
               style: TextStyle(fontSize: 13.sp, color: AppColors.textGrey),
             ),
           ),
@@ -880,7 +880,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: 'I confirm the amount is correct. ',
+                  text: TranslationUtils.tr('withdrawal_screen_i_confirm_the_amount_is_correct'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     color: AppColors.textPrimary,
@@ -888,7 +888,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   ),
                 ),
                 TextSpan(
-                  text: 'Term & Condition.',
+                  text: TranslationUtils.tr('withdrawal_terms'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     color: AppColors.primary,
@@ -1181,7 +1181,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     // Check withdrawal method
     if (controller.selectedWithdrawalMethod.value == null ||
         controller.selectedPaymentMethod.value.isEmpty) {
-      _validationMessage.value = 'Please select a withdrawal method';
+      _validationMessage.value = TranslationUtils.tr('withdrawal_screen_please_select_a_withdrawal_method');
       _showValidationError.value = true;
       return false;
     }
@@ -1189,7 +1189,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     // Check withdraw from account
     if (controller.selectedAccount.value == null ||
         controller.selectedAccount.value!.isEmpty) {
-      _validationMessage.value = 'Please select an account to withdraw from';
+      _validationMessage.value = TranslationUtils.tr('withdrawal_screen_please_select_an_account_to_withdraw');
       _showValidationError.value = true;
       return false;
     }
@@ -1198,7 +1198,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     if (controller.selectedPaymentMethod.value.toLowerCase() == 'bank') {
       if (controller.selectedBankAccount.value == null ||
           controller.selectedBankAccount.value!.isEmpty) {
-        _validationMessage.value = 'Please select a bank account';
+        _validationMessage.value = TranslationUtils.tr('withdrawal_screen_please_select_a_bank_account');
         _showValidationError.value = true;
         return false;
       }
@@ -1208,7 +1208,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     if (controller.selectedPaymentMethod.value.toLowerCase() == 'crypto') {
       if (controller.selectedCryptoAccount.value == null ||
           controller.selectedCryptoAccount.value!.isEmpty) {
-        _validationMessage.value = 'Please select a destination account';
+        _validationMessage.value = TranslationUtils.tr('withdrawal_screen_please_select_a_destination_account');
         _showValidationError.value = true;
         return false;
       }
@@ -1217,7 +1217,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     // Check amount
     String amountText = amountController.text.trim();
     if (amountText.isEmpty || amountText == '0.00') {
-      _validationMessage.value = 'Please enter withdrawal amount';
+      _validationMessage.value = TranslationUtils.tr('withdrawal_screen_please_enter_withdrawal_amount');
       _showValidationError.value = true;
       return false;
     }
@@ -1225,7 +1225,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     // Check if amount is valid
     String cleanAmount = amountText;
     if (cleanAmount.isEmpty) {
-      _validationMessage.value = 'Please enter a valid amount';
+      _validationMessage.value = TranslationUtils.tr('deposit_validation_amount');
       _showValidationError.value = true;
       return false;
     }
@@ -1233,7 +1233,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     // Check if amount is greater than 0
     double? amount = double.tryParse(cleanAmount);
     if (amount == null || amount <= 0) {
-      _validationMessage.value = 'Amount must be greater than 0';
+      _validationMessage.value = TranslationUtils.tr('withdrawal_screen_amount_must_be_greater_than_zero');
       _showValidationError.value = true;
       return false;
     }
@@ -1244,12 +1244,12 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
       final maxLimit = double.tryParse(m.maxLimit?.toString() ?? '');
       final usdAmount = controller.toUsd(amount);
       if (minLimit != null && usdAmount < minLimit) {
-        _validationMessage.value = 'Amount cannot be less than minimum limit of ${_formatLimit(minLimit)}';
+        _validationMessage.value = TranslationUtils.trArgs('withdrawal_screen_amount_cannot_be_less_than_minimum', {'min_limit': '${_formatLimit(minLimit)}'});
         _showValidationError.value = true;
         return false;
       }
       if (maxLimit != null && usdAmount > maxLimit) {
-        _validationMessage.value = 'Amount cannot be more than maximum limit of ${_formatLimit(maxLimit)}';
+        _validationMessage.value = TranslationUtils.trArgs('withdrawal_screen_amount_cannot_be_more_than_maximum', {'max_limit': '${_formatLimit(maxLimit)}'});
         _showValidationError.value = true;
         return false;
       }
@@ -1259,12 +1259,12 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
     if (controller.isOtpSent.value) {
       final otp = _otpControllers.map((controller) => controller.text).join();
       if (otp.isEmpty) {
-        _validationMessage.value = 'Please enter OTP';
+        _validationMessage.value = TranslationUtils.tr('kyc_bank_controller_please_enter_otp');
         _showValidationError.value = true;
         return false;
       }
       if (otp.length != 6) {
-        _validationMessage.value = 'OTP must be 6 digits';
+        _validationMessage.value = TranslationUtils.tr('withdrawal_screen_otp_must_be_six_digits');
         _showValidationError.value = true;
         return false;
       }
@@ -1355,8 +1355,8 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   ? ButtonLoadingWidget(size: 20.0, color: AppColors.whiteColor)
                   : Text(
                     controller.isOtpSent.value
-                        ? 'Submit Withdrawal'
-                        : 'Send OTP',
+                        ? TranslationUtils.tr('withdrawal_screen_submit_withdrawal')
+                        : TranslationUtils.tr('forgot_password_send_otp'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -1391,7 +1391,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'Select Withdrawal Method',
+                  TranslationUtils.tr('withdrawal_screen_select_withdrawal_method'),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
@@ -1567,7 +1567,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            'Wallet',
+                            TranslationUtils.tr('wallet'),
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w500,
@@ -1728,7 +1728,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                'IB Wallet',
+                TranslationUtils.tr('internal_transfer_screen_ib_wallet'),
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
@@ -1793,7 +1793,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   SizedBox(height: 20.h),
                   // Title
                   Text(
-                    'Select Bank Account',
+                    TranslationUtils.tr('withdrawal_screen_select_bank_account'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
@@ -1811,7 +1811,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                     ),
                     SizedBox(height: 12.h),
                     Text(
-                      'No bank account found',
+                      TranslationUtils.tr('withdrawal_screen_no_bank_account_found'),
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -1820,7 +1820,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      'Please add a bank account to proceed with withdrawal.',
+                      TranslationUtils.tr('withdrawal_screen_please_add_a_bank_account_to'),
                       style: TextStyle(
                         fontSize: 13.sp,
                         color: AppColors.textGrey,
@@ -1848,7 +1848,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                         ),
                         icon: Icon(Icons.add, size: 20.sp),
                         label: Text(
-                          'Add Bank Account',
+                          TranslationUtils.tr('withdrawal_screen_add_bank_account'),
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
@@ -1966,7 +1966,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
             Text(
               controller.noDataMessage.value.isNotEmpty
                   ? controller.noDataMessage.value
-                  : 'No data available',
+                  : TranslationUtils.tr('tw_no_data'),
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w600,
@@ -1976,7 +1976,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
             ),
             SizedBox(height: 16.h),
             Text(
-              'Please complete the required verification or contact support for assistance.',
+              TranslationUtils.tr('withdrawal_screen_please_complete_the_required_verification_or'),
               style: TextStyle(
                 fontSize: 14.sp,
                 color: AppColors.icongrey,
@@ -2002,7 +2002,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   elevation: 0,
                 ),
                 child: Text(
-                  'Complete Verification',
+                  TranslationUtils.tr('withdrawal_screen_complete_verification'),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -2050,7 +2050,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'No crypto withdrawal methods available',
+                      TranslationUtils.tr('withdrawal_screen_no_crypto_withdrawal_methods_available'),
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -2060,7 +2060,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'Please add a withdrawal method to continue',
+                      TranslationUtils.tr('withdrawal_screen_please_add_withdrawal_method_to_continue'),
                       style: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textGrey,
@@ -2092,7 +2092,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                           Icon(Icons.add, size: 20.sp),
                           SizedBox(width: 8.w),
                           Text(
-                            'Add Method',
+                            TranslationUtils.tr('withdrawal_screen_add_method'),
                             style: TextStyle(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w600,
@@ -2122,7 +2122,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                   ),
                   SizedBox(height: 16.h),
                   Text(
-                    'Select To Account',
+                    TranslationUtils.tr('withdrawal_screen_select_to_account'),
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,

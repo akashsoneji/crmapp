@@ -23,6 +23,7 @@ import 'package:flutter/foundation.dart';
 import 'package:crm_app/flavor_config.dart';
 import 'package:crm_app/widgets/pending_order/pending_order_widgets_new.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class ClosePositionScreen extends StatefulWidget {
   final TradePosition position;
 
@@ -345,8 +346,8 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
       final activeAccount = accountController.activeMT5Account;
       if (activeAccount == null) {
         CustomToastService.showError(
-          title: 'Error',
-          message: 'No active account found',
+          title: TranslationUtils.tr('create_account_error'),
+          message: TranslationUtils.tr('chart_no_active_account'),
         );
         return;
       }
@@ -379,8 +380,8 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
       // Validate that at least one TP/SL value is provided
       if (finalTakeProfit == null && finalStopLoss == null) {
         CustomToastService.showError(
-          title: 'Error',
-          message: 'Please provide at least one Take Profit or Stop Loss value',
+          title: TranslationUtils.tr('create_account_error'),
+          message: TranslationUtils.tr('close_position_screen_please_provide_at_least_one_take'),
         );
         return;
       }
@@ -407,8 +408,8 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
     } catch (e) {
       print('🚀 _editOrder: Error: $e');
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to update order: ${e.toString()}',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('close_position_screen_failed_to_update_order', {'e': '${e.toString()}'}),
       );
     } finally {
       setState(() {
@@ -479,8 +480,8 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
       final activeAccount = accountController.activeMT5Account;
       if (activeAccount == null) {
         CustomToastService.showError(
-          title: 'Error',
-          message: 'No active account found',
+          title: TranslationUtils.tr('create_account_error'),
+          message: TranslationUtils.tr('chart_no_active_account'),
         );
         return;
       }
@@ -507,8 +508,8 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
       }
     } catch (e) {
       CustomToastService.showError(
-        title: 'Error',
-        message: 'Failed to close position: ${e.toString()}',
+        title: TranslationUtils.tr('create_account_error'),
+        message: TranslationUtils.trArgs('close_position_screen_failed_to_close_position', {'e': '${e.toString()}'}),
       );
     } finally {
       setState(() {
@@ -694,7 +695,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Close / Modify Position',
+                        TranslationUtils.tr('trade_close_modify_position'),
                         maxLines: 1,
                         overflow:
                             TextOverflow
@@ -830,7 +831,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                 border: Border.all(color: AppColors.border),
               ),
               child: AppSwitchTile(
-                title: 'Chart',
+                title: TranslationUtils.tr('chart_title'),
                 value: showChart,
                 onChanged: (value) {
                   setState(() {
@@ -935,7 +936,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
           Column(
             children: [
               Text(
-                'Bid',
+                TranslationUtils.tr('close_position_screen_bid'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -962,7 +963,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
           Column(
             children: [
               Text(
-                'Ask',
+                TranslationUtils.tr('close_position_screen_ask'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 10.sp,
                   color: AppColors.textGrey,
@@ -1130,7 +1131,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Close Partially',
+              TranslationUtils.tr('close_position_screen_close_partially'),
               style: AppTextStyles.label.copyWith(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
@@ -1153,7 +1154,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Partial Close',
+                          TranslationUtils.tr('close_position_screen_partial_close'),
 
                           style: AppTextStyles.label.copyWith(
                             fontSize: 13.sp,
@@ -1265,7 +1266,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                                   color: AppColors.textPrimary,
                                 ),
                                 decoration: InputDecoration(
-                                  hintText: 'Enter lots',
+                                  hintText: TranslationUtils.tr('close_position_screen_enter_lots'),
                                   hintStyle: AppTextStyles.label.copyWith(
                                     fontSize: 12.sp,
                                     color: AppColors.textGrey,
@@ -1389,7 +1390,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
               border: Border.all(color: AppColors.primary.withOpacity(0.3)),
             ),
             child: Text(
-              'Selected: ${PrecisionHelper.formatVolume(closeVolume)} lots (${PrecisionHelper.calculatePercentage(closeVolume, lotSize)}%)',
+              TranslationUtils.trArgs('close_position_screen_selected_lots', {'close_volume': '${PrecisionHelper.formatVolume(closeVolume)}', 'close_volume2': '${PrecisionHelper.calculatePercentage(closeVolume, lotSize)}'}),
               style: AppTextStyles.label.copyWith(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
@@ -1658,7 +1659,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
               ),
               SizedBox(width: 12.w),
               Text(
-                'Current P&L: \$${PrecisionHelper.formatPnL(profitLoss)}',
+                TranslationUtils.trArgs('close_position_screen_current_p_l', {'profit_loss': '${PrecisionHelper.formatPnL(profitLoss)}'}),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
@@ -1672,7 +1673,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Full Position:',
+                TranslationUtils.tr('close_position_screen_full_position'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
@@ -1697,7 +1698,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Closing:',
+                TranslationUtils.tr('close_position_screen_closing'),
                 style: AppTextStyles.label.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
@@ -1814,7 +1815,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                     ),
                     SizedBox(width: 12.w),
                     Text(
-                      'Processing...',
+                      TranslationUtils.tr('wallet_processing'),
                       style: AppTextStyles.label.copyWith(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w700,

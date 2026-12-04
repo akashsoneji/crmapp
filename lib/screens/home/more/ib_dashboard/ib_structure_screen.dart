@@ -12,6 +12,7 @@ import 'commission_group_form_screen.dart';
 import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/routes/app_pages.dart';
 
+import 'package:crm_app/services/language_service.dart';
 class IBStructureScreen extends StatefulWidget {
   final bool isEmbedded;
   const IBStructureScreen({super.key, this.isEmbedded = false});
@@ -61,25 +62,25 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
     final confirm = await Get.dialog<bool>(
       AlertDialog(
         title: Text(
-          'Delete Group',
+          TranslationUtils.tr('commission_groups_screen_delete_group'),
           style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w400, fontFamily: 'SF UI'),
         ),
         content: Text(
-          'Are you sure you want to delete "${group.groupName}"?',
+          TranslationUtils.trArgs('commission_groups_screen_are_you_sure_you_want_to', {'group_name': '${group.groupName}'}),
           style: TextStyle(fontSize: 14.sp),
         ),
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
             child: Text(
-              'Cancel',
+              TranslationUtils.tr('ticket_cancel'),
               style: TextStyle(color: AppColors.textGrey),
             ),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
             child: Text(
-              'Delete',
+              TranslationUtils.tr('navigation_delete'),
               style: TextStyle(color: AppColors.error),
             ),
           ),
@@ -118,7 +119,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                 onPressed: () => Get.offAllNamed(AppPages.TRADING),
               ),
               title: Text(
-                'IB Structure',
+                TranslationUtils.tr('ib_structure_screen_ib_structure'),
                 style: AppTextStyles.bodyText.copyWith(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w600,
@@ -140,7 +141,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                 !controller.isLoading.value) {
               return Center(
                 child: CommonLoadingWidget(
-                  message: 'Loading commission groups...',
+                  message: TranslationUtils.tr('commission_groups_screen_loading_commission_groups'),
                   size: 50.0,
                   color: AppColors.primary,
                 ),
@@ -160,7 +161,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                     children: [
                       Flexible(
                         child: Text(
-                          'Commission Groups',
+                          TranslationUtils.tr('commission_groups_screen_commission_groups'),
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w400,
@@ -186,7 +187,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                               Icon(Icons.add, color: AppColors.whiteColor, size: 16.sp),
                               SizedBox(width: 4.w),
                               Text(
-                                'Add Group',
+                                TranslationUtils.tr('ib_structure_screen_add_group'),
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w400,
@@ -215,7 +216,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                             ),
                             SizedBox(height: 16.h),
                             Text(
-                              'No commission groups found',
+                              TranslationUtils.tr('commission_groups_screen_no_commission_groups_found'),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 color: AppColors.textGrey,
@@ -286,7 +287,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      'Group Name',
+                      TranslationUtils.tr('commission_group_form_screen_group_name'),
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w400,
@@ -297,7 +298,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      'Created Date',
+                      TranslationUtils.tr('commission_groups_screen_created_date'),
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w400,
@@ -308,7 +309,7 @@ class _IBStructureScreenState extends State<IBStructureScreen> {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      'Actions',
+                      TranslationUtils.tr('example_actions_section_title'),
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 16.sp,

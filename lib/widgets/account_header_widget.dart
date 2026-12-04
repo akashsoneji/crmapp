@@ -14,6 +14,7 @@ import 'package:crm_app/models/websocket_trading_response.dart';
 import 'package:crm_app/utils/currency_format.dart';
 
 
+import 'package:crm_app/services/language_service.dart';
 class AccountHeaderWidget extends StatelessWidget {
   final VoidCallback? onMenuTap;
   final VoidCallback? onSearchTap;
@@ -143,7 +144,7 @@ class AccountHeaderWidget extends StatelessWidget {
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            'Loading account...',
+                            TranslationUtils.tr('account_header_widget_loading_account'),
                             style: AppTextStyles.subheading.copyWith(
                               fontSize: 12.sp,
                               color: AppColors.textGrey,
@@ -446,7 +447,7 @@ class AccountHeaderWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Select Account',
+                          TranslationUtils.tr('create_account_select_account'),
                           style: AppTextStyles.heading.copyWith(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w700,
@@ -549,7 +550,7 @@ class AccountHeaderWidget extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'ID: ${account.metaAccountNumber}',
+                                      TranslationUtils.trArgs('account_header_widget_id', {'meta_account_number': '${account.metaAccountNumber}'}),
                                       style: AppTextStyles.label.copyWith(
                                         fontSize: 12.sp,
                                         color: AppColors.textGrey,

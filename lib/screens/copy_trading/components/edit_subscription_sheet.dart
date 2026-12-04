@@ -126,7 +126,7 @@ class _EditSubscriptionSheetState extends State<EditSubscriptionSheet> {
       });
     } catch (e) {
       setState(() {
-        _detailError = 'Error: $e';
+        _detailError = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
         _isLoadingDetail = false;
       });
     }

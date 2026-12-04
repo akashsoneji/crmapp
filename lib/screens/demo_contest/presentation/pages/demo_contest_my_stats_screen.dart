@@ -86,7 +86,7 @@ class _DemoContestMyStatsScreenState extends State<DemoContestMyStatsScreen> {
         _contest = contest;
         _stats = stats;
         if (_stats == null) {
-          _error = 'Could not load your contest stats';
+          _error = TranslationUtils.tr('demo_contest_my_stats_screen_could_not_load_your_contest_stats');
         }
         _loading = false;
       });
@@ -219,7 +219,7 @@ class _DemoContestMyStatsScreenState extends State<DemoContestMyStatsScreen> {
             Icon(Icons.error_outline, size: 48.sp, color: AppColors.textGrey),
             SizedBox(height: 12.h),
             Text(
-              _error ?? 'Something went wrong',
+              _error ?? TranslationUtils.tr('general_something_went_wrong'),
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyText.copyWith(
                 color: AppColors.textGrey,
@@ -227,7 +227,7 @@ class _DemoContestMyStatsScreenState extends State<DemoContestMyStatsScreen> {
               ),
             ),
             SizedBox(height: 16.h),
-            ElevatedButton(onPressed: _loadStats, child: const Text('Retry')),
+            ElevatedButton(onPressed: _loadStats, child:  Text(TranslationUtils.tr('navigation_retry'))),
           ],
         ),
       ),
@@ -277,7 +277,7 @@ class _RankingBanner extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            'You are ranked $rank',
+            TranslationUtils.trArgs('demo_contest_my_stats_screen_you_are_ranked', {'rank': '$rank'}),
             style: AppTextStyles.bodyText.copyWith(
               color: textColor,
               fontSize: 22.sp,
@@ -287,7 +287,7 @@ class _RankingBanner extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           Text(
-            'Keep trading and maintain proper risk management to secure or improve your position!',
+            TranslationUtils.tr('demo_contest_my_stats_screen_keep_trading_and_maintain_proper_ri'),
             style: AppTextStyles.bodyText.copyWith(
               color: textColor.withValues(alpha: 0.92),
               fontSize: 12.sp,
@@ -498,13 +498,13 @@ class _StatsRow extends StatelessWidget {
           Row(
             children: [
               _StatItem(
-                label: 'YOUR RANK',
+                label: TranslationUtils.tr('demo_contest_my_stats_screen_your_rank'),
                 value: '#${stats.rank}',
                 color: AppColors.textPrimary,
               ),
               _Divider(isDark: isDark),
               _StatItem(
-                label: 'YOUR RETURN',
+                label: TranslationUtils.tr('demo_contest_my_stats_screen_your_return'),
                 value: p.returnDisplay,
                 color: returnColor,
               ),
@@ -520,13 +520,13 @@ class _StatsRow extends StatelessWidget {
           Row(
             children: [
               _StatItem(
-                label: 'YOUR EQUITY',
+                label: TranslationUtils.tr('demo_contest_my_stats_screen_your_equity'),
                 value: '\$${_money(p.currentEquity)}',
                 color: AppColors.textPrimary,
               ),
               _Divider(isDark: isDark),
               _StatItem(
-                label: 'DAYS LEFT',
+                label: TranslationUtils.tr('demo_contest_my_stats_screen_days_left'),
                 value: '${stats.daysLeft}',
                 color: AppColors.textPrimary,
               ),
@@ -627,8 +627,8 @@ class _PrizeStructureCard extends StatelessWidget {
       iconBg: isDark ? const Color(0xFF431407) : const Color(0xFFFFEDD5),
       iconEmoji: '🏆',
       iconColor: const Color(0xFFEA580C),
-      title: 'Prize Structure',
-      subtitle: 'Rewards for top-performing traders',
+      title: TranslationUtils.tr('demo_contest_my_stats_screen_prize_structure'),
+      subtitle: TranslationUtils.tr('demo_contest_my_stats_screen_rewards_for_top_performing_traders'),
       children: [
         if (contestObj != null && contestObj.prizes.isNotEmpty)
           ...contestObj.prizes.map(
@@ -644,7 +644,7 @@ class _PrizeStructureCard extends StatelessWidget {
             ),
           )
         else
-          const Text('No prizes available.'),
+           Text(TranslationUtils.tr('demo_contest_my_stats_screen_no_prizes_available')),
       ],
     );
   }
@@ -719,8 +719,8 @@ class _ContestRulesCard extends StatelessWidget {
       iconBg: AppColors.primary.withValues(alpha: 0.12),
       iconEmoji: '🛡️',
       iconColor: AppColors.primary,
-      title: 'Contest Rules',
-      subtitle: 'Rules that apply during the contest period',
+      title: TranslationUtils.tr('contest_rule'),
+      subtitle: TranslationUtils.tr('demo_contest_my_stats_screen_rules_that_apply_during_the_contest'),
       children: [
         for (var i = 0; i < rules.length; i++) ...[
           if (i > 0) SizedBox(height: 8.h),
@@ -914,7 +914,7 @@ class _LeaderboardCta extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'View Full Leaderboard',
+              TranslationUtils.tr('demo_contest_my_stats_screen_view_full_leaderboard'),
               style: AppTextStyles.bodyText.copyWith(
                 color:
                     AppColors.isDarkMode ? AppColors.pureBlack : Colors.white,

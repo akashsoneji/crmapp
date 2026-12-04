@@ -452,7 +452,7 @@ class ComplianceController extends GetxController {
       return true;
     } catch (e) {
       print('ComplianceController: Error submitting regulation questionnaire: $e');
-      CustomToastService.showError(message: 'Submission error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('compliance_controller_submission_error', {'e': '$e'}));
       return false;
     } finally {
       isLoading.value = false;
@@ -671,7 +671,7 @@ class ComplianceController extends GetxController {
       return true;
     } catch (e) {
       print('ComplianceController: Error submitting unified KYC: $e');
-      CustomToastService.showError(message: 'Submission error: $e');
+      CustomToastService.showError(message: TranslationUtils.trArgs('compliance_controller_submission_error', {'e': '$e'}));
       return false;
     } finally {
       isLoading.value = false;

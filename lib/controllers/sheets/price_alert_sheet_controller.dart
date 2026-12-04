@@ -8,6 +8,7 @@ import 'package:crm_app/services/notification_service.dart';
 import 'package:crm_app/services/price_alert_monitor_service.dart';
 import 'package:crm_app/utils/precision_helper.dart';
 
+import 'package:crm_app/services/language_service.dart';
 typedef AddPriceAlertFn = Future<void> Function({
   required String symbol,
   required double targetPrice,
@@ -148,7 +149,7 @@ class PriceAlertSheetController extends GetxController {
   Future<bool> submit() async {
     if (isLoading.value) return false;
     if (priceField.text.trim().isEmpty) {
-      _notifyError('Please enter a price');
+      _notifyError(TranslationUtils.tr('price_alert_enter_price_required'));
       return false;
     }
 
@@ -179,11 +180,11 @@ class PriceAlertSheetController extends GetxController {
       );
 
       _notifySuccess(
-        'Price alert set successfully! You will be notified when $symbol reaches \$${format(target)}.',
+        TranslationUtils.trArgs('price_alert_sheet_controller_price_alert_set_successfully_you_wi', {'symbol': '$symbol', 'target': '${format(target)}'}),
       );
       return true;
     } catch (e) {
-      _notifyError('Error setting price alert: $e');
+      _notifyError(TranslationUtils.trArgs('price_alert_sheet_controller_error_setting_price_alert', {'e': '$e'}));
       return false;
     } finally {
       if (!isClosed) isLoading.value = false;

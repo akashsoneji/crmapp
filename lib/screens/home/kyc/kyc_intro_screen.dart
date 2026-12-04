@@ -83,12 +83,12 @@ class KycIntroScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            "Verify your account",
+                            TranslationUtils.tr('verify_your_account'),
                             style: AppTextStyles.black24600h1_42,
                           ),
                           SizedBox(height: 8.h),
                           Text(
-                            'To open your trading account, we first need to verify your identity',
+                            TranslationUtils.tr('kyc_intro_screen_to_open_your_trading_account_we'),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 14.sp,
@@ -272,7 +272,7 @@ class KycIntroScreen extends StatelessWidget {
                     elevation: 0,
                   ),
                   child: Text(
-                    'Start Verification',
+                    TranslationUtils.tr('kyc_intro_screen_start_verification'),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -365,7 +365,7 @@ class KycIntroScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Step $stepNumber',
+                              TranslationUtils.trArgs('kyc_intro_screen_step', {'step_number': '$stepNumber'}),
                               style: AppTextStyles.black16600,
                             ),
                             Text('$title', style: AppTextStyles.black16600),

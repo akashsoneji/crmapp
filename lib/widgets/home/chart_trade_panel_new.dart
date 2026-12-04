@@ -5,6 +5,7 @@ import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/widgets/home/instrument_trade_card.dart';
 
+import 'package:crm_app/services/language_service.dart';
 /// Card under the chart in the new design that groups the quantity row
 /// (stepper + action buttons) and the SELL/BUY tiles.
 class ChartTradeDockNew extends StatelessWidget {
@@ -171,7 +172,7 @@ class ChartSpreadChipNew extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Spread $spread',
+      label: TranslationUtils.trArgs('chart_screen_spread', {'spread': '$spread'}),
       excludeSemantics: true,
       child: Container(
         constraints: BoxConstraints(minWidth: 40.w),
@@ -217,7 +218,7 @@ class ChartQuantityButtonNew extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: isIncrement ? 'Increase quantity' : 'Decrease quantity',
+      label: isIncrement ? TranslationUtils.tr('chart_trade_panel_new_increase_quantity') : TranslationUtils.tr('chart_trade_panel_new_decrease_quantity'),
       excludeSemantics: true,
       child: InkResponse(
         onTap: onPressed,
@@ -283,7 +284,7 @@ class ChartTradeActionsNew extends StatelessWidget {
         ),
         SizedBox(width: 6.w),
         _ActionButton(
-          label: 'Alerts',
+          label: TranslationUtils.tr('chart_trade_panel_new_alerts'),
           semanticsLabel: 'Price alerts',
           icon: Icons.notifications_rounded,
           onTap: onAlertsTap,
@@ -291,7 +292,7 @@ class ChartTradeActionsNew extends StatelessWidget {
         ),
         SizedBox(width: 6.w),
         _ActionButton(
-          label: 'Expand',
+          label: TranslationUtils.tr('chart_trade_panel_new_expand'),
           semanticsLabel: 'Full screen chart',
           icon: Icons.fullscreen_rounded,
           onTap: onFullscreenTap,

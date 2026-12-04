@@ -273,7 +273,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError('Registration failed: $e');
+      _showError(TranslationUtils.trArgs('legal_documents_screen_registration_failed', {'e': '$e'}));
     }
   }
 
@@ -282,7 +282,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       _showOtpVerificationBottomSheet();
     } catch (e) {
       _hideLoadingDialog();
-      _showError('Failed to send OTP: $e');
+      _showError(TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {'e': '$e'}));
     }
   }
 
@@ -295,7 +295,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
           'register'; // Set to register to resend OTP
 
       // Show loading
-      _showLoadingDialog('Resending OTP...');
+      _showLoadingDialog(TranslationUtils.tr('legal_documents_screen_resending_otp'));
 
       // Call register API to resend OTP
       final registrationSuccess = await authController.register(
@@ -310,8 +310,8 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
 
         // Show success message
         CustomToastService.showSuccess(
-          title: 'Success',
-          message: 'OTP resent successfully. Please check your email.',
+          title: TranslationUtils.tr('create_account_success'),
+          message: TranslationUtils.tr('legal_documents_screen_otp_resent_successfully_please_check_your'),
         );
       } else {
         // Show error if resend failed
@@ -323,7 +323,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError('Failed to resend OTP: $e');
+      _showError(TranslationUtils.trArgs('legal_documents_screen_failed_to_resend_otp', {'e': '$e'}));
     }
   }
 
@@ -365,7 +365,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
     BuildContext modalContext,
   ) async {
     try {
-      _showLoadingDialog('Verifying OTP...');
+      _showLoadingDialog(TranslationUtils.tr('create_account_screen_verifying_otp'));
       widget.registrationData["register_event_type"] = "verifyOtp";
       widget.registrationData["otp"] = otp;
 
@@ -404,7 +404,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError('OTP verification failed: $e');
+      _showError(TranslationUtils.trArgs('create_account_screen_otp_verification_failed', {'e': '$e'}));
       // Modal stays open on error
     }
   }
@@ -536,6 +536,6 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
   }
 
   void _showError(String message) {
-    CustomToastService.showError(title: 'Error', message: message);
+    CustomToastService.showError(title: TranslationUtils.tr('create_account_error'), message: message);
   }
 }

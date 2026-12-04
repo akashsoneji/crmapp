@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/english_language_service.dart';
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = const Size(375, 812);
   tester.view.devicePixelRatio = 1.0;
@@ -58,6 +60,9 @@ MoreProfileHero _hero({
 }
 
 void main() {
+  setUp(putEnglishLanguageService);
+  tearDown(deleteLanguageService);
+
   testWidgets('hero shows identity, completion and fires its callbacks', (
     tester,
   ) async {

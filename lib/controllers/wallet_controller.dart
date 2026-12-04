@@ -338,7 +338,7 @@ class WalletController extends GetxController {
   Future<void> depositWallet() async {
     if (transferFromAccount.value.isEmpty) {
       CustomToastService.showError(
-        message: 'Please select Transfer From',
+        message: TranslationUtils.tr('wallet_controller_please_select_transfer_from'),
       );
       return;
     }
@@ -346,7 +346,7 @@ class WalletController extends GetxController {
     final rawText = amountController.text.trim();
     if (rawText.isEmpty) {
       CustomToastService.showError(
-        message: 'Please enter amount',
+        message: TranslationUtils.tr('internal_transfer_enter_amount'),
       );
       return;
     }
@@ -356,7 +356,7 @@ class WalletController extends GetxController {
     final parsedAmount = PrecisionHelper.parseDouble(cleanedText);
     if (parsedAmount <= 0.0) {
       CustomToastService.showError(
-        message: 'Amount must be greater than 0.00',
+        message: TranslationUtils.tr('wallet_validation_amount_positive'),
       );
       return;
     }
@@ -372,8 +372,8 @@ class WalletController extends GetxController {
     } catch (e) {
       if (Get.isRegistered<AppNotificationController>()) {
         Get.find<AppNotificationController>().showError(
-          message: 'Failed to initiate deposit',
-          title: 'Error',
+          message: TranslationUtils.tr('wallet_controller_failed_to_initiate_deposit'),
+          title: TranslationUtils.tr('create_account_error'),
         );
       }
     } finally {
@@ -397,19 +397,19 @@ class WalletController extends GetxController {
 
         if (!isValid) {
           CustomToastService.showError(
-            message: 'Insufficient balance for this transfer',
+            message: TranslationUtils.tr('wallet_controller_insufficient_balance_for_this_transfer'),
           );
         }
         return isValid;
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Failed to check balance',
+          message: response.message ?? TranslationUtils.tr('wallet_controller_failed_to_check_balance'),
         );
         return false;
       }
     } catch (e) {
       CustomToastService.showError(
-        message: 'Error checking balance: $e',
+        message: TranslationUtils.trArgs('wallet_controller_error_checking_balance', {'e': '$e'}),
       );
       return false;
     }
@@ -432,20 +432,20 @@ class WalletController extends GetxController {
         isOtpSent.value = true;
         otpMessage.value = response.data['message'] ?? 'OTP sent successfully';
         CustomToastService.showSuccess(
-          message: 'OTP sent successfully',
+          message: TranslationUtils.tr('wallet_controller_otp_sent_successfully'),
         );
         return true;
       } else {
         otpMessage.value = response.message ?? 'Failed to send OTP';
         CustomToastService.showError(
-          message: response.message ?? 'Failed to send OTP',
+          message: response.message ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp'),
         );
         return false;
       }
     } catch (e) {
-      otpMessage.value = 'Error: $e';
+      otpMessage.value = TranslationUtils.trArgs('edit_subscription_sheet_error', {'e': '$e'});
       CustomToastService.showError(
-        message: 'Error sending OTP: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_error_sending_otp', {'e': '$e'}),
       );
       return false;
     } finally {
@@ -464,21 +464,21 @@ class WalletController extends GetxController {
   ) async {
     if (otp != null && otp.isEmpty) {
       CustomToastService.showError(
-        message: 'Please enter OTP',
+        message: TranslationUtils.tr('kyc_bank_controller_please_enter_otp'),
       );
       return false;
     }
 
     if (fromAccountId.isEmpty || toAccountId.isEmpty) {
       CustomToastService.showError(
-        message: 'Please select both From and To accounts',
+        message: TranslationUtils.tr('internal_transfer_select_both'),
       );
       return false;
     }
 
     if (amount.isEmpty) {
       CustomToastService.showError(
-        message: 'Please enter amount',
+        message: TranslationUtils.tr('internal_transfer_enter_amount'),
       );
       return false;
     }
@@ -509,13 +509,13 @@ class WalletController extends GetxController {
         return true;
       } else {
         CustomToastService.showError(
-          message: response.message ?? 'Transfer failed',
+          message: response.message ?? TranslationUtils.tr('wallet_controller_transfer_failed'),
         );
         return false;
       }
     } catch (e) {
       CustomToastService.showError(
-        message: 'Error processing transfer: $e',
+        message: TranslationUtils.trArgs('wallet_controller_error_processing_transfer', {'e': '$e'}),
       );
       return false;
     } finally {
@@ -532,7 +532,7 @@ class WalletController extends GetxController {
                 ?.financialSettings
                 .internalTransferApprovalRequired ??
             false);
-    if (!approvalRequired) return 'Transfer completed successfully';
+    if (!approvalRequired) return TranslationUtils.tr('wallet_controller_transfer_completed_successfully');
     final message = apiMessage?.trim() ?? '';
     return message.isNotEmpty
         ? message
@@ -554,14 +554,14 @@ class WalletController extends GetxController {
   bool _validateRequiredFields() {
     if (transferFromAccount.value.isEmpty) {
       CustomToastService.showError(
-        message: 'Please select Transfer From',
+        message: TranslationUtils.tr('wallet_controller_please_select_transfer_from'),
       );
       return false;
     }
 
     if (amount.value.isEmpty) {
       CustomToastService.showError(
-        message: 'Please Enter amount',
+        message: TranslationUtils.tr('wallet_controller_please_enter_amount'),
       );
       return false;
     }
@@ -585,17 +585,17 @@ class WalletController extends GetxController {
       if (response.success) {
         print('✅ OTP sent successfully');
         isOtpSent.value = true;
-        CustomToastService.showSuccess(message: 'OTP sent');
+        CustomToastService.showSuccess(message: TranslationUtils.tr('trader_transfer_otp_sent'));
       } else {
         print('❌ Failed to send OTP: ${response.message}');
         CustomToastService.showError(
-          message: response.message ?? 'Failed to send OTP',
+          message: response.message ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp'),
         );
       }
     } catch (e) {
       print('❌ Error sending OTP: $e');
       CustomToastService.showError(
-        message: 'Error sending OTP: $e',
+        message: TranslationUtils.trArgs('kyc_bank_controller_error_sending_otp', {'e': '$e'}),
       );
     } finally {
       isLoading.value = false;
@@ -664,7 +664,7 @@ class WalletController extends GetxController {
     } catch (e) {
       print("Error fetching wallet data: $e");
       CustomToastService.showError(
-        message: "Error while fetching wallet data: $e",
+        message: TranslationUtils.trArgs('wallet_controller_error_while_fetching_wallet_data', {'e': '$e'}),
       );
     } finally {
       isLoading.value = false;

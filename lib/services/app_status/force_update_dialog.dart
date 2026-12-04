@@ -9,6 +9,7 @@ import 'package:crm_app/constants/text_styles.dart';
 import 'package:crm_app/services/app_status/app_status_controller.dart';
 import 'package:crm_app/services/app_status/in_app_update_service.dart';
 
+import 'package:crm_app/services/language_service.dart';
 enum UpdateDialogState {
   idle,
   downloading,
@@ -39,7 +40,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
     if (updateUrl == null || updateUrl.isEmpty) {
       setState(() {
         _state = UpdateDialogState.error;
-        _downloadError = 'No update URL found.';
+        _downloadError = TranslationUtils.tr('force_update_dialog_no_update_url_found');
       });
       return;
     }
@@ -61,7 +62,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
       _state = UpdateDialogState.downloading;
       _downloadProgress = 0.0;
       _downloadError = null;
-      _downloadedSizeLabel = 'Starting download...';
+      _downloadedSizeLabel = TranslationUtils.tr('force_update_dialog_starting_download');
     });
 
     final result = await InAppUpdateService.instance.downloadAndInstall(
@@ -71,7 +72,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
           setState(() {
             _downloadProgress = progress;
             final percent = (progress * 100).toStringAsFixed(0);
-            _downloadedSizeLabel = '$percent% complete';
+            _downloadedSizeLabel = TranslationUtils.trArgs('force_update_dialog_complete', {'percent': '$percent'});
           });
         }
       },
@@ -84,7 +85,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
         setState(() {
           _state = UpdateDialogState.installing;
           _downloadProgress = 1.0;
-          _downloadedSizeLabel = 'Ready to install';
+          _downloadedSizeLabel = TranslationUtils.tr('force_update_dialog_ready_to_install');
         });
         await Future.delayed(const Duration(seconds: 2));
         if (mounted) setState(() => _state = UpdateDialogState.idle);
@@ -106,7 +107,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
       case DownloadResult.error:
         setState(() {
           _state = UpdateDialogState.error;
-          _downloadError = 'Download failed. Please check your connection and try again.';
+          _downloadError = TranslationUtils.tr('force_update_dialog_download_failed_please_check_your_connection');
         });
         break;
     }
@@ -225,7 +226,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                                  children: [
                                   Icon(Icons.lock_outline_rounded, size: 12.w, color: AppColors.textGrey),
                                   SizedBox(width: 4.w),
-                                  Text('Do not close the app', style: AppTextStyles.bodyText.copyWith(fontSize: 14.sp, fontWeight: FontWeight.w400, color: subtitleColor), textAlign: TextAlign.center),
+                                  Text(TranslationUtils.tr('force_update_dialog_do_not_close_the_app'), style: AppTextStyles.bodyText.copyWith(fontSize: 14.sp, fontWeight: FontWeight.w400, color: subtitleColor), textAlign: TextAlign.center),
                                  ],
                                ),
                                 SizedBox(height: 8.h),
@@ -265,7 +266,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                                           ),
                                           SizedBox(width: 6.w),
                                           Text(
-                                            "What's new",
+                                            TranslationUtils.tr('force_update_dialog_what_s_new'),
                                             style: TextStyle(
                                               fontSize: 11.sp,
                                               fontWeight: FontWeight.w600,
@@ -301,7 +302,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                                     controller.resetForceUpdateDialogFlag();
                                   },
                                   child: Text(
-                                    'Remind me later',
+                                    TranslationUtils.tr('force_update_dialog_remind_me_later'),
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       color: subtitleColor.withValues(alpha: 0.8),
@@ -332,13 +333,13 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
       case UpdateDialogState.downloading:
         return 'Downloading Update';
       case UpdateDialogState.installing:
-        return 'Ready to Install';
+        return TranslationUtils.tr('force_update_dialog_ready_to_install_2');
       case UpdateDialogState.openingStore:
-        return 'Opening App Store';
+        return TranslationUtils.tr('force_update_dialog_opening_app_store');
       case UpdateDialogState.error:
         return 'Download Failed';
       case UpdateDialogState.idle:
-        return '${latestVersion} Update Available';
+        return TranslationUtils.trArgs('force_update_dialog_update_available', {'latest_version': '${latestVersion}'});
     }
   }
 
@@ -347,13 +348,13 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
       case UpdateDialogState.downloading:
         return _downloadedSizeLabel ?? 'Please wait...';
       case UpdateDialogState.installing:
-        return 'Tap "Install" in the system prompt to continue';
+        return TranslationUtils.tr('force_update_dialog_tap_install_in_the_system_prompt');
       case UpdateDialogState.openingStore:
-        return 'Taking you to the app store...';
+        return TranslationUtils.tr('force_update_dialog_taking_you_to_the_app_store');
       case UpdateDialogState.error:
         return _downloadError ?? 'Something went wrong.';
       case UpdateDialogState.idle:
-        return 'Version $latestVersion is ready. Update now for the best experience.';
+        return TranslationUtils.trArgs('force_update_dialog_version_is_ready_update_now_for', {'latest_version': '$latestVersion'});
     }
   }
 
@@ -470,7 +471,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
             ),
             SizedBox(width: 4.w),
             Text(
-              'Do not close the app',
+              TranslationUtils.tr('force_update_dialog_do_not_close_the_app'),
               style: TextStyle(
                 fontSize: 12.sp,
                 color: AppColors.textGrey,
@@ -519,7 +520,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Tap Install when prompted',
+                  TranslationUtils.tr('force_update_dialog_tap_install_when_prompted'),
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w600,
@@ -528,7 +529,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  'Allow "Unknown apps" if asked by your device',
+                  TranslationUtils.tr('force_update_dialog_allow_unknown_apps_if_asked_by'),
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: textColor.withValues(alpha: 0.85),
@@ -557,7 +558,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
         ),
         SizedBox(width: 10.w),
         Text(
-          'Redirecting to app store...',
+          TranslationUtils.tr('force_update_dialog_redirecting_to_app_store'),
           style: TextStyle(
             fontSize: 13.sp,
             color: AppColors.textSecondary,
@@ -606,7 +607,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
             ),
             SizedBox(width: 10.w),
             Text(
-              hasApkUrl ? 'Download & Install' : 'Update Now',
+              hasApkUrl ? TranslationUtils.tr('force_update_dialog_download_install') : TranslationUtils.tr('force_update_dialog_update_now'),
               style: TextStyle(
                 color: AppColors.whiteColor,
                 fontSize: 15.sp,
@@ -646,7 +647,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
               ),
               SizedBox(width: 12.w),
               Text(
-                'Downloading... $percent%',
+                TranslationUtils.trArgs('force_update_dialog_downloading', {'percent': '$percent'}),
                 style: TextStyle(
                   color: AppColors.primary,
                   fontSize: 14.sp,
@@ -665,7 +666,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
               controller.resetForceUpdateDialogFlag();
             },
             child: Text(
-              'Remind me later',
+              TranslationUtils.tr('force_update_dialog_remind_me_later'),
               style: TextStyle(
                 fontSize: 14.sp,
                 color: AppColors.textGrey,
@@ -714,7 +715,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
               ),
               SizedBox(width: 10.w),
               Text(
-                'Download complete!',
+                TranslationUtils.tr('force_update_dialog_download_complete'),
                 style: TextStyle(
                   color: textColor,
                   fontSize: 14.sp,
@@ -726,7 +727,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
         ),
         SizedBox(height: 8.h),
         Text(
-          'System installer should have opened automatically',
+          TranslationUtils.tr('force_update_dialog_system_installer_should_have_opened_automati'),
           style: TextStyle(
             fontSize: 12.sp,
             color: AppColors.textGrey,
@@ -766,7 +767,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
           ),
           SizedBox(width: 12.w),
           Text(
-            'Opening app store...',
+            TranslationUtils.tr('force_update_dialog_opening_app_store_2'),
             style: TextStyle(
               color: _accentColor,
               fontSize: 14.sp,
@@ -803,7 +804,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                 ),
                 SizedBox(width: 10.w),
                 Text(
-                  'Try Again',
+                  TranslationUtils.tr('my_plans_tab_try_again'),
                   style: TextStyle(
                     color: AppColors.onColoredBackground,
                     fontSize: 15.sp,
@@ -821,7 +822,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
             Get.find<AppStatusController>().resetForceUpdateDialogFlag();
           },
           child: Text(
-            'Skip this version',
+            TranslationUtils.tr('force_update_dialog_skip_this_version'),
             style: TextStyle(
               fontSize: 14.sp,
               color: AppColors.textGrey,
