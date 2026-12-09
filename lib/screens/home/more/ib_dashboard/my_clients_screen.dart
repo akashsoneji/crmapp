@@ -105,7 +105,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
 
     await ibController.selectClientForTradeHistory(
       clientId: clientId,
-      clientName: client.name ?? 'Client',
+      clientName: client.name ?? TranslationUtils.tr('ibm_client'),
     );
     if (mounted) setState(() {});
   }
@@ -501,7 +501,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
             }
 
             final stats = controller.ibStats.value;
-            final userFullName = authController.userFullName ?? 'User';
+            final userFullName = authController.userFullName ?? TranslationUtils.tr('my_clients_screen_user');
 
             // Check if we have any data at all (clients, sub-IBs, or stats)
             final hasClients = controller.ibClients.isNotEmpty;
@@ -853,8 +853,8 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
   Widget _buildHierarchyBreadcrumb(String userFullName) {
     final bannerTitle =
         _selectedSubIB == null
-            ? '$userFullName (You)'
-            : (_selectedSubIB!.name ?? 'Sub IB');
+            ? TranslationUtils.trArgs('ib_clients_screen_you', {'user_full_name': userFullName})
+            : (_selectedSubIB!.name ?? TranslationUtils.tr('ib_clients_screen_sub_ib_2'));
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
@@ -1038,11 +1038,11 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
       margin: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 8.h),
       child: Row(
         children: [
-          Expanded(child: _buildTabButton('Client List', 0, Icons.person)),
+          Expanded(child: _buildTabButton(TranslationUtils.tr('my_clients_screen_client_list'), 0, Icons.person)),
           SizedBox(width: 8.w),
-          Expanded(child: _buildTabButton('IB List', 1, Icons.star)),
+          Expanded(child: _buildTabButton(TranslationUtils.tr('my_clients_screen_ib_list'), 1, Icons.star)),
           SizedBox(width: 8.w),
-          Expanded(child: _buildTabButton('Trade History', 2, Icons.list)),
+          Expanded(child: _buildTabButton(TranslationUtils.tr('trade_history'), 2, Icons.list)),
         ],
       ),
     );
@@ -1126,17 +1126,19 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
       case 0:
         hintText =
             _selectedSubIB == null
-                ? 'Search clients by name or email...'
-                : 'Search clients under ${_selectedSubIB!.name ?? "Sub IB"}...';
+                ? TranslationUtils.tr('my_clients_screen_search_clients_hint')
+                : TranslationUtils.trArgs('my_clients_screen_search_clients_under_hint', {
+                    'name': _selectedSubIB!.name ?? TranslationUtils.tr('ib_clients_screen_sub_ib_2'),
+                  });
         break;
       case 1:
         hintText =
             _selectedSubIB == null
-                ? 'Search Sub IBs by name or email...'
-                : 'Search nested Sub IBs...';
+                ? TranslationUtils.tr('my_clients_screen_search_sub_ibs_hint')
+                : TranslationUtils.tr('my_clients_screen_search_nested_sub_ibs_hint');
         break;
       default:
-        hintText = 'Search trade history...';
+        hintText = TranslationUtils.tr('my_clients_screen_search_trade_history_hint');
     }
 
     return Padding(
@@ -2068,7 +2070,7 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
      GestureDetector(
         onTap: () {
           _clientSearchController.clear();
-          controller.selectClient(client.id ?? 0, client.name ?? 'Client');
+          controller.selectClient(client.id ?? 0, client.name ?? TranslationUtils.tr('ibm_client'));
           setState(() {});
         },
         child: Container(
@@ -2131,11 +2133,11 @@ class _MyClientsScreenState extends State<MyClientsScreen> {
                     SizedBox(height: 4.h),
                     Row(
                       children: [
-                        _buildClientBadge('AC: ${client.accountNumber ?? 'N/A'}', AppColors.blue),
+                        _buildClientBadge(TranslationUtils.trArgs('my_clients_screen_ac_badge', {'account': client.accountNumber ?? 'N/A'}), AppColors.blue),
                         SizedBox(width: 6.w),
-                        _buildClientBadge('Lots: ${client.lots?.toStringAsFixed(1) ?? '0.0'}', AppColors.primary),
+                        _buildClientBadge(TranslationUtils.trArgs('ibm_trade_lots_value', {'lots': client.lots?.toStringAsFixed(1) ?? '0.0'}), AppColors.primary),
                         SizedBox(width: 6.w),
-                        _buildClientBadge('Rebate: \$${client.rebate?.toStringAsFixed(2) ?? '0.00'}', AppColors.green),
+                        _buildClientBadge(TranslationUtils.trArgs('my_clients_screen_rebate_badge', {'amount': client.rebate?.toStringAsFixed(2) ?? '0.00'}), AppColors.green),
                       ],
                     ),
                   ],

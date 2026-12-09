@@ -788,7 +788,7 @@ class MoreController extends GetxController {
         );
         update();
       } else {
-        errorMessage.value = response.message ?? 'Failed to load data';
+        errorMessage.value = response.message ?? TranslationUtils.tr('ibm_failed_to_load_data');
         print(
           'API Error loadMoreScreenData : ${response.message} - ${response.data}',
         );

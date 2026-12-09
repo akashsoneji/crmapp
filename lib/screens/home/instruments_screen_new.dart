@@ -360,7 +360,7 @@ class _InstrumentsScreenNewState extends State<InstrumentsScreenNew>
             final isSelected = filter == _controller.currentFilter.value;
             // Show favorites count for Favorites filter
             final displayText = filter == 'Favorites'
-                ? 'Favorites (${_controller.favoritesCount})'
+                ? TranslationUtils.trArgs('instruments_screen_new_favorites_count', {'count': '${_controller.favoritesCount}'})
                 : filter;
             return Padding(
               padding: EdgeInsets.only(right: 8.w),
@@ -661,7 +661,7 @@ class _InstrumentsScreenNewState extends State<InstrumentsScreenNew>
                                   padding: EdgeInsets.all(2.sp),
                                   child: _getSortIcon(option),
                                 ),
-                                Text(option, style: AppTextStyles.input),
+                                Text(_sortOptionLabel(option), style: AppTextStyles.input),
                               ],
                             ),
                             trailing: option == _controller.currentSort.value
@@ -685,6 +685,19 @@ class _InstrumentsScreenNewState extends State<InstrumentsScreenNew>
         );
       },
     );
+  }
+
+  String _sortOptionLabel(String option) {
+    switch (option) {
+      case 'Default':
+        return TranslationUtils.tr('ibm_default');
+      case 'Symbol A-Z':
+        return TranslationUtils.tr('instruments_screen_new_symbol_a_z');
+      case 'Symbol Z-A':
+        return TranslationUtils.tr('instruments_screen_new_symbol_z_a');
+      default:
+        return option;
+    }
   }
 
   Widget _getSortIcon(String option) {

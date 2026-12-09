@@ -76,9 +76,14 @@ class ChartTradeTileNew extends StatelessWidget {
     final innerCorner =
         isSell ? AlignmentDirectional.topEnd : AlignmentDirectional.topStart;
 
+    final sideLabel =
+        isSell
+            ? TranslationUtils.tr('home_sell')
+            : TranslationUtils.tr('home_buy');
+
     return Semantics(
       button: true,
-      label: '${isSell ? 'SELL' : 'BUY'} $price',
+      label: '$sideLabel $price',
       excludeSemantics: true,
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 100),
@@ -125,7 +130,7 @@ class ChartTradeTileNew extends StatelessWidget {
                   isSell ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               children: [
                 Text(
-                  isSell ? 'SELL' : 'BUY',
+                  sideLabel,
                   style: AppTextStyles.label.copyWith(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
@@ -257,14 +262,14 @@ class ChartQuantityButtonNew extends StatelessWidget {
 /// Three compact buttons next to the quantity pill: pending order (SL/TP),
 /// price alerts and fullscreen chart. Each shows an icon over a short label.
 class ChartTradeActionsNew extends StatelessWidget {
-  final String pendingLabel;
+  final String? pendingLabel;
   final VoidCallback onPendingTap;
   final VoidCallback onAlertsTap;
   final VoidCallback onFullscreenTap;
 
   const ChartTradeActionsNew({
     super.key,
-    this.pendingLabel = 'Pending',
+    this.pendingLabel,
     required this.onPendingTap,
     required this.onAlertsTap,
     required this.onFullscreenTap,
@@ -276,8 +281,12 @@ class ChartTradeActionsNew extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _ActionButton(
-          label: pendingLabel,
-          semanticsLabel: 'Pending order, stop loss and take profit',
+          label:
+              pendingLabel ??
+              TranslationUtils.tr('transaction_history_pending'),
+          semanticsLabel: TranslationUtils.tr(
+            'chart_trade_panel_new_pending_order_semantics',
+          ),
           icon: Icons.schedule_rounded,
           onTap: onPendingTap,
           isPrimary: true,
@@ -285,7 +294,7 @@ class ChartTradeActionsNew extends StatelessWidget {
         SizedBox(width: 6.w),
         _ActionButton(
           label: TranslationUtils.tr('chart_trade_panel_new_alerts'),
-          semanticsLabel: 'Price alerts',
+          semanticsLabel: TranslationUtils.tr('chart_trade_panel_new_price_alerts'),
           icon: Icons.notifications_rounded,
           onTap: onAlertsTap,
           showDot: true,
@@ -293,7 +302,7 @@ class ChartTradeActionsNew extends StatelessWidget {
         SizedBox(width: 6.w),
         _ActionButton(
           label: TranslationUtils.tr('chart_trade_panel_new_expand'),
-          semanticsLabel: 'Full screen chart',
+          semanticsLabel: TranslationUtils.tr('chart_screen_full_screen_chart'),
           icon: Icons.fullscreen_rounded,
           onTap: onFullscreenTap,
         ),

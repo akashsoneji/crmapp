@@ -4,6 +4,7 @@ import 'package:crm_app/constants/api_const.dart';
 import 'package:crm_app/models/google_otp_models.dart';
 import 'package:crm_app/models/login_response_model.dart';
 import 'package:crm_app/services/api_service.dart';
+import 'package:crm_app/services/language_service.dart';
 import 'dart:developer' as dev;
 
 abstract class AuthService extends GetxService {
@@ -88,7 +89,7 @@ class AuthServiceImpl extends AuthService {
       final connectivityResult = await Connectivity().checkConnectivity();
       if (connectivityResult.contains(ConnectivityResult.none)) {
         return ApiResponse.error(
-          'No internet connection. Please check your network and try again.',
+          TranslationUtils.tr('auth_service_no_internet_connection'),
         );
       }
 
@@ -116,7 +117,7 @@ class AuthServiceImpl extends AuthService {
         final errorMessage =
             response.message?.isNotEmpty == true
                 ? response.message!
-                : 'Login failed. Please check your credentials and try again.';
+                : TranslationUtils.tr('auth_service_login_failed_check_credentials');
         print(
           '⚠️ AuthService: Login failed - Returning error message: $errorMessage',
         );
@@ -133,7 +134,7 @@ class AuthServiceImpl extends AuthService {
             final errorMessage =
                 loginResponse.message.isNotEmpty
                     ? loginResponse.message
-                    : 'Login failed. Please check your credentials and try again.';
+                    : TranslationUtils.tr('auth_service_login_failed_check_credentials');
             print(
               '⚠️ AuthService: LoginResponse status is false, message: $errorMessage',
             );
@@ -159,7 +160,7 @@ class AuthServiceImpl extends AuthService {
             return ApiResponse.error(
               loginResponse.message.isNotEmpty
                   ? loginResponse.message
-                  : 'Login failed. Please check your credentials and try again.',
+                  : TranslationUtils.tr('auth_service_login_failed_check_credentials'),
             );
           }
 
@@ -171,7 +172,7 @@ class AuthServiceImpl extends AuthService {
         } catch (e, t) {
           print("❌ AuthService login parsing error: ${e.toString()}");
           print("❌ AuthService login parsing stacktrace: ${t.toString()}");
-          return ApiResponse.error('Failed to parse login response: $e');
+          return ApiResponse.error(TranslationUtils.trArgs('auth_service_failed_to_parse_login_response', {'error': '$e'}));
         }
       } else {
         // If data is null or not a map, but response.success is true,
@@ -179,7 +180,7 @@ class AuthServiceImpl extends AuthService {
         final errorMessage =
             response.message?.isNotEmpty == true
                 ? response.message!
-                : 'Login failed - invalid response format';
+                : TranslationUtils.tr('auth_service_login_failed_invalid_response_format');
         print(
           '⚠️ AuthService: Data is not a valid Map, returning error: $errorMessage',
         );
@@ -188,7 +189,7 @@ class AuthServiceImpl extends AuthService {
     } catch (e, t) {
       print("AuthService login network error: ${e.toString()}");
       print("AuthService login network stacktrace: ${t.toString()}");
-      return ApiResponse.error('Network error during login: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error_during_login', {'error': '$e'}));
     }
   }
 
@@ -209,12 +210,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'Failed to send OTP',
+          response.data?['message'] ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp'),
         );
       }
     } catch (e) {
       print("AuthService sendOTP error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -241,12 +242,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'OTP verification failed',
+          response.data?['message'] ?? TranslationUtils.tr('auth_service_otp_verification_failed'),
         );
       }
     } catch (e) {
       print("AuthService verifyOTP error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -269,12 +270,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'Password reset failed',
+          response.data?['message'] ?? TranslationUtils.tr('auth_service_password_reset_failed'),
         );
       }
     } catch (e) {
       print("AuthService resetPassword error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -295,12 +296,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.message ?? response.data?['message'] ?? 'Failed to send OTP',
+          response.message ?? response.data?['message'] ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp'),
         );
       }
     } catch (e) {
       print("AuthService requestPasswordResetOTP error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -323,12 +324,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.error(
           response.message ??
               response.data?['message'] ??
-              'OTP verification failed',
+              TranslationUtils.tr('auth_service_otp_verification_failed'),
         );
       }
     } catch (e) {
       print("AuthService verifyPasswordResetOTP error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -358,12 +359,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.error(
           response.message ??
               response.data?['message'] ??
-              'Password reset failed',
+              TranslationUtils.tr('auth_service_password_reset_failed'),
         );
       }
     } catch (e) {
       print("AuthService resetPasswordWithOTP error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -388,12 +389,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'Change password failed',
+          response.data?['message'] ?? TranslationUtils.tr('auth_service_change_password_failed'),
         );
       }
     } catch (e) {
       print("AuthService changePassword error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -418,12 +419,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'Reset investor password failed',
+          response.data?['message'] ?? TranslationUtils.tr('auth_service_reset_investor_password_failed'),
         );
       }
     } catch (e) {
       print("AuthService resetInvestorPassword error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -445,12 +446,12 @@ class AuthServiceImpl extends AuthService {
         return ApiResponse.success(response.data);
       } else {
         return ApiResponse.error(
-          response.data?['message'] ?? 'Change leverage failed',
+          response.data?['message'] ?? TranslationUtils.tr('auth_service_change_leverage_failed'),
         );
       }
     } catch (e) {
       print("AuthService changeLeverage error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -478,7 +479,7 @@ class AuthServiceImpl extends AuthService {
       } else {
         // Handle validation errors
         final errorData = response.data;
-        String errorMessage = response.message ?? 'Change password failed';
+        String errorMessage = response.message ?? TranslationUtils.tr('auth_service_change_password_failed');
 
         if (errorData is Map<String, dynamic> &&
             errorData.containsKey('errors')) {
@@ -498,7 +499,7 @@ class AuthServiceImpl extends AuthService {
       }
     } catch (e) {
       print("AuthService changeUserPassword error: ${e.toString()}");
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error', {'error': '$e'}));
     }
   }
 
@@ -556,7 +557,7 @@ class AuthServiceImpl extends AuthService {
       final connectivityResult = await Connectivity().checkConnectivity();
       if (connectivityResult.contains(ConnectivityResult.none)) {
         return ApiResponse.error(
-          'No internet connection. Please check your network and try again.',
+          TranslationUtils.tr('auth_service_no_internet_connection'),
         );
       }
 
@@ -567,7 +568,7 @@ class AuthServiceImpl extends AuthService {
 
       // If response failed, check for validation errors in data
       if (!response.success) {
-        String errorMessage = response.message ?? 'Registration failed';
+        String errorMessage = response.message ?? TranslationUtils.tr('auth_service_registration_failed');
 
         // Check if there are validation errors in response.data
         if (response.data != null) {
@@ -585,13 +586,13 @@ class AuthServiceImpl extends AuthService {
       } else {
         // If data is null or not a map, return error message from API
         final errorMessage =
-            response.message ?? 'Registration failed - invalid response';
+            response.message ?? TranslationUtils.tr('auth_service_registration_failed_invalid_response');
         return ApiResponse.error(errorMessage);
       }
     } catch (e, t) {
       print("AuthService register network error: ${e.toString()}");
       print("AuthService register network stacktrace: ${t.toString()}");
-      return ApiResponse.error('Network error during registration: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error_during_registration', {'error': '$e'}));
     }
   }
 
@@ -605,7 +606,7 @@ class AuthServiceImpl extends AuthService {
       final connectivityResult = await Connectivity().checkConnectivity();
       if (connectivityResult.contains(ConnectivityResult.none)) {
         return ApiResponse.error(
-          'No internet connection. Please check your network and try again.',
+          TranslationUtils.tr('auth_service_no_internet_connection'),
         );
       }
 
@@ -616,7 +617,7 @@ class AuthServiceImpl extends AuthService {
 
       // If response failed, check for validation errors in data
       if (!response.success) {
-        String errorMessage = response.message ?? 'Registration failed';
+        String errorMessage = response.message ?? TranslationUtils.tr('auth_service_registration_failed');
 
         // Check if there are validation errors in response.data
         if (response.data != null) {
@@ -654,7 +655,7 @@ class AuthServiceImpl extends AuthService {
           dev.log(
             "AuthService registerWithOTPVerification parsing stacktrace: ${t.toString()}",
           );
-          return ApiResponse.error('Failed to parse registration response: $e');
+          return ApiResponse.error(TranslationUtils.trArgs('auth_service_failed_to_parse_registration_response', {'error': '$e'}));
         }
       } else {
         // If data is null or not a map, return error message from API
@@ -662,7 +663,7 @@ class AuthServiceImpl extends AuthService {
           "AuthService registerWithOTPVerification failed: ${response.message}",
         );
         final errorMessage =
-            response.message ?? 'Registration failed - invalid response';
+            response.message ?? TranslationUtils.tr('auth_service_registration_failed_invalid_response');
         return ApiResponse.error(errorMessage);
       }
     } catch (e, t) {
@@ -672,7 +673,7 @@ class AuthServiceImpl extends AuthService {
       dev.log(
         "AuthService registerWithOTPVerification network stacktrace: ${t.toString()}",
       );
-      return ApiResponse.error('Network error during registration: $e');
+      return ApiResponse.error(TranslationUtils.trArgs('auth_service_network_error_during_registration', {'error': '$e'}));
     }
   }
 }

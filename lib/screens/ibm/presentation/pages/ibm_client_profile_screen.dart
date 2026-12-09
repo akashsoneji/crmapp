@@ -1158,7 +1158,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
               final grp =
                   accMap['group']?.toString() ??
                   accMap['plan_group']?.toString() ??
-                  'Standard';
+                  TranslationUtils.tr('withdrawal_standard');
               final bal = _parseDouble(accMap['balance']).toStringAsFixed(2);
               final eq = _parseDouble(accMap['equity']).toStringAsFixed(2);
               final lts = _parseDouble(accMap['lots']).toStringAsFixed(2);
@@ -1255,8 +1255,18 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
                       final title =
                           hMap['title']?.toString() ??
                           (hMap['type'] == 'deposit'
-                              ? 'Deposit +\$${_parseDouble(hMap['amount']).toStringAsFixed(2)}'
-                              : (hMap['type']?.toString() ?? 'Event'));
+                              ? TranslationUtils.trArgs(
+                                'ibm_client_profile_screen_deposit_amount',
+                                {
+                                  'amount': _parseDouble(
+                                    hMap['amount'],
+                                  ).toStringAsFixed(2),
+                                },
+                              )
+                              : (hMap['type']?.toString() ??
+                                  TranslationUtils.tr(
+                                    'ibm_client_profile_screen_event',
+                                  )));
                       final date =
                           hMap['at']?.toString() ??
                           hMap['date']?.toString() ??
@@ -1454,6 +1464,11 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
   // TAB 2: TRADES
   // ==========================
   String _tradeSideFilter = 'All';
+  static const Map<String, String> _sideKeys = {
+    'All': 'ibm_filter_all',
+    'Buy': 'ibm_filter_buy',
+    'Sell': 'ibm_filter_sell',
+  };
   String _tradeSymbolQuery = '';
 
   Widget _buildTradesTab() {
@@ -1488,7 +1503,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
                     return Padding(
                       padding: EdgeInsetsDirectional.only(end: 8.w),
                       child: ChoiceChip(
-                        label: Text(side),
+                        label: Text(TranslationUtils.tr(_sideKeys[side]!)),
                         selected: isSel,
                         onSelected:
                             (_) => setState(() => _tradeSideFilter = side),
@@ -1512,7 +1527,7 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
                 return Padding(
                   padding: EdgeInsetsDirectional.only(end: 8.w),
                   child: ChoiceChip(
-                    label: Text(side),
+                    label: Text(TranslationUtils.tr(_sideKeys[side]!)),
                     selected: isSel,
                     onSelected: (_) => setState(() => _tradeSideFilter = side),
                     selectedColor: AppColors.primary,
@@ -1820,7 +1835,10 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
   Widget _buildNetworkNodeCard(dynamic person, {required int level}) {
     final p = person is Map ? person : {};
     final name =
-        (p['name'] ?? p['partner_name'] ?? p['username'] ?? 'Unknown')
+        (p['name'] ??
+                p['partner_name'] ??
+                p['username'] ??
+                TranslationUtils.tr('ib_status_unknown'))
             .toString();
     final email = (p['email'] ?? '').toString();
     final account =
@@ -2280,7 +2298,9 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
             ...rows.map((row) {
               final r = row is Map ? row : {};
               final pair =
-                  r['symbol']?.toString() ?? r['pair']?.toString() ?? 'Pair';
+                  r['symbol']?.toString() ??
+                  r['pair']?.toString() ??
+                  TranslationUtils.tr('ibm_client_profile_screen_pair');
               final trades = r['trades'] ?? 0;
               final lots = _parseDouble(r['lots']).toStringAsFixed(2);
               final ownClients = _parseDouble(
@@ -2461,7 +2481,10 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
         );
       }
 
-      final planName = plan['plan_name'] ?? plan['name'] ?? 'Unknown Plan';
+      final planName =
+          plan['plan_name'] ??
+          plan['name'] ??
+          TranslationUtils.tr('ibm_client_profile_screen_unknown_plan');
 
       return RefreshIndicator(
         onRefresh: () async => _fetchDataForTab(4),
@@ -2530,7 +2553,8 @@ class _IbmClientProfileScreenState extends State<IbmClientProfileScreen>
             SizedBox(height: 16.h),
 
             ...groups.whereType<Map>().map((group) {
-              final groupName = group['name'] ?? 'Standard';
+              final groupName =
+                  group['name'] ?? TranslationUtils.tr('withdrawal_standard');
               final rates =
                   group['rates'] is List ? group['rates'] as List : [];
               return Container(

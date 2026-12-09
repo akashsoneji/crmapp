@@ -911,8 +911,8 @@ class _PerformanceChart extends StatelessWidget {
   }
 
   String _monthName(int month) {
-    const months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return months[month.clamp(1, 12)];
+    const months = ['', 'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    return TranslationUtils.tr('month_short_${months[month.clamp(1, 12)]}');
   }
 }
 

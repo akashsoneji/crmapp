@@ -157,13 +157,16 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
     final symbol = _getSymbolDisplay();
     // Map common symbols to descriptions
     final descriptions = {
-      'EURUSD': 'Euro vs US Dollar',
-      'GBPUSD': 'British Pound vs US Dollar',
-      'USDJPY': 'US Dollar vs Japanese Yen',
-      'XAUUSD': 'Gold vs US Dollar',
-      'ES35': 'ES35 Index',
+      'EURUSD': TranslationUtils.tr('order_confirmation_screen_eurusd_desc'),
+      'GBPUSD': TranslationUtils.tr('order_confirmation_screen_gbpusd_desc'),
+      'USDJPY': TranslationUtils.tr('order_confirmation_screen_usdjpy_desc'),
+      'XAUUSD': TranslationUtils.tr('order_confirmation_screen_xauusd_desc'),
+      'ES35': TranslationUtils.tr('order_confirmation_screen_es35_desc'),
     };
-    return descriptions[symbol] ?? '$symbol Pair';
+    return descriptions[symbol] ??
+        TranslationUtils.trArgs('order_confirmation_screen_symbol_pair', {
+          'symbol': symbol,
+        });
   }
 
   @override
@@ -198,7 +201,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
     // Handle both double and string types
     final priceDisplay =
         widget.isPlacing
-            ? 'Placing...' // Show loading state
+            ? TranslationUtils.tr('order_confirmation_screen_placing') // Show loading state
             : (() {
               // ALWAYS extract fresh from orderData first (most reliable source)
               final orderDataPrice =

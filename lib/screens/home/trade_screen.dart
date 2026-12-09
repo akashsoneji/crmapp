@@ -661,9 +661,21 @@ class _TradeScreenState extends State<TradeScreen> {
       ),
       child: Row(
         children: [
-          _buildTabItem(tradingController, 0, 'Market'),
-          _buildTabItem(tradingController, 1, 'Pending'),
-          _buildTabItem(tradingController, 2, 'History'),
+          _buildTabItem(
+            tradingController,
+            0,
+            TranslationUtils.tr('trade_screen_market'),
+          ),
+          _buildTabItem(
+            tradingController,
+            1,
+            TranslationUtils.tr('transaction_history_pending'),
+          ),
+          _buildTabItem(
+            tradingController,
+            2,
+            TranslationUtils.tr('general_history'),
+          ),
         ],
       ),
     );
@@ -1926,13 +1938,20 @@ class _TradeScreenState extends State<TradeScreen> {
                     itemCount: ['All', 'Buy', 'Sell'].length,
                     itemBuilder: (context, index) {
                       final direction = ['All', 'Buy', 'Sell'][index];
+                      final directionLabel = TranslationUtils.tr(
+                        const {
+                          'All': 'common_all',
+                          'Buy': 'general_buy',
+                          'Sell': 'general_sell',
+                        }[direction]!,
+                      );
                       return Obx(() {
                         final currentDirection =
                             tradingController.getCurrentDirectionFilter();
                         final isSelected = currentDirection == direction;
                         if (FlavorConfig.usesNewHomeDesign) {
                           return PositionsSelectOption(
-                            label: direction,
+                            label: directionLabel,
                             selected: isSelected,
                             onTap: () {
                               final tab = tradingController.selectedTab;
@@ -1958,7 +1977,7 @@ class _TradeScreenState extends State<TradeScreen> {
                                   ? VisualDensity.compact
                                   : null,
                           title: Text(
-                            direction,
+                            directionLabel,
                             style: AppTextStyles.label.copyWith(
                               fontSize:
                                   FlavorConfig.usesNewHomeDesign
@@ -2134,7 +2153,7 @@ class _TradeScreenState extends State<TradeScreen> {
                       children: [
                         Expanded(
                           child: _buildQuickFilterButton(
-                            'Today',
+                            TranslationUtils.tr('time_today'),
                             selectedFilter == 'today',
                             () {
                               setState(() {
@@ -2160,7 +2179,7 @@ class _TradeScreenState extends State<TradeScreen> {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: _buildQuickFilterButton(
-                            'Last Week',
+                            TranslationUtils.tr('trade_screen_last_week'),
                             selectedFilter == 'thisWeek',
                             () {
                               setState(() {
@@ -2183,7 +2202,7 @@ class _TradeScreenState extends State<TradeScreen> {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: _buildQuickFilterButton(
-                            'Last Month',
+                            TranslationUtils.tr('trade_screen_last_month'),
                             selectedFilter == 'thisMonth',
                             () {
                               setState(() {
@@ -2207,7 +2226,7 @@ class _TradeScreenState extends State<TradeScreen> {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: _buildQuickFilterButton(
-                            'Custom',
+                            TranslationUtils.tr('transaction_history_period_custom'),
                             selectedFilter == 'custom',
                             () {
                               if (selectedFilter != 'custom') {
@@ -3106,7 +3125,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               _buildCloseOption(
                                 tradingController,
                                 'all_currently_open',
-                                'All currently open',
+                                TranslationUtils.tr('trade_screen_all_currently_open'),
                                 () => tradingController.getTotalProfitLoss(),
                                 selectedOption == 'all_currently_open',
                                 (value) =>
@@ -3115,7 +3134,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               _buildCloseOption(
                                 tradingController,
                                 'all_profitable',
-                                'All profitable',
+                                TranslationUtils.tr('trade_screen_all_profitable'),
                                 () =>
                                     tradingController
                                         .getTotalProfitableProfitLoss(),
@@ -3126,7 +3145,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               _buildCloseOption(
                                 tradingController,
                                 'all_losing',
-                                'All losing',
+                                TranslationUtils.tr('trade_screen_all_losing'),
                                 () =>
                                     tradingController
                                         .getTotalLosingProfitLoss(),
@@ -3137,7 +3156,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               _buildCloseOption(
                                 tradingController,
                                 'all_long',
-                                'All Long',
+                                TranslationUtils.tr('trade_screen_all_long'),
                                 () =>
                                     tradingController.getTotalLongProfitLoss(),
                                 selectedOption == 'all_long',
@@ -3147,7 +3166,7 @@ class _TradeScreenState extends State<TradeScreen> {
                               _buildCloseOption(
                                 tradingController,
                                 'all_short',
-                                'All Short',
+                                TranslationUtils.tr('trade_screen_all_short'),
                                 () =>
                                     tradingController.getTotalShortProfitLoss(),
                                 selectedOption == 'all_short',
@@ -3218,13 +3237,22 @@ class _TradeScreenState extends State<TradeScreen> {
                                 if (isPendingTab) {
                                   final count =
                                       tradingController.pendingPositions.length;
-                                  buttonText =
-                                      'Confirm ($count order${count != 1 ? 's' : ''})';
+                                  buttonText = TranslationUtils.trArgs(
+                                    count != 1
+                                        ? 'trade_screen_confirm_orders'
+                                        : 'trade_screen_confirm_order',
+                                    {'count': '$count'},
+                                  );
                                 } else {
-                                  buttonText =
-                                      isPositive
-                                          ? 'Confirm (+\$${PrecisionHelper.formatPnL(pnl)})'
-                                          : 'Confirm (\$${PrecisionHelper.formatPnL(pnl)})';
+                                  buttonText = TranslationUtils.trArgs(
+                                    'trade_screen_confirm_pnl',
+                                    {
+                                      'pnl':
+                                          isPositive
+                                              ? '+\$${PrecisionHelper.formatPnL(pnl)}'
+                                              : '\$${PrecisionHelper.formatPnL(pnl)}',
+                                    },
+                                  );
                                 }
 
                                 return ElevatedButton(
@@ -4302,7 +4330,7 @@ class _TradeScreenState extends State<TradeScreen> {
               buildMT5DoubleRow(
                 label1: languageService.tr('trade_label_open'),
                 value1: formattedOpenTime,
-                label2: 'Close',
+                label2: languageService.tr('general_close'),
                 value2: formattedCloseTime,
               ),
 
@@ -4316,7 +4344,7 @@ class _TradeScreenState extends State<TradeScreen> {
               buildMT5DoubleRow(
                 label1: languageService.tr('trade_label_id'),
                 value1: "#${position.orderId}",
-                label2: 'Duration',
+                label2: languageService.tr('trade_screen_duration'),
                 value2: durationValue,
               ),
             ],

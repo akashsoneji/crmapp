@@ -18,6 +18,7 @@ import 'package:crm_app/screens/home/more/finance/withdrawal_screen.dart';
 import 'package:crm_app/screens/finance_v2/finance_flow_switch.dart';
 
 import 'package:crm_app/services/api_service.dart';
+import 'package:crm_app/services/language_service.dart';
 import 'package:crm_app/services/account_cache_service.dart';
 import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:crm_app/services/websocket_endpoint_helper.dart';
@@ -723,7 +724,7 @@ class DashboardController extends GetxController {
         // Return the account data including account number
         return response.data;
       } else {
-        final errorMsg = response.message ?? 'Failed to create MT5 account';
+        final errorMsg = response.message ?? TranslationUtils.tr('dashboard_controller_create_mt5_account_failed');
         errorMessage.value = errorMsg;
         print('DashboardController: Failed to create MT5 account: $errorMsg');
         // A rejected bonus code is shown under its field instead of a toast;

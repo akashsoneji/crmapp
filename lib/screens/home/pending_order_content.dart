@@ -778,12 +778,12 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
     if (orderType == 'Sell Limit' || orderType == 'Buy Stop') {
       // These orders should be ABOVE current price
       if (roundedLimitPrice <= roundedCurrentPrice) {
-        return TranslationUtils.trArgs('pending_order_content_price_should_be_above', {'order_type': '$orderType', 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
+        return TranslationUtils.trArgs('pending_order_content_price_should_be_above', {'order_type': _orderTypeLabel(orderType), 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     } else if (orderType == 'Buy Limit' || orderType == 'Sell Stop') {
       // These orders should be BELOW current price
       if (roundedLimitPrice >= roundedCurrentPrice) {
-        return TranslationUtils.trArgs('pending_order_content_price_should_be_below', {'order_type': '$orderType', 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
+        return TranslationUtils.trArgs('pending_order_content_price_should_be_below', {'order_type': _orderTypeLabel(orderType), 'current_price': '${PrecisionHelper.formatPrice(currentPrice, decimals: currentDigits)}'});
       }
     } else if (orderType == 'Buy Stop Limit') {
       // Trigger Price should be ABOVE current price
@@ -931,7 +931,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                     final label =
                         (orderType == OrderType.buyStop ||
                                 orderType == OrderType.sellStop)
-                            ? 'Trigger Price'
+                            ? TranslationUtils.tr('pending_order_content_trigger_price')
                             : 'Price';
                     return Column(
                       children: [
@@ -1447,7 +1447,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
         children: [
           // Take Profit with Switch
           _buildSwitchTile(
-            'Take Profit',
+            TranslationUtils.tr('trade_take_profit'),
             widget.takeProfitEnabled,
             onChanged: (value) {
               widget.takeProfitEnabled.value = value;
@@ -1481,7 +1481,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
                             return _buildPnLDisplay(
-                              'Potential Profit at TP',
+                              TranslationUtils.tr('pending_order_content_potential_profit_at_tp'),
                               _lastTPPnL,
                               isProfit: true,
                             );
@@ -1491,7 +1491,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                             _lastTPPnL = snapshot.data;
                           }
                           return _buildPnLDisplay(
-                            'Potential Profit at TP',
+                            TranslationUtils.tr('pending_order_content_potential_profit_at_tp'),
                             snapshot.data ?? _lastTPPnL,
                             isProfit: true,
                           );
@@ -1508,7 +1508,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
 
           // Stop Loss with Switch
           _buildSwitchTile(
-            'Stop Loss',
+            TranslationUtils.tr('trade_stop_loss'),
             widget.stopLossEnabled,
             onChanged: (value) {
               widget.stopLossEnabled.value = value;
@@ -1542,7 +1542,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
                             return _buildPnLDisplay(
-                              'Potential Loss at SL',
+                              TranslationUtils.tr('pending_order_content_potential_loss_at_sl'),
                               _lastSLPnL,
                               isProfit: false,
                             );
@@ -1552,7 +1552,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                             _lastSLPnL = snapshot.data;
                           }
                           return _buildPnLDisplay(
-                            'Potential Loss at SL',
+                            TranslationUtils.tr('pending_order_content_potential_loss_at_sl'),
                             snapshot.data ?? _lastSLPnL,
                             isProfit: false,
                           );
@@ -1834,7 +1834,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               valueListenable: widget.selectedOrderType,
               builder: (context, orderType, child) {
                 return Text(
-                  orderType,
+                  _orderTypeLabel(orderType),
                   style: AppTextStyles.label.copyWith(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w500,
@@ -1938,7 +1938,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
                                 padding: EdgeInsets.symmetric(vertical: 8.h),
                                 child: Center(
                                   child: Text(
-                                    option,
+                                    _orderTypeLabel(option),
                                     style: TextStyle(
                                       fontSize: 16.sp,
                                       fontWeight: FontWeight.w500,
@@ -1966,6 +1966,38 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
 
   // ── Handlers shared by the old and the new layout ─────────────────────
   // Moved out of inline closures unchanged so both layouts run the same code.
+
+  String _orderTypeLabel(String orderType) {
+    switch (orderType) {
+      case 'Buy Limit':
+        return TranslationUtils.tr('general_buy_limit');
+      case 'Sell Limit':
+        return TranslationUtils.tr('general_sell_limit');
+      case 'Buy Stop':
+        return TranslationUtils.tr('general_buy_stop');
+      case 'Sell Stop':
+        return TranslationUtils.tr('general_sell_stop');
+      case 'Buy Stop Limit':
+        return TranslationUtils.tr('general_buy_stop_limit');
+      case 'Sell Stop Limit':
+        return TranslationUtils.tr('general_sell_stop_limit');
+      default:
+        return orderType;
+    }
+  }
+
+  String _orderKindLabel(String kind) {
+    switch (kind) {
+      case 'Limit':
+        return TranslationUtils.tr('pending_order_content_limit');
+      case 'Stop':
+        return TranslationUtils.tr('pending_order_content_kind_stop');
+      case 'Stop Limit':
+        return TranslationUtils.tr('pending_order_content_kind_stop_limit');
+      default:
+        return kind;
+    }
+  }
 
   void _selectOrderType(String option) {
     // Update parent's ValueNotifier
@@ -2156,7 +2188,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
             // Use cached value during recalculation to prevent text disappearing
             if (snapshot.connectionState == ConnectionState.waiting) {
               return _buildPnLDisplay(
-                'Potential Profit at TP',
+                TranslationUtils.tr('pending_order_content_potential_profit_at_tp'),
                 _lastTPPnL,
                 isProfit: true,
               );
@@ -2166,7 +2198,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               _lastTPPnL = snapshot.data;
             }
             return _buildPnLDisplay(
-              'Potential Profit at TP',
+              TranslationUtils.tr('pending_order_content_potential_profit_at_tp'),
               snapshot.data ?? _lastTPPnL,
               isProfit: true,
             );
@@ -2187,7 +2219,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
             // Use cached value during recalculation to prevent text disappearing
             if (snapshot.connectionState == ConnectionState.waiting) {
               return _buildPnLDisplay(
-                'Potential Loss at SL',
+                TranslationUtils.tr('pending_order_content_potential_loss_at_sl'),
                 _lastSLPnL,
                 isProfit: false,
               );
@@ -2197,7 +2229,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               _lastSLPnL = snapshot.data;
             }
             return _buildPnLDisplay(
-              'Potential Loss at SL',
+              TranslationUtils.tr('pending_order_content_potential_loss_at_sl'),
               snapshot.data ?? _lastSLPnL,
               isProfit: false,
             );
@@ -2284,7 +2316,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
               options: const ['SELL', 'BUY'],
               selectedIndex: isSell ? 0 : 1,
               height: 40.h,
-              semanticsPrefix: 'Side ',
+              semanticsPrefix: '${TranslationUtils.tr('copy_trading_side')} ',
               thumbColor:
                   isSell ? AppColors.chartSellAccent : AppColors.chartBuyAccent,
               selectedTextColor: AppColors.onColoredBackground,
@@ -2293,10 +2325,10 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
             ),
             SizedBox(height: 8.h),
             PendingSegmentedNew(
-              options: _orderKindOptions,
+              options: _orderKindOptions.map(_orderKindLabel).toList(),
               selectedIndex: kindIndex < 0 ? 0 : kindIndex,
               height: 36.h,
-              semanticsPrefix: 'Order type ',
+              semanticsPrefix: '${TranslationUtils.tr('pending_order_content_order_type')} ',
               thumbColor: AppColors.chartPillButtonBackground,
               selectedTextColor: AppColors.textPrimary,
               onSelected:
@@ -2346,8 +2378,8 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
 
         final label =
             (orderType == OrderType.buyStop || orderType == OrderType.sellStop)
-                ? 'Trigger Price'
-                : 'Price';
+                ? TranslationUtils.tr('pending_order_content_trigger_price')
+                : TranslationUtils.tr('common_price');
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -2379,7 +2411,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
       valueListenable: widget.takeProfitEnabled,
       builder: (context, enabled, child) {
         return PendingTpSlCardNew(
-          title: 'Take Profit',
+          title: TranslationUtils.tr('trade_take_profit'),
           isTakeProfit: true,
           enabled: enabled,
           onToggle: _onTakeProfitToggled,
@@ -2396,7 +2428,7 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
       valueListenable: widget.stopLossEnabled,
       builder: (context, enabled, child) {
         return PendingTpSlCardNew(
-          title: 'Stop Loss',
+          title: TranslationUtils.tr('trade_stop_loss'),
           isTakeProfit: false,
           enabled: enabled,
           onToggle: _onStopLossToggled,
@@ -2454,14 +2486,14 @@ class _PendingOrderContentState extends State<PendingOrderContent> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               PendingOrderSummaryNew(
-                orderType: orderTypeStr,
+                orderType: _orderTypeLabel(orderTypeStr),
                 volume: PrecisionHelper.formatVolume(volume),
                 price: priceText.isEmpty ? '—' : priceText,
                 isSell: isSell,
               ),
               SizedBox(height: 8.h),
               PendingPlaceButtonNew(
-                label: isValid ? TranslationUtils.trArgs('pending_order_content_place', {'order_type_str': '$orderTypeStr'}) : TranslationUtils.tr('pending_order_content_fix_validation_errors'),
+                label: isValid ? TranslationUtils.trArgs('pending_order_content_place', {'order_type_str': _orderTypeLabel(orderTypeStr)}) : TranslationUtils.tr('pending_order_content_fix_validation_errors'),
                 isSell: isSell,
                 enabled: isValid,
                 isLoading: widget.isLoading,

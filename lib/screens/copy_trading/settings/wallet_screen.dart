@@ -348,7 +348,10 @@ class CopyTradingWalletScreen extends StatelessWidget {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: _getOptionIcon(option),
-                  title: Text(option, style: AppTextStyles.label),
+                  title: Text(
+                    TranslationUtils.tr(_optionKeys[option] ?? option),
+                    style: AppTextStyles.label,
+                  ),
                   trailing: Radio<String>(
                     value: option,
                     groupValue: selectedValue.value,
@@ -370,6 +373,17 @@ class CopyTradingWalletScreen extends StatelessWidget {
       ),
     );
   }
+
+  static const Map<String, String> _optionKeys = {
+    'All': 'common_all',
+    'Withdrawal': 'withdrawal',
+    'Deposit': 'deposit',
+    'Copytrading': 'wallet_screen_copytrading',
+    'Complete': 'wallet_screen_complete',
+    'Pending': 'transaction_history_pending',
+    'Rejected': 'kyc_verification_rejected',
+    'Cancelled': 'transaction_history_cancelled',
+  };
 
   Widget _getOptionIcon(String option) {
     IconData icon;

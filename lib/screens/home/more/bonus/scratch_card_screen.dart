@@ -87,18 +87,18 @@ class ScratchCardApiModel {
     try {
       final dt = DateTime.parse(expiresAt).toLocal();
       final months = [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
+        TranslationUtils.tr('month_short_jan'),
+        TranslationUtils.tr('month_short_feb'),
+        TranslationUtils.tr('month_short_mar'),
+        TranslationUtils.tr('month_short_apr'),
+        TranslationUtils.tr('month_short_may'),
+        TranslationUtils.tr('month_short_jun'),
+        TranslationUtils.tr('month_short_jul'),
+        TranslationUtils.tr('month_short_aug'),
+        TranslationUtils.tr('month_short_sep'),
+        TranslationUtils.tr('month_short_oct'),
+        TranslationUtils.tr('month_short_nov'),
+        TranslationUtils.tr('month_short_dec'),
       ];
       final h = dt.hour.toString().padLeft(2, '0');
       final m = dt.minute.toString().padLeft(2, '0');
@@ -305,19 +305,19 @@ class ScratchCardSummaryModel {
   String get nextCardLabel {
     final dt = nextCardDateTime;
     if (dt == null) return '';
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
+    final months = [
+      TranslationUtils.tr('month_short_jan'),
+      TranslationUtils.tr('month_short_feb'),
+      TranslationUtils.tr('month_short_mar'),
+      TranslationUtils.tr('month_short_apr'),
+      TranslationUtils.tr('month_short_may'),
+      TranslationUtils.tr('month_short_jun'),
+      TranslationUtils.tr('month_short_jul'),
+      TranslationUtils.tr('month_short_aug'),
+      TranslationUtils.tr('month_short_sep'),
+      TranslationUtils.tr('month_short_oct'),
+      TranslationUtils.tr('month_short_nov'),
+      TranslationUtils.tr('month_short_dec'),
     ];
     final h = dt.hour.toString().padLeft(2, '0');
     final m = dt.minute.toString().padLeft(2, '0');
@@ -2334,15 +2334,15 @@ class _SummaryBanner extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: metric('Balance', '\$${balance.toStringAsFixed(2)}'),
+                    child: metric(TranslationUtils.tr('trade_metric_balance'), '\$${balance.toStringAsFixed(2)}'),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
-                    child: metric('Credit', '\$${credit.toStringAsFixed(2)}'),
+                    child: metric(TranslationUtils.tr('trade_metric_credit'), '\$${credit.toStringAsFixed(2)}'),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
-                    child: metric('Equity', '\$${equity.toStringAsFixed(2)}'),
+                    child: metric(TranslationUtils.tr('trade_metric_equity'), '\$${equity.toStringAsFixed(2)}'),
                   ),
                 ],
               ),
@@ -2461,7 +2461,9 @@ class _NextCardCountdownBannerState extends State<_NextCardCountdownBanner> {
   }
 
   String _formatCountdown(Duration diff) {
-    if (diff.inSeconds <= 0) return 'Available now!';
+    if (diff.inSeconds <= 0) {
+      return TranslationUtils.tr('scratch_card_screen_available_now');
+    }
     if (diff.inHours >= 24) {
       final d = diff.inDays;
       final h = diff.inHours % 24;
@@ -3765,9 +3767,14 @@ class _CreditStatusBadge extends StatelessWidget {
     final label =
         isCredited
             ? (scratchAccNo.isNotEmpty
-                ? 'Your reward has been credited to trading account #$scratchAccNo'
-                : 'Your reward has been credited to your trading account')
-            : 'Pending — will be credited shortly';
+                ? TranslationUtils.trArgs(
+                  'scratch_card_screen_reward_credited_to_account',
+                  {'account': scratchAccNo},
+                )
+                : TranslationUtils.tr(
+                  'scratch_card_screen_reward_credited_to_your_account',
+                ))
+            : TranslationUtils.tr('scratch_card_screen_pending_credited_shortly');
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
@@ -3915,15 +3922,27 @@ class _CreateScratchAccountDialogState
     final investor = _investorPwCtrl.text.trim();
 
     if (main.isEmpty) {
-      setState(() => _error = 'Main password is required');
+      setState(
+        () => _error = TranslationUtils.tr(
+          'scratch_card_screen_main_password_required',
+        ),
+      );
       return;
     }
     if (investor.isEmpty) {
-      setState(() => _error = 'Investor password is required');
+      setState(
+        () => _error = TranslationUtils.tr(
+          'scratch_card_screen_investor_password_required',
+        ),
+      );
       return;
     }
     if (main == investor) {
-      setState(() => _error = 'Main and investor passwords cannot be the same');
+      setState(
+        () => _error = TranslationUtils.tr(
+          'scratch_card_screen_passwords_cannot_be_same',
+        ),
+      );
       return;
     }
 

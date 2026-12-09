@@ -184,7 +184,8 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
           }
 
           final stats = ibController.ibStats.value;
-          final userFullName = authController.userFullName ?? 'User';
+          final userFullName = authController.userFullName ??
+              TranslationUtils.tr('ib_clients_screen_user');
 
           return SafeArea(
             child: Column(
@@ -505,11 +506,29 @@ class _IBClientsScreenState extends State<IBClientsScreen> {
       margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       child: Row(
         children: [
-          Expanded(child: _buildTabButton('Clients', 0, Icons.person_outline)),
+          Expanded(
+            child: _buildTabButton(
+              TranslationUtils.tr('ib_nav_clients'),
+              0,
+              Icons.person_outline,
+            ),
+          ),
           SizedBox(width: 8.w),
-          Expanded(child: _buildTabButton('Sub-IBs', 1, Icons.people_outline)),
+          Expanded(
+            child: _buildTabButton(
+              TranslationUtils.tr('ib_sub_ibs'),
+              1,
+              Icons.people_outline,
+            ),
+          ),
           SizedBox(width: 8.w),
-          Expanded(child: _buildTabButton('Trades', 2, Icons.show_chart)),
+          Expanded(
+            child: _buildTabButton(
+              TranslationUtils.tr('ibm_trades'),
+              2,
+              Icons.show_chart,
+            ),
+          ),
         ],
       ),
     );

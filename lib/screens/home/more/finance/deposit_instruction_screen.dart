@@ -108,7 +108,7 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
     } else if (widget.object['type'].toString().toLowerCase() == 'local') {
       titleString = TranslationUtils.tr('deposit_instruction_screen_local_transfer');
     } else if (widget.object['type'].toString().toLowerCase() == 'crypto') {
-      titleString = widget.object['title']?.toString() ?? 'Crypto';
+      titleString = widget.object['title']?.toString() ?? TranslationUtils.tr('instruments_crypto');
     } else {
       titleString = 'UPI';
     }
@@ -463,33 +463,33 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
               childrenPadding: const EdgeInsets.all(16),
               children: [
                 _buildInstructionItem(
-                  'Use Given bank details to make payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_use_bank_details_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'You need to take a screenshot of successful payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_take_screenshot_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Where UTR / transaction Number is clearly visible.',
+                  TranslationUtils.tr('deposit_instruction_screen_utr_visible_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Upload screenshot in given upload field.',
+                  TranslationUtils.tr('deposit_instruction_screen_upload_screenshot_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Press submit button to submit your deposit request.',
+                  TranslationUtils.tr('deposit_instruction_screen_press_submit_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Your payment will be credited into respective account.',
+                  TranslationUtils.tr('deposit_instruction_screen_credited_account_instruction'),
                 ),
                 const SizedBox(height: 8),
-                _buildInstructionItem('Once reflected in our bank account.'),
+                _buildInstructionItem(TranslationUtils.tr('deposit_instruction_screen_once_reflected_instruction')),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Transaction limit may vary as per your bank.',
+                  TranslationUtils.tr('deposit_instruction_screen_transaction_limit_instruction'),
                 ),
               ],
             ),
@@ -726,23 +726,23 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
               childrenPadding: const EdgeInsets.all(16),
               children: [
                 _buildInstructionItem(
-                  'Use Below Give QR Code to make payment via UPI.',
+                  TranslationUtils.tr('deposit_instruction_screen_upi_qr_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Alternatively, enter your UPI ID to make payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_upi_id_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Enter Amount that you want to transfer and make payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_enter_amount_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Press submit button to submit your deposit request.',
+                  TranslationUtils.tr('deposit_instruction_screen_press_submit_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Your payment will be credited into respective account once reflected in company\'s account.',
+                  TranslationUtils.tr('deposit_instruction_screen_credited_company_instruction'),
                 ),
               ],
             ),
@@ -1009,23 +1009,23 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
               childrenPadding: const EdgeInsets.all(16),
               children: [
                 _buildInstructionItem(
-                  'Use Below Give QR Code to make payment via UPI.',
+                  TranslationUtils.tr('deposit_instruction_screen_upi_qr_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Alternatively, enter your UPI ID to make payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_upi_id_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Enter Amount that you want to transfer and make payment.',
+                  TranslationUtils.tr('deposit_instruction_screen_enter_amount_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Press submit button to submit your deposit request.',
+                  TranslationUtils.tr('deposit_instruction_screen_press_submit_instruction'),
                 ),
                 const SizedBox(height: 8),
                 _buildInstructionItem(
-                  'Your payment will be credited into respective account once reflected in company\'s account.',
+                  TranslationUtils.tr('deposit_instruction_screen_credited_company_instruction'),
                 ),
               ],
             ),
@@ -1167,15 +1167,15 @@ class _DepositInstructionScreenState extends State<DepositInstructionScreen> {
               children: [
                 if (_hasNetworkMap) ...[
                   _buildInstructionItem(
-                    'Choose a network and amount.',
+                    TranslationUtils.tr('deposit_instruction_screen_choose_network_instruction'),
                   ),
                   const SizedBox(height: 8),
                   _buildInstructionItem(
-                    'We will generate a unique deposit address for this payment.',
+                    TranslationUtils.tr('deposit_instruction_screen_unique_address_instruction'),
                   ),
                 ] else
                   _buildInstructionItem(
-                    'You will be redirected to the payment page to complete this deposit.',
+                    TranslationUtils.tr('deposit_instruction_screen_redirect_instruction'),
                   ),
               ],
             ),

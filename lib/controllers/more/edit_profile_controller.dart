@@ -208,7 +208,7 @@ class EditProfileController extends GetxController {
           return true;
         }
         errorMessage.value =
-            message.isNotEmpty ? message : 'Failed to update profile';
+            message.isNotEmpty ? message : TranslationUtils.tr('auth_controller_failed_to_update_profile');
         return false;
       }
     } catch (e) {

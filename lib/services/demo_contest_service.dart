@@ -6,6 +6,7 @@ import '../models/demo_contest/leaderboard_entry_model.dart';
 import '../models/demo_contest/my_contest_entry_model.dart';
 import '../models/demo_contest/demo_contest_my_stats_model.dart';
 import '../services/api_service.dart';
+import '../services/language_service.dart';
 
 /// Real HTTP-backed service for the Demo Contest module.
 ///
@@ -23,7 +24,7 @@ class DemoContestService {
     );
 
     if (!response.success || response.data == null) {
-      throw Exception(response.message ?? 'Failed to load contests');
+      throw Exception(response.message ?? TranslationUtils.tr('demo_contest_service_failed_to_load_contests'));
     }
 
     final rawList = response.data is List
@@ -57,7 +58,7 @@ class DemoContestService {
   }) async {
     final body = await _get(
       ApiConstants.demoContestLeaderboard(contestId),
-      'Failed to load leaderboard',
+      TranslationUtils.tr('demo_contest_service_failed_to_load_leaderboard'),
     );
     return _list(body['data'])
         .map((e) => LeaderboardEntry.fromJson(e))
@@ -81,7 +82,7 @@ class DemoContestService {
     );
 
     if (!response.success || response.data == null) {
-      throw Exception(response.message ?? 'Failed to load your entries');
+      throw Exception(response.message ?? TranslationUtils.tr('demo_contest_service_failed_to_load_your_entries'));
     }
 
     final rawList = response.data is List
@@ -124,7 +125,7 @@ class DemoContestService {
     final body = await _post(
       ApiConstants.demoContestEnrollPreview(contestId),
       null,
-      'Failed to check enrollment',
+      TranslationUtils.tr('demo_contest_service_failed_to_check_enrollment'),
     );
     return DemoContestEnrollPreview.fromJson(_map(body['data']));
   }
@@ -132,7 +133,7 @@ class DemoContestService {
   Future<List<DemoContestStep>> fetchSteps(String contestId) async {
     final body = await _get(
       ApiConstants.demoContestSteps(contestId),
-      'Failed to load enrollment steps',
+      TranslationUtils.tr('demo_contest_service_failed_to_load_enrollment_steps'),
     );
     return _list(body['data'])
         .map((e) => DemoContestStep.fromJson(e))
@@ -143,14 +144,14 @@ class DemoContestService {
     await _post(
       ApiConstants.demoContestStepClick(stepId),
       null,
-      'Failed to complete step',
+      TranslationUtils.tr('demo_contest_service_failed_to_complete_step'),
     );
   }
 
   Future<DemoContestTerms> fetchTerms(String contestId) async {
     final body = await _get(
       ApiConstants.demoContestTerms(contestId),
-      'Failed to load terms',
+      TranslationUtils.tr('demo_contest_service_failed_to_load_terms'),
     );
     return DemoContestTerms(
       enabled: body['enabled'] == true,
@@ -163,7 +164,7 @@ class DemoContestService {
     final body = await _post(
       ApiConstants.demoContestEnroll(contestId),
       {'terms_accepted': termsAccepted},
-      'Failed to join contest',
+      TranslationUtils.tr('demo_contest_service_failed_to_join_contest'),
     );
     return body['message']?.toString() ?? '';
   }
@@ -177,7 +178,7 @@ class DemoContestService {
         if (realAccountNumber != null && realAccountNumber.isNotEmpty)
           'real_account_number': realAccountNumber,
       },
-      'Failed to submit claim',
+      TranslationUtils.tr('demo_contest_service_failed_to_submit_claim'),
     );
     return body['message']?.toString() ?? '';
   }
@@ -185,7 +186,7 @@ class DemoContestService {
   Future<List<DemoContestTrade>> fetchTradingHistory(String contestId) async {
     final body = await _get(
       ApiConstants.demoContestTradingHistory(contestId),
-      'Failed to load trading history',
+      TranslationUtils.tr('demo_contest_service_failed_to_load_trading_history'),
     );
     return _list(body['data'])
         .map((e) => DemoContestTrade.fromJson(e))
@@ -197,7 +198,7 @@ class DemoContestService {
   ) async {
     final body = await _get(
       ApiConstants.demoContestRuleViolations(contestId),
-      'Failed to load rule violations',
+      TranslationUtils.tr('demo_contest_service_failed_to_load_rule_violations'),
     );
     return DemoContestRuleViolations.fromJson(_map(body['data']));
   }

@@ -1379,7 +1379,9 @@ class _IbmClientsScreenState extends State<IbmClientsScreen>
                 summary['name'] ??
                 'You · ibm master chain')
             .toString();
-    final role = youData['type']?.toString() ?? 'Master IB';
+    final role =
+        youData['type']?.toString() ??
+        TranslationUtils.tr('my_clients_screen_master_ib');
     final direct = youData['direct'] ?? summary['direct'] ?? 0;
     final totalSubs =
         youData['sub_ibs'] ?? summary['total'] ?? summary['sub_ibs'] ?? 0;
@@ -2459,7 +2461,9 @@ class _IbmClientsScreenState extends State<IbmClientsScreen>
 
   Widget _buildClientRowCard(dynamic row) {
     final r = row is Map ? row : {};
-    final name = (r['name'] ?? r['username'] ?? 'Client').toString();
+    final name =
+        (r['name'] ?? r['username'] ?? TranslationUtils.tr('ibm_client'))
+            .toString();
     final email = (r['email'] ?? '').toString();
     final isIb = r['is_ib'] == true;
     final activity = _clientActivity(r);
@@ -3235,7 +3239,9 @@ class _IbmClientsScreenState extends State<IbmClientsScreen>
   Widget _buildRequestCard(dynamic request) {
     final r = request is Map ? request : {};
     final id = r['id'] ?? 0;
-    final name = (r['user_name'] ?? r['name'] ?? 'Partner').toString();
+    final name =
+        (r['user_name'] ?? r['name'] ?? TranslationUtils.tr('ibm_partner'))
+            .toString();
     final email = (r['user_email'] ?? r['email'] ?? '').toString();
     final status = (r['status'] ?? 'pending').toString().toLowerCase();
     final requestedAt = (r['created_at'] ?? '').toString();

@@ -957,7 +957,8 @@ class _IbmManagerPortalScreenState extends State<IbmManagerPortalScreen> {
   }
 
   Widget _buildSubIbRow(Map row) {
-    final name = (row['name'] ?? 'Unknown').toString();
+    final name =
+        (row['name'] ?? TranslationUtils.tr('ib_status_unknown')).toString();
     final clients = row['clients'] ?? 0;
     final active = row['active_clients'] ?? row['active'] ?? 0;
     final currency = _currencyBlock(row['currencies']);
@@ -1269,7 +1270,8 @@ class _IbmManagerPortalScreenState extends State<IbmManagerPortalScreen> {
   }
 
   Widget _buildActivityItem(Map item, int amountSign) {
-    final name = (item['name'] ?? 'Unknown').toString();
+    final name =
+        (item['name'] ?? TranslationUtils.tr('ib_status_unknown')).toString();
     final status = (item['status'] ?? '').toString();
     final account = (item['account'] ?? '').toString();
     final amount = _parseDouble(item['amount']);

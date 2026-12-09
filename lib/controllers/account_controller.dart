@@ -270,7 +270,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       // Mark as initialized after loading accounts
       _isInitialized.value = true;
     } catch (e) {
-      _setError('Failed to load accounts: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_load_accounts_error', {'error': '$e'}));
       _isInitialized.value = false;
     } finally {
       _setLoading(false);
@@ -319,7 +319,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
 
       // _setSuccess('Account switched successfully');
     } catch (e) {
-      _setError('Failed to set active account: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_set_active_account', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -333,9 +333,9 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       await _accountService.addAccount(account);
       await loadAccounts();
 
-      _setSuccess('Account added successfully');
+      _setSuccess(TranslationUtils.tr('account_controller_account_added_successfully'));
     } catch (e) {
-      _setError('Failed to add account: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_add_account', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -349,9 +349,9 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       await _accountService.updateAccount(account);
       await loadAccounts();
 
-      _setSuccess('Account updated successfully');
+      _setSuccess(TranslationUtils.tr('account_controller_account_updated_successfully'));
     } catch (e) {
-      _setError('Failed to update account: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_update_account', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -365,9 +365,9 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       await _accountService.deleteAccount(accountId);
       await loadAccounts();
 
-      _setSuccess('Account deleted successfully');
+      _setSuccess(TranslationUtils.tr('account_controller_account_deleted_successfully'));
     } catch (e) {
-      _setError('Failed to delete account: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_delete_account', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -381,9 +381,9 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       await _accountService.updateAccountBalance(accountId, newBalance);
       await loadAccounts();
 
-      _setSuccess('Account balance updated successfully');
+      _setSuccess(TranslationUtils.tr('account_controller_account_balance_updated_successfully'));
     } catch (e) {
-      _setError('Failed to update account balance: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_update_account_balance', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -406,7 +406,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
 
       // _setSuccess('Accounts reset to default');
     } catch (e) {
-      _setError('Failed to reset accounts: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_reset_accounts', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -611,7 +611,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       );
 
       if (account == null) {
-        _setError('Account not found');
+        _setError(TranslationUtils.tr('scratch_card_screen_account_not_found'));
         return;
       }
 
@@ -799,7 +799,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
 
       // _setSuccess('Account switched successfully');
     } catch (e) {
-      _setError('Failed to switch account: $e');
+      _setError(TranslationUtils.trArgs('account_controller_failed_to_switch_account', {'error': '$e'}));
     } finally {
       _setLoading(false);
 
@@ -1266,7 +1266,7 @@ class AccountController extends GetxController with WidgetsBindingObserver {
       } else {
         _errorMessage.value =
             success.message ??
-            'Something went wrong'; //'Failed to create MT5 account';
+            TranslationUtils.tr('general_something_went_wrong'); //'Failed to create MT5 account';
         return null;
       }
     } catch (e) {

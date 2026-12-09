@@ -976,7 +976,7 @@ class BonusScreen extends StatelessWidget {
                                                                   .toString()
                                                                   .isNotEmpty
                                                           ? '\$${bonus.maxDepositCap}'
-                                                          : 'None',
+                                                          : TranslationUtils.tr('common_none'),
                                                 ),
                                                 _buildDetailItem(
                                                   label: TranslationUtils.tr('bonus_screen_min_dep'),
@@ -988,7 +988,7 @@ class BonusScreen extends StatelessWidget {
                                                                   .toString()
                                                                   .isNotEmpty
                                                           ? '\$${bonus.minDepositAmount}'
-                                                          : 'Any',
+                                                          : TranslationUtils.tr('bonus_screen_any'),
                                                 ),
                                                 _buildDetailItem(
                                                   label: 'DURATION',
@@ -1176,7 +1176,7 @@ class BonusScreen extends StatelessWidget {
                     bonus.maxDepositCap != null &&
                             bonus.maxDepositCap.toString().isNotEmpty
                         ? '\$${bonus.maxDepositCap}'
-                        : 'None',
+                        : TranslationUtils.tr('common_none'),
               ),
               _buildDetailItem(
                 label: TranslationUtils.tr('bonus_screen_min_dep'),
@@ -1184,7 +1184,7 @@ class BonusScreen extends StatelessWidget {
                     bonus.minDepositAmount != null &&
                             bonus.minDepositAmount.toString().isNotEmpty
                         ? '\$${bonus.minDepositAmount}'
-                        : 'Any',
+                        : TranslationUtils.tr('bonus_screen_any'),
               ),
               _buildDetailItem(
                 label: 'DURATION',
@@ -1591,7 +1591,10 @@ class BonusScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            '${claim.currentLots} / ${claim.lotSize} Lots',
+                            TranslationUtils.trArgs('bonus_screen_lots_progress', {
+                              'current': '${claim.currentLots}',
+                              'total': '${claim.lotSize}',
+                            }),
                             style: AppTextStyles.bodyText.copyWith(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
@@ -1914,7 +1917,7 @@ class BonusScreen extends StatelessWidget {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Dismiss',
+      barrierLabel: TranslationUtils.tr('bonus_screen_dismiss'),
       transitionDuration: const Duration(milliseconds: 250),
       pageBuilder: (context, anim1, anim2) {
         return Align(
@@ -2016,7 +2019,7 @@ class BonusScreen extends StatelessWidget {
                               bonus.maxDepositCap != null &&
                                       bonus.maxDepositCap.toString().isNotEmpty
                                   ? '\$${bonus.maxDepositCap}'
-                                  : 'Unlimited',
+                                  : TranslationUtils.tr('bonus_screen_unlimited'),
                         ),
                       ),
                       SizedBox(width: 8.w),
@@ -2029,7 +2032,7 @@ class BonusScreen extends StatelessWidget {
                                           .toString()
                                           .isNotEmpty
                                   ? '${bonus.maxBonusDurationDays} days'
-                                  : 'Unlimited',
+                                  : TranslationUtils.tr('bonus_screen_unlimited'),
                         ),
                       ),
                       SizedBox(width: 8.w),
@@ -2042,7 +2045,7 @@ class BonusScreen extends StatelessWidget {
                                           .toString()
                                           .isNotEmpty
                                   ? '\$${bonus.minDepositAmount}'
-                                  : 'Any',
+                                  : TranslationUtils.tr('bonus_screen_any'),
                         ),
                       ),
                     ],

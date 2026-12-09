@@ -1066,7 +1066,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
         children: [
           // Take Profit with Switch
           _buildSwitchTile(
-            'Take Profit',
+            TranslationUtils.tr('take_profit'),
             takeProfitEnabled,
             onChanged: (value) {
               setState(() {
@@ -1129,7 +1129,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return _buildPnLDisplay(
-                        'Potential Profit at TP',
+                        TranslationUtils.tr('close_position_screen_potential_profit_at_tp'),
                         _lastTPPnL,
                         isProfit: true,
                       );
@@ -1138,7 +1138,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                       _lastTPPnL = snapshot.data;
                     }
                     return _buildPnLDisplay(
-                      'Potential Profit at TP',
+                      TranslationUtils.tr('close_position_screen_potential_profit_at_tp'),
                       snapshot.data ?? _lastTPPnL,
                       isProfit: true,
                     );
@@ -1152,7 +1152,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
 
           // Stop Loss with Switch
           _buildSwitchTile(
-            'Stop Loss',
+            TranslationUtils.tr('stop_loss'),
             stopLossEnabled,
             onChanged: (value) {
               setState(() {
@@ -1211,7 +1211,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return _buildPnLDisplay(
-                        'Potential Loss at SL',
+                        TranslationUtils.tr('close_position_screen_potential_loss_at_sl'),
                         _lastSLPnL,
                         isProfit: false,
                       );
@@ -1220,7 +1220,7 @@ class _EditOrderScreenState extends State<EditOrderScreen> {
                       _lastSLPnL = snapshot.data;
                     }
                     return _buildPnLDisplay(
-                      'Potential Loss at SL',
+                      TranslationUtils.tr('close_position_screen_potential_loss_at_sl'),
                       snapshot.data ?? _lastSLPnL,
                       isProfit: false,
                     );

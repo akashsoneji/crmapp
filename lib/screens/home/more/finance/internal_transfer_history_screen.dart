@@ -296,8 +296,12 @@ class _InternalTransferHistoryScreenState
       final pagination = controller.pagination.value;
       final showing =
           pagination.total == 0
-              ? 'No entries'
-              : 'Showing ${pagination.from} to ${pagination.to} of ${pagination.total} entries';
+              ? TranslationUtils.tr('internal_transfer_history_screen_no_entries')
+              : TranslationUtils.trArgs('internal_transfer_history_screen_showing_entries', {
+                  'from': '${pagination.from}',
+                  'to': '${pagination.to}',
+                  'total': '${pagination.total}',
+                });
 
       return Row(
         children: [
@@ -517,7 +521,9 @@ class _InternalTransferHistoryScreenState
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
-        _titleCase(status.isEmpty ? 'Unknown' : status),
+        status.isEmpty
+            ? TranslationUtils.tr('ib_status_unknown')
+            : _titleCase(status),
         style: TextStyle(
           color: color,
           fontSize: 10.sp,

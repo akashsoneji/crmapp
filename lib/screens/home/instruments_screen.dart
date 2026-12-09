@@ -42,6 +42,11 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
     with AutomaticKeepAliveClientMixin {
   final InstrumentsController _controller = Get.put(InstrumentsController());
   final List<String> _sortOptions = ['Default', 'Symbol A-Z', 'Symbol Z-A'];
+  static const Map<String, String> _sortOptionKeys = {
+    'Default': 'ibm_default',
+    'Symbol A-Z': 'instruments_screen_symbol_a_z',
+    'Symbol Z-A': 'instruments_screen_symbol_z_a',
+  };
   final LanguageService languageService = Get.find<LanguageService>();
   final SymbolSelectionService _symbolSelectionService =
       Get.find<SymbolSelectionService>();
@@ -284,7 +289,10 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
                 // Show favorites count for Favorites filter
                 final displayText =
                     filter == 'Favorites'
-                        ? 'Favorites (${_controller.favoritesCount})'
+                        ? TranslationUtils.trArgs(
+                          'instruments_screen_favorites_count',
+                          {'count': '${_controller.favoritesCount}'},
+                        )
                         : filter;
                 return Padding(
                   padding: EdgeInsets.only(right: 8.w),
@@ -348,7 +356,7 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                TranslationUtils.trArgs('instruments_screen_by', {'current_sort': '${_controller.currentSort.value}'}),
+                TranslationUtils.trArgs('instruments_screen_by', {'current_sort': TranslationUtils.tr(_sortOptionKeys[_controller.currentSort.value] ?? _controller.currentSort.value)}),
                 style: AppTextStyles.input.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w400,
@@ -722,7 +730,12 @@ class _InstrumentsScreenState extends State<InstrumentsScreen>
                                   padding: EdgeInsets.all(2.sp),
                                   child: _getSortIcon(option),
                                 ),
-                                Text(option, style: AppTextStyles.input),
+                                Text(
+                                  TranslationUtils.tr(
+                                    _sortOptionKeys[option] ?? option,
+                                  ),
+                                  style: AppTextStyles.input,
+                                ),
                               ],
                             ),
                             trailing:

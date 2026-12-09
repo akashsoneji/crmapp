@@ -132,12 +132,12 @@ class UserWithdrawalMethod {
       if (label.isNotEmpty && (bankAccountNo?.isNotEmpty ?? false)) {
         return '$label (${bankAccountNo!})';
       }
-      return label.isNotEmpty ? label : (bankAccountNo ?? 'Bank Account');
+      return label.isNotEmpty ? label : (bankAccountNo ?? TranslationUtils.tr('withdrawal_screen_bank_account'));
     }
     if (method == 'upi') {
       return 'UPI (${upiAddress ?? ''})';
     }
-    return holderName ?? id ?? 'Account';
+    return holderName ?? id ?? TranslationUtils.tr('settings_account');
   }
 
   bool get isApproved =>
@@ -559,11 +559,11 @@ class WithdrawalController extends GetxController {
           errorMessage.value =
               withdrawalMethodResponse.message.isNotEmpty
                   ? withdrawalMethodResponse.message
-                  : "Something went wrong";
+                  : TranslationUtils.tr('general_something_went_wrong');
           Get.back(closeOverlays: true);
         }
       } else {
-        errorMessage.value = response.message ?? "Something went wrong";
+        errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
         Get.back(closeOverlays: true);
       }
     } catch (e) {
@@ -781,8 +781,8 @@ class WithdrawalController extends GetxController {
             // API returned status: false - show no data view with message
             print("Status false - showing no data view: ${data.message}");
             shouldShowNoData = true;
-            noDataMsg = data.message ?? "Something went wrong";
-            errorMessage.value = data.message ?? "Something went wrong";
+            noDataMsg = data.message ?? TranslationUtils.tr('general_something_went_wrong');
+            errorMessage.value = data.message ?? TranslationUtils.tr('general_something_went_wrong');
             // Clear account data
             userMT5Accounts.clear();
             wallet.value = null;
@@ -831,8 +831,8 @@ class WithdrawalController extends GetxController {
             // Show no data view with message from API
             print("Showing no data view with message: ${response.message}");
             shouldShowNoData = true;
-            noDataMsg = response.message ?? "Something went wrong";
-            errorMessage.value = response.message ?? "Something went wrong";
+            noDataMsg = response.message ?? TranslationUtils.tr('general_something_went_wrong');
+            errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
             // Clear account data
             userMT5Accounts.clear();
             wallet.value = null;
@@ -843,7 +843,7 @@ class WithdrawalController extends GetxController {
           } else {
             // Other errors - error message will be shown automatically
             print("Response not successful, message: ${response.message}");
-            errorMessage.value = response.message ?? "Something went wrong";
+            errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
             // Don't show no data view for other errors
             shouldShowNoData = false;
           }
@@ -897,18 +897,18 @@ class WithdrawalController extends GetxController {
         // Check if data is a Map (object) and has status field
         if (data is Map<String, dynamic> && data.containsKey('status')) {
           if (data['status'] == true) {
-            successMessage.value = data['message'] ?? "OTP sent successfully";
+            successMessage.value = data['message'] ?? TranslationUtils.tr('wallet_controller_otp_sent_successfully');
             // Set OTP sent flag to show OTP input field
             isOtpSent.value = true;
           } else {
-            errorMessage.value = data['message'] ?? "Failed to send OTP";
+            errorMessage.value = data['message'] ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp');
           }
         } else {
           // Handle case where data is empty array or unexpected format
           errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
-        errorMessage.value = response.message ?? "Something went wrong";
+        errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
       }
     } catch (e) {
       errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_submitting_withdrawal', {'e': '$e'});
@@ -993,19 +993,19 @@ class WithdrawalController extends GetxController {
         if (data is Map<String, dynamic> && data.containsKey('status')) {
           if (data['status'] == true) {
             successMessage.value =
-                data['message'] ?? "Withdrawal method added successfully";
+                data['message'] ?? TranslationUtils.tr('withdrawal_controller_method_added_success');
             // Refresh withdrawal methods list
             await fetchWithdrawalAccounts();
             Get.back(closeOverlays: true);
           } else {
             errorMessage.value =
-                data['message'] ?? "Failed to add withdrawal method";
+                data['message'] ?? TranslationUtils.tr('withdrawal_controller_add_method_failed');
           }
         } else {
           errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
-        errorMessage.value = response.message ?? "Something went wrong";
+        errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
       }
     } catch (e) {
       errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_adding_withdrawal_method', {'e': '$e'});
@@ -1034,15 +1034,15 @@ class WithdrawalController extends GetxController {
         if (data is Map<String, dynamic> && data.containsKey('status')) {
           if (data['status'] == true) {
             isOtpSent.value = true;
-            successMessage.value = data['message'] ?? "OTP sent successfully";
+            successMessage.value = data['message'] ?? TranslationUtils.tr('wallet_controller_otp_sent_successfully');
           } else {
-            errorMessage.value = data['message'] ?? "Failed to send OTP";
+            errorMessage.value = data['message'] ?? TranslationUtils.tr('wallet_controller_failed_to_send_otp');
           }
         } else {
           errorMessage.value = TranslationUtils.tr('copy_trading_invalid_response_format');
         }
       } else {
-        errorMessage.value = response.message ?? "Something went wrong";
+        errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
       }
     } catch (e) {
       errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_sending_otp', {'e': '$e'});
@@ -1250,7 +1250,7 @@ class WithdrawalController extends GetxController {
         if (data is Map<String, dynamic> && data.containsKey('status')) {
           if (data['status'] == true) {
             successMessage.value =
-                data['message'] ?? "Withdrawal submitted successfully";
+                data['message'] ?? TranslationUtils.tr('withdrawal_controller_withdrawal_submitted_success');
             // Reset OTP sent flag
             isOtpSent.value = false;
             // Wait a bit for the toast to be visible before navigating back
@@ -1258,7 +1258,7 @@ class WithdrawalController extends GetxController {
               Get.back(closeOverlays: true);
             });
           } else {
-            errorMessage.value = data['message'] ?? "Withdrawal failed";
+            errorMessage.value = data['message'] ?? TranslationUtils.tr('withdrawal_controller_withdrawal_failed');
           }
         } else {
           // Handle case where data is empty array or unexpected format
@@ -1283,7 +1283,7 @@ class WithdrawalController extends GetxController {
           }
         }
       } else {
-        errorMessage.value = response.message ?? "Something went wrong";
+        errorMessage.value = response.message ?? TranslationUtils.tr('general_something_went_wrong');
       }
     } catch (e) {
       errorMessage.value = TranslationUtils.trArgs('withdrawal_controller_error_while_submitting_withdrawal', {'e': '$e'});

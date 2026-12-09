@@ -37,18 +37,18 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   final Set<String> _expandedKeys = <String>{};
 
   static const List<String> _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
+    'month_short_jan',
+    'month_short_feb',
+    'month_short_mar',
+    'month_short_apr',
+    'month_short_may',
+    'month_short_jun',
+    'month_short_jul',
+    'month_short_aug',
+    'month_short_sep',
+    'month_short_oct',
+    'month_short_nov',
+    'month_short_dec',
   ];
 
   final List<String> transactionTypes = [
@@ -69,11 +69,18 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   /// Short labels so all five periods fit one row without scrolling.
   /// Filter values (keys) are unchanged.
   static const Map<String, String> _periodLabels = {
-    'All Time': 'All',
-    'Today': 'Today',
-    'Last week': '7 Days',
-    'This month': 'Month',
-    'Custom': 'Custom',
+    'All Time': 'common_all',
+    'Today': 'time_today',
+    'Last week': 'ibm_range_7_days',
+    'This month': 'transaction_history_screen_month',
+    'Custom': 'transaction_history_period_custom',
+  };
+
+  static const Map<String, String> _typeLabels = {
+    'All': 'common_all',
+    'Deposit': 'general_deposit',
+    'Withdrawal': 'general_withdrawal',
+    'Transfer': 'general_transfer',
   };
 
   @override
@@ -268,7 +275,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             timePeriods.map((period) {
               return Expanded(
                 child: _SegmentButton(
-                  label: _periodLabels[period] ?? period,
+                  label: TranslationUtils.tr(_periodLabels[period] ?? period),
                   icon:
                       period == 'Custom' ? Icons.calendar_month_rounded : null,
                   isSelected: period == selectedTimePeriod,
@@ -289,7 +296,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             if (i > 0) SizedBox(width: 6.w),
             Expanded(
               child: _TypeChip(
-                label: transactionTypes[i],
+                label: TranslationUtils.tr(
+                  _typeLabels[transactionTypes[i]] ?? transactionTypes[i],
+                ),
                 isSelected: transactionTypes[i] == selectedTransactionType,
                 onTap:
                     () => setState(
@@ -312,7 +321,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             value:
                 customStartDate != null
                     ? _formatDate(customStartDate!)
-                    : 'Select date',
+                    : TranslationUtils.tr('transaction_history_screen_select_date'),
             isSet: customStartDate != null,
             onTap: () => _showCustomDatePicker(true),
           ),
@@ -331,7 +340,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             value:
                 customEndDate != null
                     ? _formatDate(customEndDate!)
-                    : 'Select date',
+                    : TranslationUtils.tr('transaction_history_screen_select_date'),
             isSet: customEndDate != null,
             onTap: () => _showCustomDatePicker(false),
           ),
@@ -898,7 +907,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     if (raw == null || raw.isEmpty) return '';
     final v = raw.toLowerCase();
     if (v == 'mt5') return 'MT5';
-    if (v == 'wallet') return 'Wallet';
+    if (v == 'wallet') return TranslationUtils.tr('wallet');
     return v
         .split('_')
         .join(' ')
@@ -913,19 +922,23 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   }
 
   String _groupLabel(DateTime? date) {
-    if (date == null) return 'Unknown date';
+    if (date == null) {
+      return TranslationUtils.tr('transaction_history_screen_unknown_date');
+    }
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(date.year, date.month, date.day);
     final difference = today.difference(day).inDays;
-    if (difference == 0) return 'Today';
-    if (difference == 1) return 'Yesterday';
-    if (date.year == now.year) return '${date.day} ${_months[date.month - 1]}';
+    if (difference == 0) return TranslationUtils.tr('time_today');
+    if (difference == 1) return TranslationUtils.tr('time_yesterday');
+    if (date.year == now.year) {
+      return '${date.day} ${TranslationUtils.tr(_months[date.month - 1])}';
+    }
     return _formatDate(date);
   }
 
   String _formatDate(DateTime date) {
-    return '${date.day} ${_months[date.month - 1]} ${date.year}';
+    return '${date.day} ${TranslationUtils.tr(_months[date.month - 1])} ${date.year}';
   }
 
   String _formatTime(DateTime date) {

@@ -44,7 +44,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
   Timer? _pollingTimer;
   DateTime? _pollingStartedAt;
   bool _resolved = false; // set once success/timeout/cancel fires
-  String _statusText = 'Verifying payment details...';
+  String _statusText = TranslationUtils.tr('cregis_success_screen_verifying_payment');
   bool _isPolling = true;
   int _pollAttempts = 0;
 
@@ -133,8 +133,10 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
         if (mounted) {
           setState(() {
             final remaining = _maxWaitSeconds - elapsed;
-            _statusText =
-                'Verifying payment details... (${remaining}s, attempt $_pollAttempts)';
+            _statusText = TranslationUtils.trArgs(
+              'cregis_success_screen_verifying_payment_progress',
+              {'remaining': '$remaining', 'attempt': '$_pollAttempts'},
+            );
           });
         }
 
@@ -197,7 +199,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
     if (mounted) {
       setState(() {
         _isPolling = false;
-        _statusText = 'Deposit failed';
+        _statusText = TranslationUtils.tr('cregis_success_screen_deposit_failed');
       });
     }
     CustomToastService.showError(message: TranslationUtils.tr('cregis_success_screen_deposit_failed'));
@@ -211,7 +213,7 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
     if (mounted) {
       setState(() {
         _isPolling = false;
-        _statusText = 'Deposit confirmed!';
+        _statusText = TranslationUtils.tr('cregis_success_screen_deposit_confirmed');
       });
     }
     CustomToastService.showSuccess(message: TranslationUtils.tr('deposit_deposit_successful'));
@@ -232,8 +234,9 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
     if (mounted) {
       setState(() {
         _isPolling = false;
-        _statusText =
-            'Transaction is processing. Check Transaction History for status.';
+        _statusText = TranslationUtils.tr(
+          'cregis_success_screen_transaction_processing_check_history',
+        );
       });
     }
     CustomToastService.showWarning(
@@ -256,9 +259,8 @@ class _CregisSuccessScreenState extends State<CregisSuccessScreen> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         title:  Text(TranslationUtils.tr('cregis_address_screen_cancel_payment')),
-        content: const Text(
-          'Are you sure you want to cancel this payment? The transaction '
-          'will not be processed and you will be returned to the home screen.',
+        content: Text(
+          TranslationUtils.tr('cregis_success_screen_cancel_payment_confirm'),
         ),
         actions: [
           TextButton(

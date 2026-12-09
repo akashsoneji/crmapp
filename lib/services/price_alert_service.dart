@@ -189,6 +189,7 @@
 //   }
 // } import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:crm_app/services/language_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
@@ -437,8 +438,11 @@ class PriceAlertService {
 
       await _notifications.show(
         alert.id,
-        'Price Alert: ${alert.symbol}',
-        '${alert.symbol} has reached ${currentPrice.toStringAsFixed(5)}',
+        TranslationUtils.trArgs('price_alert_service_alert_title', {'symbol': alert.symbol}),
+        TranslationUtils.trArgs('price_alert_service_alert_body', {
+          'symbol': alert.symbol,
+          'price': currentPrice.toStringAsFixed(5),
+        }),
         platformChannelSpecifics,
         payload: jsonEncode({
           'symbol': alert.symbol,
@@ -505,8 +509,8 @@ class PriceAlertService {
 
       await _notifications.show(
         999,
-        'Test Notification',
-        'This is a test notification for price alerts',
+        TranslationUtils.tr('price_alert_service_test_notification_title'),
+        TranslationUtils.tr('price_alert_service_test_notification_body'),
         platformChannelSpecifics,
       );
 

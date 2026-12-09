@@ -387,7 +387,10 @@ class _DepositRealScreenState extends State<DepositRealScreen> {
         }
       }
       final limitText = (minLimit != null && maxLimit != null)
-          ? 'Limit: ${_formatLimit(minLimit)} - ${_formatLimit(maxLimit)}'
+          ? TranslationUtils.trArgs('deposit_real_screen_limit_range', {
+              'min': _formatLimit(minLimit),
+              'max': _formatLimit(maxLimit),
+            })
           : null;
 
       final amountStyle = TextStyle(

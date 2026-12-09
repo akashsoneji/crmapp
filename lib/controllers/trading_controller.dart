@@ -1198,12 +1198,12 @@ class TradingController extends GetxController {
           update();
         }
 
-        _setSuccess('Position closed successfully');
+        _setSuccess(TranslationUtils.tr('trading_controller_position_closed_success'));
       } else {
-        _setError(response.message ?? 'Failed to close position');
+        _setError(response.message ?? TranslationUtils.tr('trading_controller_close_position_failed'));
       }
     } catch (e) {
-      _setError('Failed to close position: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_position_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1221,7 +1221,7 @@ class TradingController extends GetxController {
       }
 
       if (accountToUse.isEmpty) {
-        _setError('No MT5 account found to close positions');
+        _setError(TranslationUtils.tr('trading_controller_no_mt5_account_to_close'));
         return;
       }
 
@@ -1230,7 +1230,7 @@ class TradingController extends GetxController {
           _marketPositions.where((p) => p.accountId == accountToUse).toList();
 
       if (positionsToClose.isEmpty) {
-        _setError('No positions found to close');
+        _setError(TranslationUtils.tr('trading_controller_no_positions_to_close'));
         return;
       }
 
@@ -1242,7 +1242,7 @@ class TradingController extends GetxController {
               .toList();
 
       if (positionIds.isEmpty) {
-        _setError('No valid position IDs found');
+        _setError(TranslationUtils.tr('trading_controller_no_valid_position_ids'));
         return;
       }
 
@@ -1266,7 +1266,7 @@ class TradingController extends GetxController {
         update();
 
         // Use API response message if available, otherwise use default
-        _setSuccess(response.message ?? 'All positions closed successfully');
+        _setSuccess(response.message ?? TranslationUtils.tr('trading_controller_all_positions_closed'));
 
         // Play trade close sound when positions are closed successfully
         try {
@@ -1282,11 +1282,11 @@ class TradingController extends GetxController {
         if (response.message != null && response.message!.isNotEmpty) {
           _setError(response.message!);
         } else {
-          _setError('Failed to close all positions');
+          _setError(TranslationUtils.tr('trading_controller_close_all_failed'));
         }
       }
     } catch (e) {
-      _setError('Failed to close all positions: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_all_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1336,7 +1336,7 @@ class TradingController extends GetxController {
         }
 
         // Show API response message if available
-        _setSuccess(response.message ?? 'Position closed successfully');
+        _setSuccess(response.message ?? TranslationUtils.tr('trading_controller_position_closed_success'));
 
         // Play trade close sound when position is closed successfully
         try {
@@ -1350,11 +1350,11 @@ class TradingController extends GetxController {
 
         return true;
       } else {
-        _setError(response.message ?? 'Failed to close position');
+        _setError(response.message ?? TranslationUtils.tr('trading_controller_close_position_failed'));
         return false;
       }
     } catch (e) {
-      _setError('Failed to close position: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_position_failed_error', {'error': '$e'}));
       return false;
     } finally {
       _setLoading(false);
@@ -1375,15 +1375,15 @@ class TradingController extends GetxController {
 
       // Validate inputs
       if (mt5Account.isEmpty) {
-        _setError('MT5 account is required');
+        _setError(TranslationUtils.tr('trading_controller_mt5_account_required'));
         return false;
       }
       if (positionId <= 0) {
-        _setError('Invalid position ID');
+        _setError(TranslationUtils.tr('trading_controller_invalid_position_id'));
         return false;
       }
       if (stopLoss == null && takeProfit == null) {
-        _setError('At least one of Stop Loss or Take Profit must be provided');
+        _setError(TranslationUtils.tr('trading_controller_sl_or_tp_required'));
         return false;
       }
 
@@ -1417,12 +1417,12 @@ class TradingController extends GetxController {
         return true;
       } else {
         _setError(
-          response.message ?? 'Failed to update Take Profit and Stop Loss',
+          response.message ?? TranslationUtils.tr('trading_controller_update_tpsl_failed'),
         );
         return false;
       }
     } catch (e) {
-      _setError('Failed to update Take Profit and Stop Loss: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_update_tpsl_failed_error', {'error': '$e'}));
       return false;
     } finally {
       _setLoading(false);
@@ -1474,11 +1474,11 @@ class TradingController extends GetxController {
       _clearError();
 
       if (mt5Account.isEmpty) {
-        _setError('MT5 account is required');
+        _setError(TranslationUtils.tr('trading_controller_mt5_account_required'));
         return false;
       }
       if (orderId <= 0) {
-        _setError('Invalid order ID');
+        _setError(TranslationUtils.tr('trading_controller_invalid_order_id'));
         return false;
       }
 
@@ -1521,11 +1521,11 @@ class TradingController extends GetxController {
         );
         return true;
       } else {
-        _setError(response.message ?? 'Failed to update pending order');
+        _setError(response.message ?? TranslationUtils.tr('trading_controller_update_pending_failed'));
         return false;
       }
     } catch (e) {
-      _setError('Failed to update pending order: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_update_pending_failed_error', {'error': '$e'}));
       return false;
     } finally {
       _setLoading(false);
@@ -1545,7 +1545,7 @@ class TradingController extends GetxController {
       }
 
       if (accountToUse.isEmpty) {
-        _setError('No MT5 account found to close positions');
+        _setError(TranslationUtils.tr('trading_controller_no_mt5_account_to_close'));
         return;
       }
 
@@ -1565,7 +1565,7 @@ class TradingController extends GetxController {
 
         if (!response.success) {
           _setError(
-            'Failed to close some profitable positions: ${response.message}',
+            TranslationUtils.trArgs('trading_controller_close_some_profitable_failed', {'error': '${response.message}'}),
           );
           return;
         }
@@ -1583,7 +1583,7 @@ class TradingController extends GetxController {
       // ✅ FIX: Call update() for GetBuilder compatibility
       update();
 
-      _setSuccess('All profitable positions closed successfully');
+      _setSuccess(TranslationUtils.tr('trading_controller_all_profitable_closed'));
 
       // Play trade close sound when positions are closed successfully
       try {
@@ -1595,7 +1595,7 @@ class TradingController extends GetxController {
         print('⚠️ TradingController: Error playing trade close sound: $e');
       }
     } catch (e) {
-      _setError('Failed to close profitable positions: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_profitable_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1613,7 +1613,7 @@ class TradingController extends GetxController {
       }
 
       if (accountToUse.isEmpty) {
-        _setError('No MT5 account found to close positions');
+        _setError(TranslationUtils.tr('trading_controller_no_mt5_account_to_close'));
         return;
       }
 
@@ -1633,7 +1633,7 @@ class TradingController extends GetxController {
 
         if (!response.success) {
           _setError(
-            'Failed to close some losing positions: ${response.message}',
+            TranslationUtils.trArgs('trading_controller_close_some_losing_failed', {'error': '${response.message}'}),
           );
           return;
         }
@@ -1651,7 +1651,7 @@ class TradingController extends GetxController {
       // ✅ FIX: Call update() for GetBuilder compatibility
       update();
 
-      _setSuccess('All losing positions closed successfully');
+      _setSuccess(TranslationUtils.tr('trading_controller_all_losing_closed'));
 
       // Play trade close sound when positions are closed successfully
       try {
@@ -1663,7 +1663,7 @@ class TradingController extends GetxController {
         print('⚠️ TradingController: Error playing trade close sound: $e');
       }
     } catch (e) {
-      _setError('Failed to close losing positions: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_losing_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1681,7 +1681,7 @@ class TradingController extends GetxController {
       }
 
       if (accountToUse.isEmpty) {
-        _setError('No MT5 account found to close positions');
+        _setError(TranslationUtils.tr('trading_controller_no_mt5_account_to_close'));
         return;
       }
 
@@ -1700,7 +1700,7 @@ class TradingController extends GetxController {
         );
 
         if (!response.success) {
-          _setError('Failed to close some long positions: ${response.message}');
+          _setError(TranslationUtils.trArgs('trading_controller_close_some_long_failed', {'error': '${response.message}'}));
           return;
         }
       }
@@ -1710,7 +1710,7 @@ class TradingController extends GetxController {
           _marketPositions.where((p) => p.action != 'Buy').toList();
       _marketPositions.refresh();
 
-      _setSuccess('All long positions closed successfully');
+      _setSuccess(TranslationUtils.tr('trading_controller_all_long_closed'));
 
       // Play trade close sound when positions are closed successfully
       try {
@@ -1722,7 +1722,7 @@ class TradingController extends GetxController {
         print('⚠️ TradingController: Error playing trade close sound: $e');
       }
     } catch (e) {
-      _setError('Failed to close long positions: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_long_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1740,7 +1740,7 @@ class TradingController extends GetxController {
       }
 
       if (accountToUse.isEmpty) {
-        _setError('No MT5 account found to close positions');
+        _setError(TranslationUtils.tr('trading_controller_no_mt5_account_to_close'));
         return;
       }
 
@@ -1760,7 +1760,7 @@ class TradingController extends GetxController {
 
         if (!response.success) {
           _setError(
-            'Failed to close some short positions: ${response.message}',
+            TranslationUtils.trArgs('trading_controller_close_some_short_failed', {'error': '${response.message}'}),
           );
           return;
         }
@@ -1771,7 +1771,7 @@ class TradingController extends GetxController {
           _marketPositions.where((p) => p.action != 'Sell').toList();
       _marketPositions.refresh();
 
-      _setSuccess('All short positions closed successfully');
+      _setSuccess(TranslationUtils.tr('trading_controller_all_short_closed'));
 
       // Play trade close sound when positions are closed successfully
       try {
@@ -1783,7 +1783,7 @@ class TradingController extends GetxController {
         print('⚠️ TradingController: Error playing trade close sound: $e');
       }
     } catch (e) {
-      _setError('Failed to close short positions: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_short_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -1949,7 +1949,7 @@ class TradingController extends GetxController {
         // Trigger full UI rebuild
         update();
 
-        _setSuccess('Position closed successfully');
+        _setSuccess(TranslationUtils.tr('trading_controller_position_closed_success'));
 
         // Play trade close sound
         try {
@@ -1960,12 +1960,12 @@ class TradingController extends GetxController {
       } else {
         // Failure: Un-mark as deleted so it can resume receiving WebSocket updates
         _deletedPositionIds.remove(positionId.toString());
-        _setError(response.message ?? 'Failed to close position');
+        _setError(response.message ?? TranslationUtils.tr('trading_controller_close_position_failed'));
       }
     } catch (e) {
       // Error: Un-mark as deleted
       _deletedPositionIds.remove(positionId.toString());
-      _setError('Failed to close position: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_close_position_failed_error', {'error': '$e'}));
     } finally {
       _setLoading(false);
     }
@@ -2018,7 +2018,7 @@ class TradingController extends GetxController {
         // Trigger full UI rebuild
         update();
 
-        _setSuccess('Order cancelled successfully');
+        _setSuccess(TranslationUtils.tr('trading_controller_order_cancelled_success'));
       } else {
         // Check if error is "not found" - means order was already closed
         final errorMessage = response.message?.toLowerCase() ?? '';
@@ -2032,7 +2032,7 @@ class TradingController extends GetxController {
         } else {
           // Real error: Un-mark as deleted
           _deletedPendingOrderIds.remove(orderId);
-          _setError(response.message ?? 'Failed to cancel order');
+          _setError(response.message ?? TranslationUtils.tr('trading_controller_cancel_order_failed'));
         }
       }
     } catch (e) {
@@ -2046,7 +2046,7 @@ class TradingController extends GetxController {
         _pendingPositions.refresh();
         update();
       } else {
-        _setError('Failed to cancel order: $e');
+        _setError(TranslationUtils.trArgs('trading_controller_cancel_order_failed_error', {'error': '$e'}));
       }
     } finally {
       // Remove from tracking set after a short delay
@@ -2069,7 +2069,7 @@ class TradingController extends GetxController {
       _clearError();
 
       if (orderIds.isEmpty) {
-        _setError('No orders to close');
+        _setError(TranslationUtils.tr('trading_controller_no_orders_to_close'));
         return;
       }
 
@@ -2113,7 +2113,7 @@ class TradingController extends GetxController {
         // Use API response message if available, otherwise use default
         _setSuccess(
           response.message ??
-              '${existingOrders.length} orders cancelled successfully',
+              TranslationUtils.trArgs('trading_controller_orders_cancelled_success', {'count': '${existingOrders.length}'}),
         );
 
         // Remove from list immediately after successful API call
@@ -2135,7 +2135,7 @@ class TradingController extends GetxController {
           _pendingPositions.refresh(); // Force UI update
         } else {
           // Real error - show it
-          _setError(response.message ?? 'Failed to cancel orders');
+          _setError(response.message ?? TranslationUtils.tr('trading_controller_cancel_orders_failed'));
         }
       }
     } catch (e) {
@@ -2152,7 +2152,7 @@ class TradingController extends GetxController {
         }
       } else {
         // Real error - show it
-        _setError('Failed to cancel orders: $e');
+        _setError(TranslationUtils.trArgs('trading_controller_cancel_orders_failed_error', {'error': '$e'}));
       }
     } finally {
       // Remove all orders from tracking set after a short delay
@@ -2251,10 +2251,10 @@ class TradingController extends GetxController {
         // Update closed positions for compatibility with existing UI
         _updateClosedPositionsFromHistory();
       } else {
-        _setError(response.message ?? 'Failed to load trade history');
+        _setError(response.message ?? TranslationUtils.tr('trading_controller_load_history_failed'));
       }
     } catch (e) {
-      _setError('Failed to load trade history: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_load_history_failed_error', {'error': '$e'}));
     } finally {
       _isLoadingHistory.value = false;
     }
@@ -2755,14 +2755,14 @@ class TradingController extends GetxController {
 
       // Validate inputs
       if (symbol.isEmpty) {
-        _setError('Symbol is required');
+        _setError(TranslationUtils.tr('trading_controller_symbol_required'));
         return false;
       }
 
       if (volume.isEmpty ||
           double.tryParse(volume) == null ||
           double.parse(volume) <= 0) {
-        _setError('Please add lot size!!');
+        _setError(TranslationUtils.tr('trading_controller_add_lot_size'));
         return false;
       }
 
@@ -2875,16 +2875,16 @@ API Response:
           // Don't fail the order if audio fails
         }
 
-        _setSuccess('Order placed successfully');
+        _setSuccess(TranslationUtils.tr('chart_order_placed_success'));
         return true;
       } else {
         AppLogger.error('Failed to place order: ${response.message}');
-        _setError(response.message ?? 'Failed to place order');
+        _setError(response.message ?? TranslationUtils.tr('chart_order_place_failed'));
         return false;
       }
     } catch (e) {
       AppLogger.error('Exception placing order: $e', error: e);
-      _setError('Failed to place order: $e');
+      _setError(TranslationUtils.trArgs('trading_controller_place_order_failed_error', {'error': '$e'}));
       return false;
     } finally {
       _setLoading(false);

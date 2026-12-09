@@ -331,13 +331,13 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
     final latestVersion = controller.statusData.value?.appVersion ?? controller.latestVersion.value;
     switch (_state) {
       case UpdateDialogState.downloading:
-        return 'Downloading Update';
+        return TranslationUtils.tr('force_update_dialog_downloading_update');
       case UpdateDialogState.installing:
         return TranslationUtils.tr('force_update_dialog_ready_to_install_2');
       case UpdateDialogState.openingStore:
         return TranslationUtils.tr('force_update_dialog_opening_app_store');
       case UpdateDialogState.error:
-        return 'Download Failed';
+        return TranslationUtils.tr('force_update_dialog_download_failed');
       case UpdateDialogState.idle:
         return TranslationUtils.trArgs('force_update_dialog_update_available', {'latest_version': '${latestVersion}'});
     }
@@ -346,13 +346,13 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
   String _getSubtitle(String latestVersion) {
     switch (_state) {
       case UpdateDialogState.downloading:
-        return _downloadedSizeLabel ?? 'Please wait...';
+        return _downloadedSizeLabel ?? TranslationUtils.tr('force_update_dialog_please_wait');
       case UpdateDialogState.installing:
         return TranslationUtils.tr('force_update_dialog_tap_install_in_the_system_prompt');
       case UpdateDialogState.openingStore:
         return TranslationUtils.tr('force_update_dialog_taking_you_to_the_app_store');
       case UpdateDialogState.error:
-        return _downloadError ?? 'Something went wrong.';
+        return _downloadError ?? TranslationUtils.tr('force_update_dialog_something_went_wrong');
       case UpdateDialogState.idle:
         return TranslationUtils.trArgs('force_update_dialog_version_is_ready_update_now_for', {'latest_version': '$latestVersion'});
     }

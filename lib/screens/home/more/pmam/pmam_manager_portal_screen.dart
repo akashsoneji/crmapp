@@ -326,7 +326,9 @@ class _PmamManagerPortalScreenState extends State<PmamManagerPortalScreen>
                           final invId =
                               int.tryParse(inv['id']?.toString() ?? '') ?? 0;
                           final name =
-                              (inv['investor_name'] ?? 'Unknown').toString();
+                              (inv['investor_name'] ??
+                                      TranslationUtils.tr('ib_status_unknown'))
+                                  .toString();
                           final email =
                               (inv['investor_email'] ?? '').toString();
                           final account =
@@ -716,7 +718,9 @@ class _PmamManagerPortalScreenState extends State<PmamManagerPortalScreen>
               onEdit: () => _openEditPlan(p),
               onPauseResume: (isPaused) => _confirmPauseResume(
                 planId: planId,
-                planName: (p['plan_name'] ?? 'Plan').toString(),
+                planName: (p['plan_name'] ??
+                        TranslationUtils.tr('pmam_plan_label'))
+                    .toString(),
                 isPaused: isPaused,
               ),
               onInactivate: () => _ctrl.inactivatePlan(planId),
@@ -994,7 +998,9 @@ class _ManagerPlanCard extends StatelessWidget {
           AppColors.textGrey,
         ),
     };
-    final name = (plan['plan_name'] ?? 'Unnamed Plan').toString();
+    final name = (plan['plan_name'] ??
+            TranslationUtils.tr('my_plans_tab_unnamed_plan'))
+        .toString();
     final account =
         '${plan['trading_account_number'] ?? plan['trading_account_id'] ?? '-'}';
     final locked = plan['total_locked'] ?? plan['total_locked_aum'];

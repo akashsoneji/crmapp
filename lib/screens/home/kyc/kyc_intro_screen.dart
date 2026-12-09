@@ -111,8 +111,8 @@ class KycIntroScreen extends StatelessWidget {
                           stageCompletion?.mobileVerified == true &&
                                   stageCompletion?.emailVerified == true &&
                                   stageCompletion?.personalDetails == true
-                              ? 'Completed'
-                              : 'Incomplete',
+                              ? TranslationUtils.tr('transaction_history_completed')
+                              : TranslationUtils.tr('kyc_intro_screen_incomplete'),
                       backgroundColor:
                           stageCompletion?.mobileVerified == true &&
                                   stageCompletion?.emailVerified == true &&
@@ -134,9 +134,9 @@ class KycIntroScreen extends StatelessWidget {
                               ? AppColors.green
                               : AppColors.primary,
                       features: [
-                        'Deposit up to \$2000 within 14 days',
-                        'Limited deposit methods',
-                        'Live & demo trading',
+                        TranslationUtils.tr('kyc_intro_screen_deposit_up_to_2000'),
+                        TranslationUtils.tr('kyc_intro_screen_limited_deposit_methods'),
+                        TranslationUtils.tr('kyc_intro_screen_live_demo_trading'),
                       ],
                       isActive:
                           stageCompletion?.mobileVerified == true &&
@@ -155,8 +155,8 @@ class KycIntroScreen extends StatelessWidget {
                       status:
                           stageCompletion?.identityVerified == true &&
                                   stageCompletion?.addressProofVerified == true
-                              ? 'Completed'
-                              : 'Incomplete',
+                              ? TranslationUtils.tr('transaction_history_completed')
+                              : TranslationUtils.tr('kyc_intro_screen_incomplete'),
                       backgroundColor:
                           stageCompletion?.identityVerified == true &&
                                   stageCompletion?.addressProofVerified == true
@@ -181,9 +181,9 @@ class KycIntroScreen extends StatelessWidget {
                               ? AppColors.primary.withAlpha(1000)
                               : AppColors.textGrey!,
                       features: [
-                        'Unlimited deposits',
-                        'Global and local payments',
-                        'Withdrawals',
+                        TranslationUtils.tr('kyc_intro_screen_unlimited_deposits'),
+                        TranslationUtils.tr('kyc_intro_screen_global_local_payments'),
+                        TranslationUtils.tr('transaction_history_withdrawals'),
                       ],
                       isActive: stageCompletion?.identityVerified == true,
                     ),
@@ -198,10 +198,10 @@ class KycIntroScreen extends StatelessWidget {
                       ),
                       status:
                           stageCompletion?.addressProofVerified == true
-                              ? 'Completed'
+                              ? TranslationUtils.tr('transaction_history_completed')
                               : stageCompletion?.identityVerified == true
-                              ? 'Available'
-                              : 'Locked',
+                              ? TranslationUtils.tr('ibm_available')
+                              : TranslationUtils.tr('kyc_intro_screen_locked'),
                       textColor:
                           stageCompletion?.addressProofVerified == true
                               ? AppColors.green
@@ -221,9 +221,9 @@ class KycIntroScreen extends StatelessWidget {
                               ? AppColors.primary
                               : AppColors.textGrey!,
                       features: [
-                        'Unlimited deposits',
-                        'Global and local payments',
-                        'Withdrawals',
+                        TranslationUtils.tr('kyc_intro_screen_unlimited_deposits'),
+                        TranslationUtils.tr('kyc_intro_screen_global_local_payments'),
+                        TranslationUtils.tr('transaction_history_withdrawals'),
                       ],
                       isActive: stageCompletion?.identityVerified == true,
                     ),

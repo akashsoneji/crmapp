@@ -1090,7 +1090,9 @@ class _MyCommissionTabState extends State<MyCommissionTab> {
       );
     }
     final planInner = plan['plan'] is Map ? plan['plan'] as Map : null;
-    final name = (planInner?['name'] ?? plan['name'] ?? 'Commission plan')
+    final name = (planInner?['name'] ??
+            plan['name'] ??
+            TranslationUtils.tr('ibm_commission_plan'))
         .toString();
     final rawGroups = plan['groups'] ?? planInner?['groups'] ?? const [];
     final List groups = rawGroups is List ? rawGroups : const [];
@@ -1114,7 +1116,10 @@ class _MyCommissionTabState extends State<MyCommissionTab> {
         else
           ...groups.whereType<Map>().map((g) {
             final gName =
-                (g['name'] ?? g['symbol_group'] ?? 'Group').toString();
+                (g['name'] ??
+                        g['symbol_group'] ??
+                        TranslationUtils.tr('ibm_wallet_screen_group'))
+                    .toString();
             final rawRates = g['rates'];
             final List rates = rawRates is List ? rawRates : const [];
             return Container(
@@ -1205,7 +1210,11 @@ class _MyCommissionTabState extends State<MyCommissionTab> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        (r['category'] ?? 'Unknown').toString(),
+                                        (r['category'] ??
+                                                TranslationUtils.tr(
+                                                  'ib_status_unknown',
+                                                ))
+                                            .toString(),
                                         style: TextStyle(
                                           fontSize: 13.sp,
                                           color: AppColors.textPrimary,
@@ -1263,7 +1272,10 @@ class _MyCommissionTabState extends State<MyCommissionTab> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              (o['symbol'] ?? 'Unknown')
+                                              (o['symbol'] ??
+                                                      TranslationUtils.tr(
+                                                        'ib_status_unknown',
+                                                      ))
                                                   .toString(),
                                               style: TextStyle(
                                                 fontSize: 13.sp,

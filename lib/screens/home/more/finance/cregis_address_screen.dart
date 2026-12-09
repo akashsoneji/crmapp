@@ -39,7 +39,9 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
   Timer? _pollingTimer;
   DateTime? _pollingStartedAt;
   bool _resolved = false; // set once success/timeout/cancel fires
-  String _statusText = 'Waiting for payment...';
+  String _statusText = TranslationUtils.tr(
+    'cregis_address_screen_waiting_for_payment',
+  );
   bool _isPolling = true;
   int _pollAttempts = 0;
 
@@ -107,8 +109,10 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
         if (mounted) {
           setState(() {
             final remaining = _maxWaitSeconds - elapsed;
-            _statusText =
-                'Waiting for payment... (${remaining}s, attempt $_pollAttempts)';
+            _statusText = TranslationUtils.trArgs(
+              'cregis_address_screen_waiting_for_payment_attempt',
+              {'seconds': '$remaining', 'attempt': '$_pollAttempts'},
+            );
           });
         }
 
@@ -146,7 +150,9 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
     if (mounted) {
       setState(() {
         _isPolling = false;
-        _statusText = 'Deposit confirmed!';
+        _statusText = TranslationUtils.tr(
+          'cregis_address_screen_deposit_confirmed',
+        );
       });
     }
     CustomToastService.showSuccess(
@@ -171,8 +177,9 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
     if (mounted) {
       setState(() {
         _isPolling = false;
-        _statusText =
-            'Transaction is processing. Check Transaction History for status.';
+        _statusText = TranslationUtils.tr(
+          'cregis_address_screen_transaction_processing_check_history',
+        );
       });
     }
     CustomToastService.showWarning(
@@ -195,9 +202,8 @@ class _CregisAddressScreenState extends State<CregisAddressScreen> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         title:  Text(TranslationUtils.tr('cregis_address_screen_cancel_payment')),
-        content: const Text(
-          'Are you sure you want to cancel this payment? The transaction '
-          'will not be processed and you will be returned to the home screen.',
+        content: Text(
+          TranslationUtils.tr('cregis_address_screen_cancel_payment_confirm'),
         ),
         actions: [
           TextButton(

@@ -154,11 +154,26 @@ class _ChooseAccountScreenState extends State<ChooseAccountScreen> {
 
   Widget _buildAccountCard(PlanModel accountType) {
     final List<MapEntry<String, String>> specs = [
-      MapEntry('Spread from', accountType.spread?.toString() ?? ''),
-      MapEntry('Min deposit', accountType.minimumDeposit ?? ''),
-      MapEntry('Maximum leverage', accountType.leverage ?? ''),
-      MapEntry('Margin call', accountType.marginCallLevel ?? ''),
-      MapEntry('Stop Out level', accountType.stopOutLevel ?? ''),
+      MapEntry(
+        TranslationUtils.tr('choose_account_screen_spread_from'),
+        accountType.spread?.toString() ?? '',
+      ),
+      MapEntry(
+        TranslationUtils.tr('choose_account_screen_min_deposit'),
+        accountType.minimumDeposit ?? '',
+      ),
+      MapEntry(
+        TranslationUtils.tr('choose_account_screen_maximum_leverage'),
+        accountType.leverage ?? '',
+      ),
+      MapEntry(
+        TranslationUtils.tr('choose_account_screen_margin_call'),
+        accountType.marginCallLevel ?? '',
+      ),
+      MapEntry(
+        TranslationUtils.tr('choose_account_screen_stop_out_level'),
+        accountType.stopOutLevel ?? '',
+      ),
       for (final property in accountType.customProperties)
         MapEntry(property.label, property.value),
     ];
@@ -189,7 +204,7 @@ class _ChooseAccountScreenState extends State<ChooseAccountScreen> {
           _buildSpecTiles(specs),
           if (instruments.isNotEmpty) ...[
             SizedBox(height: 6.h),
-            _buildSpecTile('Instruments', instruments),
+            _buildSpecTile(TranslationUtils.tr('instruments_title'), instruments),
           ],
           SizedBox(height: 10.h),
           SizedBox(

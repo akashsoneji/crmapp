@@ -1415,7 +1415,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
         children: [
           // Take Profit with Switch
           _buildSwitchTile(
-            'Take Profit',
+            TranslationUtils.tr('take_profit'),
             takeProfitEnabled,
             onChanged: (value) {
               setState(() {
@@ -1492,7 +1492,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                     // Use cached value during recalculation to prevent text disappearing
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return _buildPnLDisplay(
-                        'Potential Profit at TP',
+                        TranslationUtils.tr('close_position_screen_potential_profit_at_tp'),
                         _lastTPPnL,
                         isProfit: true,
                       );
@@ -1502,7 +1502,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                       _lastTPPnL = snapshot.data;
                     }
                     return _buildPnLDisplay(
-                      'Potential Profit at TP',
+                      TranslationUtils.tr('close_position_screen_potential_profit_at_tp'),
                       snapshot.data ?? _lastTPPnL,
                       isProfit: true,
                     );
@@ -1516,7 +1516,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
 
           // Stop Loss with Switch
           _buildSwitchTile(
-            'Stop Loss',
+            TranslationUtils.tr('stop_loss'),
             stopLossEnabled,
             onChanged: (value) {
               setState(() {
@@ -1584,7 +1584,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                     // Use cached value during recalculation to prevent text disappearing
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return _buildPnLDisplay(
-                        'Potential Loss at SL',
+                        TranslationUtils.tr('close_position_screen_potential_loss_at_sl'),
                         _lastSLPnL,
                         isProfit: false,
                       );
@@ -1594,7 +1594,7 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
                       _lastSLPnL = snapshot.data;
                     }
                     return _buildPnLDisplay(
-                      'Potential Loss at SL',
+                      TranslationUtils.tr('close_position_screen_potential_loss_at_sl'),
                       snapshot.data ?? _lastSLPnL,
                       isProfit: false,
                     );
@@ -1764,20 +1764,20 @@ class _ClosePositionScreenState extends State<ClosePositionScreen> {
     String buttonText;
     if (hasTPSL && isSLTPModified) {
       // SL/TP has been modified - show "Modify POSITION"
-      buttonText = 'MODIFY POSITION';
+      buttonText = TranslationUtils.tr('close_position_screen_modify_position');
     } else if (hasTPSL && !isSLTPModified) {
       // SL/TP enabled but not modified - show "Close Trade"
-      buttonText = 'CLOSE TRADE';
+      buttonText = TranslationUtils.tr('close_position_screen_close_trade_upper');
     } else if (isPartialClose) {
       buttonText =
           isPositive
-              ? 'Close ${PrecisionHelper.formatVolume(closeVolume)} Lots with Profit +$formattedProfitLoss'
-              : 'Close ${PrecisionHelper.formatVolume(closeVolume)} Lots with Loss $formattedProfitLoss';
+              ? TranslationUtils.trArgs('close_position_screen_close_lots_with_profit', {'volume': PrecisionHelper.formatVolume(closeVolume), 'amount': '$formattedProfitLoss'})
+              : TranslationUtils.trArgs('close_position_screen_close_lots_with_loss', {'volume': PrecisionHelper.formatVolume(closeVolume), 'amount': '$formattedProfitLoss'});
     } else {
       buttonText =
           isPositive
-              ? 'Close with Profit +$formattedProfitLoss'
-              : 'Close with Loss $formattedProfitLoss';
+              ? TranslationUtils.trArgs('close_position_screen_close_with_profit', {'amount': '$formattedProfitLoss'})
+              : TranslationUtils.trArgs('close_position_screen_close_with_loss', {'amount': '$formattedProfitLoss'});
     }
 
     // Check if SL/TP values are valid (20 points from current price)

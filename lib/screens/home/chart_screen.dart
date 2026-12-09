@@ -3770,7 +3770,7 @@ Placing Order:
 
         // Take Profit
         _buildSwitchTile(
-          'Take Profit',
+          TranslationUtils.tr('trade_take_profit'),
           _takeProfitEnabled,
           onChanged: (value) {
             _takeProfitEnabled.value = value;
@@ -4003,7 +4003,7 @@ Placing Order:
 
         // Stop Loss
         _buildSwitchTile(
-          'Stop Loss',
+          TranslationUtils.tr('trade_stop_loss'),
           _stopLossEnabled,
           onChanged: (value) {
             _stopLossEnabled.value = value;
@@ -4316,7 +4316,8 @@ Placing Order:
         // Don't force reconnect as it clears prices - prices will update naturally via WebSocket
       } else {
         // Show error notification
-        final errorMessage = result['error'] ?? 'Failed to place order';
+        final errorMessage =
+            result['error'] ?? TranslationUtils.tr('chart_order_place_failed');
         if (Get.isRegistered<AppNotificationController>()) {
           Get.find<AppNotificationController>().showError(
             message: errorMessage,
@@ -4940,7 +4941,7 @@ Placing Order:
             if (expanded) ...[
               SizedBox(height: 8.h),
               _buildSwitchTile(
-                'Trailing stop',
+                TranslationUtils.tr('trading_order_trailing_stop'),
                 _trailingStopEnabled,
                 onChanged: (value) {
                   _trailingStopEnabled.value = value;
@@ -4963,7 +4964,7 @@ Placing Order:
               ),
 
               _buildSwitchTile(
-                'Break even',
+                TranslationUtils.tr('trading_order_break_even'),
                 _breakEvenEnabled,
                 onChanged: (value) {
                   _breakEvenEnabled.value = value;
@@ -4991,7 +4992,7 @@ Placing Order:
                       ? Column(
                         children: [
                           _buildSwitchTile(
-                            'Order expiration',
+                            TranslationUtils.tr('chart_screen_order_expiration'),
                             _orderExpirationEnabled,
                             onChanged: (value) {
                               _orderExpirationEnabled.value = value;
@@ -5444,10 +5445,10 @@ Placing Order:
           return '$time +$value% S:${value.split('.')[0]}.${value.split('.')[1]}';
         } else {
           // Show market closed
-          return 'Market closed';
+          return TranslationUtils.tr('chart_screen_market_closed');
         }
       }
     }
-    return 'Market closed';
+    return TranslationUtils.tr('chart_screen_market_closed');
   }
 }

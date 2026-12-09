@@ -264,10 +264,12 @@ class MyContestEntryCard extends StatelessWidget {
 
   String _monthName(int m) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'month_short_jan', 'month_short_feb', 'month_short_mar',
+      'month_short_apr', 'month_short_may', 'month_short_jun',
+      'month_short_jul', 'month_short_aug', 'month_short_sep',
+      'month_short_oct', 'month_short_nov', 'month_short_dec',
     ];
-    return months[m - 1];
+    return TranslationUtils.tr(months[m - 1]);
   }
 }
 

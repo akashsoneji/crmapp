@@ -69,13 +69,13 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
   String _getStatusLabel(String? status) {
     switch (status?.toLowerCase()) {
       case 'inreview':
-        return 'In Review';
+        return TranslationUtils.tr('ibm_in_review');
       case 'approved':
-        return 'Approved';
+        return TranslationUtils.tr('ibm_status_approved');
       case 'rejected':
-        return 'Rejected';
+        return TranslationUtils.tr('ibm_status_rejected');
       default:
-        return status ?? 'Unknown';
+        return status ?? TranslationUtils.tr('ib_status_unknown');
     }
   }
 
@@ -194,7 +194,14 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                                 : null,
                       ),
                       child: Text(
-                        status,
+                        TranslationUtils.tr(
+                          const {
+                            'All': 'common_all',
+                            'In Review': 'ibm_in_review',
+                            'Approved': 'ibm_status_approved',
+                            'Rejected': 'ibm_status_rejected',
+                          }[status]!,
+                        ),
                         style: TextStyle(
                           color: isSelected ? AppColors.whiteColor : AppColors.textGrey,
                           fontWeight:
@@ -274,7 +281,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
     final assignedPlan =
         (request.assignedPlan ?? '').isNotEmpty
             ? request.assignedPlan!
-            : 'Not Assigned';
+            : TranslationUtils.tr('ib_requests_screen_not_assigned');
 
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
@@ -558,7 +565,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
                     SizedBox(height: 16.h),
 
                     // Structure type
-                    _requiredLabel('Structure Type'),
+                    _requiredLabel(TranslationUtils.tr('ib_requests_screen_structure_type')),
                     SizedBox(height: 8.h),
 
                     Container(
@@ -580,7 +587,9 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
 
                     SizedBox(height: 20.h),
 
-                    _requiredLabel('Select Standard Group'),
+                    _requiredLabel(
+                      TranslationUtils.tr('ib_requests_screen_select_standard_group'),
+                    ),
                     SizedBox(height: 8.h),
 
                     Obx(() {
@@ -633,7 +642,7 @@ class _IBRequestsScreenState extends State<IBRequestsScreen> {
 
                     SizedBox(height: 16.h),
 
-                    _requiredLabel('Approval Reason'),
+                    _requiredLabel(TranslationUtils.tr('ib_requests_screen_approval_reason')),
                     SizedBox(height: 8.h),
 
                     TextField(

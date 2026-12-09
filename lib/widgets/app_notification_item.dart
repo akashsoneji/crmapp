@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:crm_app/constants/color.dart';
 import 'package:crm_app/models/app_notification.dart';
+import 'package:crm_app/services/language_service.dart';
 import 'package:crm_app/utils/precision_helper.dart';
 
 /// Individual notification widget for app-wide notifications
@@ -25,7 +26,11 @@ class AppNotificationItem extends StatelessWidget {
 
   /// Build trading notification (for chart screen compatibility)
   Widget _buildTradingNotification() {
-    final typeText = notification.tradeType?.toLowerCase() == 'buy' ? 'Buy' : 'Sell';
+    final typeText = TranslationUtils.tr(
+      notification.tradeType?.toLowerCase() == 'buy'
+          ? 'general_buy'
+          : 'general_sell',
+    );
 
     // Determine background color based on status
     Color backgroundColor;
@@ -41,12 +46,12 @@ class AppNotificationItem extends StatelessWidget {
       case NotificationStatus.success:
         backgroundColor = AppColors.primary;
         leftBorderColor = AppColors.success;
-        statusText = 'Done';
+        statusText = TranslationUtils.tr('tw_done');
         break;
       case NotificationStatus.error:
         backgroundColor = AppColors.primary;
         leftBorderColor = AppColors.error;
-        statusText = 'Error';
+        statusText = TranslationUtils.tr('general_error');
         break;
     }
 

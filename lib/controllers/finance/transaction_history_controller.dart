@@ -709,7 +709,7 @@ class TransactionHistoryController extends GetxController {
         print('📦 Data: ${response.data}');
         print('═══════════════════════════════════════════════════════════\n');
         _errorMessage.value =
-            response.message ?? "Failed to fetch user transactions";
+            response.message ?? TranslationUtils.tr('transaction_history_controller_fetch_failed');
         CustomToastService.showError(message: _errorMessage.value);
       }
     } catch (e, t) {

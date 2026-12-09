@@ -176,7 +176,7 @@ class ApiService {
         final connectivityResult = await Connectivity().checkConnectivity();
         if (connectivityResult.contains(ConnectivityResult.none)) {
           return ApiResponse.error(
-            'No internet connection. Please check your network.',
+            TranslationUtils.tr('api_service_no_internet_connection'),
           );
         }
       }
@@ -380,7 +380,7 @@ class ApiService {
           response.statusCode == 307 ||
           response.statusCode == 308) {
         return ApiResponse.error(
-          'Request was redirected (${response.statusCode}). Please login again and retry.',
+          TranslationUtils.trArgs('api_service_request_redirected', {'code': '${response.statusCode}'}),
         );
       }
 
@@ -458,7 +458,7 @@ class ApiService {
           response.statusCode == 307 ||
           response.statusCode == 308) {
         return ApiResponse.error(
-          'Request was redirected (${response.statusCode}). Please login again and retry.',
+          TranslationUtils.trArgs('api_service_request_redirected', {'code': '${response.statusCode}'}),
         );
       }
 
@@ -668,7 +668,7 @@ class ApiService {
             responseData['message'] ??
             responseData['error'] ??
             responseData['error_message'] ??
-            'Request failed';
+            TranslationUtils.tr('ibm_request_failed');
 
         // Treat as error if:
         // 1. status is explicitly false
@@ -735,7 +735,7 @@ class ApiService {
       print('❌ Error parsing API response: $e');
       print('   Response body: $responseBody');
       return ApiResponse.error(
-        'Failed to parse response: $e',
+        TranslationUtils.trArgs('api_service_parse_response_failed', {'error': '$e'}),
         statusCode: statusCode,
       );
     }
@@ -874,7 +874,7 @@ class ApiService {
 
   static ApiResponse _handleError(dynamic e) {
     if (e is http.ClientException || e is Exception) {
-      return ApiResponse.error('Network error. Please check your connection.');
+      return ApiResponse.error(TranslationUtils.tr('error_network'));
     } else if (e is http.Response) {
       if (e.statusCode == 401) {
         // ✅ FIX: Check if we should retry before logging out
@@ -912,7 +912,7 @@ class ApiService {
         // Parse the response body to get the actual error message
         try {
           final errorData = jsonDecode(e.body);
-          String errorMessage = 'Unauthorized. Please login again.';
+          String errorMessage = TranslationUtils.tr('api_service_unauthorized_login_again');
 
           if (errorData is Map<String, dynamic>) {
             errorMessage = errorData['message'] ?? errorMessage;
@@ -925,16 +925,16 @@ class ApiService {
         } catch (parseError) {
           // If parsing fails, use default message
           _handleUnauthenticatedError(
-            'Your session has expired. Please login again.',
+            TranslationUtils.tr('api_service_session_expired_login_again'),
           );
-          return ApiResponse.error('Unauthorized. Please login again.');
+          return ApiResponse.error(TranslationUtils.tr('api_service_unauthorized_login_again'));
         }
       }
 
       // Handle other HTTP errors
       try {
         final errorData = jsonDecode(e.body);
-        String errorMessage = 'Unexpected error occurred.';
+        String errorMessage = TranslationUtils.tr('api_service_unexpected_error');
         dynamic errorDetails;
 
         if (errorData is Map<String, dynamic>) {
@@ -953,10 +953,10 @@ class ApiService {
 
         return ApiResponse.error(errorMessage, data: errorDetails);
       } catch (parseError) {
-        return ApiResponse.error('Unexpected error occurred.');
+        return ApiResponse.error(TranslationUtils.tr('api_service_unexpected_error'));
       }
     } else {
-      return ApiResponse.error('Unexpected error occurred.');
+      return ApiResponse.error(TranslationUtils.tr('api_service_unexpected_error'));
     }
   }
 
@@ -1618,5 +1618,33 @@ class FileCompressionHelper {
 
     if (result == null) return file;
     return File(result.path);
+  }
+
+  /// Re-encodes an image as JPEG with falling quality/size until it is at
+  /// most [maxBytes]. Returns the smallest result, which may still be larger.
+  static Future<File> compressImageToLimit(File file, int maxBytes) async {
+    if (await file.length() <= maxBytes) return file;
+
+    final tempDir = await getTemporaryDirectory();
+    var best = file;
+    var bestSize = await file.length();
+    const attempts = [(85, 2000), (75, 1600), (60, 1280), (45, 1080)];
+    for (final (quality, side) in attempts) {
+      final result = await FlutterImageCompress.compressAndGetFile(
+        file.path,
+        p.join(tempDir.path, 'kyc_${DateTime.now().microsecondsSinceEpoch}.jpg'),
+        quality: quality,
+        minWidth: side,
+        minHeight: side,
+      );
+      if (result == null) continue;
+      final size = await result.length();
+      if (size < bestSize) {
+        best = File(result.path);
+        bestSize = size;
+      }
+      if (size <= maxBytes) break;
+    }
+    return best;
   }
 }

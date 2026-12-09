@@ -34,10 +34,10 @@ class ContestJoinCard extends StatelessWidget {
             : AppColors.warning;
 
     final tagLabel = ended
-        ? 'ENDED'
+        ? TranslationUtils.tr('contest_join_card_ended')
         : live
-            ? '● LIVE NOW'
-            : 'UPCOMING';
+            ? '● ${TranslationUtils.tr('contest_join_card_live_now')}'
+            : TranslationUtils.tr('copy_trading_upcoming_upper');
 
     return Material(
       color: Colors.transparent,
