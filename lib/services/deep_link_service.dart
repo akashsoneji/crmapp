@@ -20,6 +20,7 @@ import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:crm_app/services/tenax_broker_service.dart';
 
 import 'package:crm_app/services/language_service.dart';
+
 /// Broker and referral code carried by a Tenax invite link.
 class DeepLinkIntent {
   const DeepLinkIntent({
@@ -27,6 +28,9 @@ class DeepLinkIntent {
     this.referralCode,
     this.source = sourceLink,
     this.clickId,
+    this.isIbm = false,
+    this.utm = const {},
+    this.landingUrl,
   });
 
   /// `referral_source` values sent with registration and attribution.
@@ -39,29 +43,107 @@ class DeepLinkIntent {
   final String source;
   final String? clickId;
 
-  Map<String, String> toJson() => {
+  /// New partner programme (IB Manager) code, sent as `ibm_link_code`;
+  /// otherwise an old partner / employee / branch code (`ib_affiliate_refcode`).
+  final bool isIbm;
+
+  /// `utm_*` values from the link.
+  final Map<String, String> utm;
+
+  /// The full link that opened the app, sent as `landing_url`.
+  final String? landingUrl;
+
+  /// Query keys of a new partner code, in priority order.
+  static const List<String> ibmCodeKeys = [
+    'ref',
+    'ibm_link_code',
+    'ibm_ref_code',
+  ];
+
+  /// Query keys of an old partner / employee / branch code, in priority order.
+  static const List<String> legacyCodeKeys = [
+    'refcode',
+    'sponsorcode',
+    'ib_affiliate_refcode',
+    'br',
+    'invite',
+  ];
+
+  static const List<String> utmKeys = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_content',
+    'utm_term',
+  ];
+
+  static final RegExp _validCode = RegExp(r'^[A-Za-z0-9._-]{1,64}$');
+
+  Map<String, dynamic> toJson() => {
     'broker_slug': brokerSlug,
     'ref': ?referralCode,
+    'is_ibm': isIbm,
     'source': source,
     'click_id': ?clickId,
+    if (utm.isNotEmpty) 'utm': utm,
+    'landing_url': ?landingUrl,
   };
 
-  /// Builds an intent from `broker` / `broker_slug`, `ref` and `click_id`
-  /// keys, as used by the Play install referrer and the deferred-link match
-  /// API. A stored `source` wins over [source].
+  /// Builds an intent from `broker` / `broker_slug`, a referral code key,
+  /// `click_id` and `utm_*` keys, as used by invite links, the Play install
+  /// referrer and the deferred-link match API. A stored `source` wins over
+  /// [source]; a stored `is_ibm` wins over the key the code came from.
   static DeepLinkIntent? fromParams(
     Map<String, dynamic> params, {
     String source = sourceLink,
+    String? landingUrl,
   }) {
     final slug = _clean(params['broker_slug'] ?? params['broker']);
     if (slug == null) return null;
     final clickId = _clean(params['click_id']);
+    final ibmCode = _firstValid(params, ibmCodeKeys);
+    final code = ibmCode ?? _firstValid(params, legacyCodeKeys);
+    final storedUtm = params['utm'];
     return DeepLinkIntent(
       brokerSlug: slug,
-      referralCode: _clean(params['ref']),
+      referralCode: code,
       source: _clean(params['source']) ?? source,
       clickId: clickId != null && clickId.length <= 64 ? clickId : null,
+      isIbm: params['is_ibm'] is bool
+          ? params['is_ibm'] as bool
+          : ibmCode != null,
+      utm: {
+        for (final key in utmKeys)
+          if (_clean(storedUtm is Map ? storedUtm[key] : params[key])
+              case final value?)
+            key: value,
+      },
+      landingUrl: landingUrl ?? _clean(params['landing_url']),
     );
+  }
+
+  /// Keeps the saved code and UTM when [newer] (same broker) has none, as the
+  /// web does. The landing link follows the code that will be sent.
+  DeepLinkIntent mergedOnto(DeepLinkIntent? older) {
+    if (older == null || older.brokerSlug != brokerSlug) return this;
+    final keepCode = referralCode == null;
+    return DeepLinkIntent(
+      brokerSlug: brokerSlug,
+      referralCode: keepCode ? older.referralCode : referralCode,
+      source: keepCode ? older.source : source,
+      clickId: keepCode ? older.clickId : clickId,
+      isIbm: keepCode ? older.isIbm : isIbm,
+      utm: utm.isEmpty ? older.utm : utm,
+      landingUrl: keepCode ? (older.landingUrl ?? landingUrl) : landingUrl,
+    );
+  }
+
+  static String? _firstValid(Map<String, dynamic> params, List<String> keys) {
+    for (final key in keys) {
+      final value = _clean(params[key]);
+      if (value != null && _validCode.hasMatch(value)) return value;
+    }
+    return null;
   }
 
   static String? _clean(dynamic value) {
@@ -108,10 +190,9 @@ class DeepLinkService {
 
     if (segments.length < 2 || segments.first != _invitePath) return null;
     return DeepLinkIntent.fromParams({
+      ...uri.queryParameters,
       'broker_slug': segments[1],
-      'ref': uri.queryParameters['ref'],
-      'click_id': uri.queryParameters['click_id'],
-    });
+    }, landingUrl: uri.toString());
   }
 
   /// Returns the invite that launched the app or, on the first launch after
@@ -158,18 +239,21 @@ class DeepLinkService {
         final isLoggedIn = await SecureStorageService.isUserLoggedIn();
         await openBrokerFromInvite(intent, isLoggedIn: isLoggedIn);
       },
-      onError: (Object e) => debugPrint('DeepLinkService: link stream error: $e'),
+      onError: (Object e) =>
+          debugPrint('DeepLinkService: link stream error: $e'),
     );
   }
 
+  /// The last link wins; a link without a code or UTM keeps the saved ones.
   Future<void> savePendingReferral(DeepLinkIntent intent) async {
+    final merged = intent.mergedOnto(await getPendingReferral());
     await _storage.write(
       key: _pendingReferralKey,
-      value: jsonEncode(intent.toJson()),
+      value: jsonEncode(merged.toJson()),
     );
     debugPrint(
-      'DeepLinkService: referral saved broker=${intent.brokerSlug} '
-      'ref=${intent.referralCode}',
+      'DeepLinkService: referral saved broker=${merged.brokerSlug} '
+      'ref=${merged.referralCode} ibm=${merged.isIbm}',
     );
   }
 
@@ -192,20 +276,49 @@ class DeepLinkService {
   Future<void> clearPendingReferral() =>
       _storage.delete(key: _pendingReferralKey);
 
-  /// `referral_source` / `referral_click_id` for the register request. Empty
-  /// when [enteredCode] is not the invite's code (the user typed their own).
+  /// Referral, UTM and landing link fields for both register steps. The
+  /// invite's partner code goes as `ibm_link_code`; any other code (old
+  /// partner, employee, branch, or one the user typed) as
+  /// `ib_affiliate_refcode`.
   static Map<String, String> registrationFieldsFor(
     DeepLinkIntent? intent,
     String enteredCode,
   ) {
-    final code = intent?.referralCode;
-    if (intent == null || code == null || code != enteredCode.trim()) {
-      return const {};
-    }
+    final code = enteredCode.trim();
+    final fromLink = intent != null && intent.referralCode == code;
     return {
-      'referral_source': intent.source,
-      'referral_click_id': ?intent.clickId,
+      if (code.isNotEmpty)
+        (fromLink && intent.isIbm ? 'ibm_link_code' : 'ib_affiliate_refcode'):
+            code,
+      if (fromLink) 'referral_source': intent.source,
+      if (fromLink) 'referral_click_id': ?intent.clickId,
+      ...?intent?.utm,
+      'landing_url': ?intent?.landingUrl,
     };
+  }
+
+  final Set<String> _trackedVisits = {};
+
+  /// Counts the invite visit for the partner once per app run, on the
+  /// invite's broker (call it once the API points there). Failures are
+  /// ignored so sign-up is never blocked.
+  Future<void> trackVisit(DeepLinkIntent intent) async {
+    final code = intent.referralCode;
+    if (code == null || !_trackedVisits.add('${intent.brokerSlug}|$code')) {
+      return;
+    }
+    try {
+      if (intent.isIbm) {
+        await ApiService.get(endpoint: ApiConstants.ibmLinkVisit(code));
+      } else {
+        await ApiService.post(
+          endpoint: ApiConstants.trackSponsorVisit,
+          data: {'sponsorcode': code},
+        );
+      }
+    } catch (e) {
+      debugPrint('DeepLinkService: visit tracking failed: $e');
+    }
   }
 
   /// Tells the broker the account was just registered on which invite click
@@ -265,10 +378,9 @@ class DeepLinkService {
         };
       }
 
-      final controller =
-          Get.isRegistered<TenaxBrokerSelectionController>()
-              ? Get.find<TenaxBrokerSelectionController>()
-              : Get.put(TenaxBrokerSelectionController());
+      final controller = Get.isRegistered<TenaxBrokerSelectionController>()
+          ? Get.find<TenaxBrokerSelectionController>()
+          : Get.put(TenaxBrokerSelectionController());
       await controller.selectBroker(broker, routeArguments: routeArguments);
       return true;
     } catch (e) {
@@ -316,10 +428,9 @@ class DeepLinkService {
   /// device against the invite click it logged before the store redirect.
   Future<DeepLinkIntent?> _matchDeferredLink() async {
     final views = PlatformDispatcher.instance.views;
-    final logicalSize =
-        views.isEmpty
-            ? Size.zero
-            : views.first.physicalSize / views.first.devicePixelRatio;
+    final logicalSize = views.isEmpty
+        ? Size.zero
+        : views.first.physicalSize / views.first.devicePixelRatio;
 
     final response = await http
         .post(
@@ -370,7 +481,7 @@ class DeepLinkService {
   Future<bool> _confirmBrokerSwitch() async {
     final confirmed = await Get.dialog<bool>(
       AlertDialog(
-        title:  Text(TranslationUtils.tr('deep_link_service_switch_broker')),
+        title: Text(TranslationUtils.tr('deep_link_service_switch_broker')),
         content: const Text(
           'This invite link is for a different broker. Switch now? You can '
           'return to your current account with the Home button.',
@@ -378,11 +489,11 @@ class DeepLinkService {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child:  Text(TranslationUtils.tr('ticket_cancel')),
+            child: Text(TranslationUtils.tr('ticket_cancel')),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
-            child:  Text(TranslationUtils.tr('deep_link_service_switch')),
+            child: Text(TranslationUtils.tr('deep_link_service_switch')),
           ),
         ],
       ),

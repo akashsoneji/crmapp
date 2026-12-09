@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:country_picker/country_picker.dart';
@@ -132,6 +133,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     final intent = await DeepLinkService.instance.getPendingReferral();
     if (!mounted) return;
     _inviteIntent = intent;
+    if (intent != null) unawaited(DeepLinkService.instance.trackVisit(intent));
     final code = intent?.referralCode;
     if (code == null || _referrerController.text.isNotEmpty) return;
     _referrerController.text = code;
@@ -437,14 +439,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         "accept_terms": true,
       };
 
-      // Add referrer code if provided (optional)
+      // Referrer code (optional), UTM and landing link from the invite
       final referrerCode = _referrerController.text.trim();
-      if (referrerCode.isNotEmpty) {
-        registrationData["ib_affiliate_refcode"] = referrerCode;
-        registrationData.addAll(
-          DeepLinkService.registrationFieldsFor(_inviteIntent, referrerCode),
-        );
-      }
+      registrationData.addAll(
+        DeepLinkService.registrationFieldsFor(_inviteIntent, referrerCode),
+      );
 
       // Step 1: Register user
       final otpVerified = await _authController.register(
@@ -519,14 +518,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       "enable_biometric": _enableBiometricLogin,
     };
 
-    // Add referrer code if provided (optional)
+    // Referrer code (optional), UTM and landing link from the invite
     final referrerCode = _referrerController.text.trim();
-    if (referrerCode.isNotEmpty) {
-      registrationData["ib_affiliate_refcode"] = referrerCode;
-      registrationData.addAll(
-        DeepLinkService.registrationFieldsFor(_inviteIntent, referrerCode),
-      );
-    }
+    registrationData.addAll(
+      DeepLinkService.registrationFieldsFor(_inviteIntent, referrerCode),
+    );
 
     _isNavigating = true;
     try {

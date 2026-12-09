@@ -563,7 +563,7 @@ class AuthServiceImpl extends AuthService {
 
       final response = await ApiService.post(
         endpoint: ApiConstants.register,
-        data: data,
+        data: {'utm_source': 'app', ...data},
       );
 
       // If response failed, check for validation errors in data
@@ -612,7 +612,7 @@ class AuthServiceImpl extends AuthService {
 
       final response = await ApiService.post(
         endpoint: ApiConstants.register,
-        data: data,
+        data: {'utm_source': 'app', ...data},
       );
 
       // If response failed, check for validation errors in data

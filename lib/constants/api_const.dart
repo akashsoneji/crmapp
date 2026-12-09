@@ -340,6 +340,8 @@ class ApiConstants {
   static const String copyTradingPlansSearch = 'copytrading/plans/search';
   static const String deepLinkAttribution = 'deeplink/attribution';
   static const String deepLinkDeferredClaim = 'deeplink/deferred/claim';
+  static const String trackSponsorVisit = '${ajax}ib/track-sponsor-visit';
+  static String ibmLinkVisit(String code) => 'ibm/r/${Uri.encodeComponent(code)}';
   static const String ibActivities = '${ajax}ib/activities';
   static const String ibTreeStructure = '${ajax}ib/tree-structure';
   static const String ibGetIbDetails = '${ajax}ib/get-ib-details/'; // + {userSlug}
