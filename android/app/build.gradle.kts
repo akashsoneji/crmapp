@@ -54,12 +54,12 @@ android {
             res.directories.add("src/tenax/res")
         }
 
-        // TenaxNew is Tenax on the new home design: reuse Tenax's manifest
-        // (deep links). Its res lives in src/tenaxnew/res (a copy of Tenax's),
-        // because prepare_flavor.dart writes launcher icons there and a shared
-        // src/tenax/res would cause duplicate-resource errors.
+        // TenaxNew is Tenax on the new home design with its own manifest
+        // (single-broker sign-up links). Its res lives in src/tenaxnew/res (a
+        // copy of Tenax's), because prepare_flavor.dart writes launcher icons
+        // there and a shared src/tenax/res would cause duplicate-resource errors.
         maybeCreate("tenaxnew").apply {
-            manifest.srcFile("src/tenax/AndroidManifest.xml")
+            manifest.srcFile("src/tenaxnew/AndroidManifest.xml")
         }
     }
 

@@ -658,6 +658,9 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
         } else {
           Get.offAllNamed(AppPages.GET_STARTED);
         }
+        if (DeepLinkService.instance.takeStartupSignUp()) {
+          unawaited(Get.toNamed(AppPages.CREATE_ACCOUNT));
+        }
       }
     } catch (e) {
       print('AuthCheckScreen: Error checking auth status: $e');

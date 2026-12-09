@@ -15,6 +15,7 @@ import 'package:crm_app/constants/api_const.dart';
 import 'package:crm_app/controllers/tenax_broker_selection_controller.dart';
 import 'package:crm_app/flavor_config.dart';
 import 'package:crm_app/models/tenax_broker_model.dart';
+import 'package:crm_app/routes/app_pages.dart';
 import 'package:crm_app/services/api_service.dart';
 import 'package:crm_app/services/secure_storage_service.dart';
 import 'package:crm_app/services/tenax_broker_service.dart';
@@ -195,11 +196,79 @@ class DeepLinkService {
     }, landingUrl: uri.toString());
   }
 
+  /// Single-broker sign-up links on the broker's own host: `/register`,
+  /// `/referral`, `/user/invite/<code>`, and `/` only with `?sponsorcode=`.
+  static DeepLinkIntent? parseSignUpLink(Uri uri) {
+    if (uri.scheme != 'https' || uri.host != _webHost) return null;
+    final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    final query = uri.queryParameters;
+    String? pathCode;
+    switch (segments) {
+      case ['register'] || ['referral']:
+        break;
+      case ['user', 'invite', final code]:
+        pathCode = code;
+      case [] when (query['sponsorcode']?.trim() ?? '').isNotEmpty:
+        break;
+      default:
+        return null;
+    }
+    return DeepLinkIntent.fromParams({
+      'invite': ?pathCode,
+      ...query,
+      'broker_slug': uri.host,
+    }, landingUrl: uri.toString());
+  }
+
+  /// TenaxNew is a single broker on [_webHost].
+  static bool get _signUpLinksEnabled =>
+      FlavorConfig.isTenaxNew() && !FlavorConfig.isMultiBrokerEnabled;
+
+  bool _openSignUpAfterStartup = false;
+
+  /// True once when a sign-up link launched the app for a logged-out user.
+  bool takeStartupSignUp() {
+    final open = _openSignUpAfterStartup;
+    _openSignUpAfterStartup = false;
+    return open;
+  }
+
+  Future<void> _resolveStartupSignUpLink({required bool isLoggedIn}) async {
+    try {
+      final initialUri = await _appLinks.getInitialLink();
+      if (initialUri == null) return;
+      debugPrint('DeepLinkService: launch link received: $initialUri');
+      _launchLinkToSkip = initialUri.toString();
+      final intent = parseSignUpLink(initialUri);
+      if (intent == null || isLoggedIn) return;
+      await savePendingReferral(intent);
+      _openSignUpAfterStartup = true;
+    } catch (e) {
+      debugPrint('DeepLinkService: initial link error: $e');
+    }
+  }
+
+  Future<void> _handleLiveSignUpLink(Uri uri) async {
+    final intent = parseSignUpLink(uri);
+    if (intent == null || await SecureStorageService.isUserLoggedIn()) return;
+    await savePendingReferral(intent);
+    if (Get.currentRoute == AppPages.CREATE_ACCOUNT) {
+      // Reopen so the form picks up the new code.
+      await Get.offNamed(AppPages.CREATE_ACCOUNT, preventDuplicates: false);
+    } else {
+      await Get.toNamed(AppPages.CREATE_ACCOUNT);
+    }
+  }
+
   /// Returns the invite that launched the app or, on the first launch after
   /// install, the deferred invite. Either one is saved as the pending referral.
   Future<DeepLinkIntent?> resolveStartupIntent({
     required bool isLoggedIn,
   }) async {
+    if (_signUpLinksEnabled) {
+      await _resolveStartupSignUpLink(isLoggedIn: isLoggedIn);
+      return null;
+    }
     if (!FlavorConfig.isMultiBrokerEnabled) return null;
 
     DeepLinkIntent? intent;
@@ -224,7 +293,11 @@ class DeepLinkService {
   }
 
   void listenForLiveLinks() {
-    if (!FlavorConfig.isMultiBrokerEnabled || _linkSubscription != null) return;
+    final signUpOnly = _signUpLinksEnabled;
+    if (!(signUpOnly || FlavorConfig.isMultiBrokerEnabled) ||
+        _linkSubscription != null) {
+      return;
+    }
     _linkSubscription = _appLinks.uriLinkStream.listen(
       (uri) async {
         final link = uri.toString();
@@ -233,6 +306,7 @@ class DeepLinkService {
           _launchLinkToSkip = null;
           return;
         }
+        if (signUpOnly) return _handleLiveSignUpLink(uri);
         final intent = parse(uri);
         if (intent == null) return;
         await savePendingReferral(intent);
@@ -304,7 +378,8 @@ class DeepLinkService {
   /// ignored so sign-up is never blocked.
   Future<void> trackVisit(DeepLinkIntent intent) async {
     final code = intent.referralCode;
-    if (code == null || !_trackedVisits.add('${intent.brokerSlug}|$code')) {
+    if (code == null ||
+        !_trackedVisits.add('${intent.brokerSlug}|${intent.isIbm}|$code')) {
       return;
     }
     try {

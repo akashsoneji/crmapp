@@ -8,6 +8,52 @@ DeepLinkIntent _parse(String query) =>
     DeepLinkService.parse(Uri.parse('$_invite$query'))!;
 
 void main() {
+  group('DeepLinkService.parseSignUpLink (TenaxNew)', () {
+    DeepLinkIntent? signUp(String pathAndQuery) =>
+        DeepLinkService.parseSignUpLink(
+          Uri.parse('https://app.tenaxcode.com$pathAndQuery'),
+        );
+
+    test('reads the code, programme, UTM and landing link', () {
+      const link =
+          '/register?ref=IBMDGGACBZ&utm_source=facebook&utm_medium=ad&utm_campaign=t1';
+      final intent = signUp(link)!;
+      expect(intent.referralCode, 'IBMDGGACBZ');
+      expect(intent.isIbm, isTrue);
+      expect(intent.utm['utm_campaign'], 't1');
+      expect(intent.landingUrl, 'https://app.tenaxcode.com$link');
+    });
+
+    test('legacy shapes', () {
+      for (final (link, code) in [
+        ('/referral?sponsorcode=IB_1', 'IB_1'),
+        ('/user/invite/aB3kZ9pQx1', 'aB3kZ9pQx1'),
+        ('/?sponsorcode=IB_2', 'IB_2'),
+        ('/register?br=dubai', 'dubai'),
+      ]) {
+        final intent = signUp(link)!;
+        expect(intent.referralCode, code, reason: link);
+        expect(intent.isIbm, isFalse, reason: link);
+      }
+    });
+
+    test('a sign-up link without a code still opens sign-up', () {
+      expect(signUp('/register?utm_source=x')!.referralCode, isNull);
+    });
+
+    test('other links are ignored', () {
+      expect(signUp('/'), isNull);
+      expect(signUp('/login'), isNull);
+      expect(signUp('/invite/acme?ref=X'), isNull);
+      expect(
+        DeepLinkService.parseSignUpLink(
+          Uri.parse('https://evil.com/register?ref=X'),
+        ),
+        isNull,
+      );
+    });
+  });
+
   group('DeepLinkService.parse', () {
     test('ref, ibm_link_code and ibm_ref_code are new partner codes', () {
       for (final query in [
