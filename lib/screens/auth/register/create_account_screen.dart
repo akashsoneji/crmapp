@@ -57,6 +57,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   bool _isUsResident = false;
   bool _isFormValid = false;
   bool _enableBiometricLogin = true;
+  bool _isNavigating = false;
   final ValueNotifier<bool> _passwordVisible = ValueNotifier<bool>(false);
 
   // Live tracking of whether first/last name has invalid characters
@@ -75,6 +76,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   String? _shadowAuthToken;
   String? _shadowWsToken;
   String? _shadowUserDataJson;
+
   /// Branding (color, logo, app name, URLs) that was active *before* the
   /// user opened this screen. Captured in initState so the Home button
   /// can restore the previous broker's branding when the user changes
@@ -305,8 +307,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     final digits = _phoneDigits;
     if (iso == null || digits.isEmpty) return;
     try {
-      final formatted =
-          PhoneNumber.parse(digits, destinationCountry: iso).formatNsn();
+      final formatted = PhoneNumber.parse(
+        digits,
+        destinationCountry: iso,
+      ).formatNsn();
       if (formatted.isNotEmpty && formatted != _phoneController.text) {
         _phoneController.value = TextEditingValue(
           text: formatted,
@@ -382,7 +386,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       _showOtpVerificationBottomSheet();
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {
+          'e': '$e',
+        }),
+      );
     }
   }
 
@@ -395,27 +403,28 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       backgroundColor: Colors.transparent,
       isDismissible: false, // Prevent accidental dismissal
       enableDrag: false, // Prevent dragging down
-      builder:
-          (context) => OtpModal(
-            email: _emailController.text.trim(),
-            isEmailVerification: true,
-            otpLength: 5,
-            onOtpSubmitted: (otp) async {
-              // Handle OTP verification
-              await _verifyOtpAndCompleteRegistration(otp);
-            },
-            onResendOtp: () async {
-              // Handle resending OTP
-              await _sendOTPForVerification();
-            },
-          ),
+      builder: (context) => OtpModal(
+        email: _emailController.text.trim(),
+        isEmailVerification: true,
+        otpLength: 5,
+        onOtpSubmitted: (otp) async {
+          // Handle OTP verification
+          await _verifyOtpAndCompleteRegistration(otp);
+        },
+        onResendOtp: () async {
+          // Handle resending OTP
+          await _sendOTPForVerification();
+        },
+      ),
     );
   }
 
   // ... existing code ...
   Future<void> _verifyOtpAndCompleteRegistration(String otp) async {
     try {
-      _showLoadingDialog(TranslationUtils.tr('create_account_screen_verifying_otp'));
+      _showLoadingDialog(
+        TranslationUtils.tr('create_account_screen_verifying_otp'),
+      );
       final registrationData = {
         "first_name": _firstNameController.text.trim(),
         "last_name": _lastNameController.text.trim(),
@@ -459,17 +468,25 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('create_account_screen_otp_verification_failed', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs(
+          'create_account_screen_otp_verification_failed',
+          {'e': '$e'},
+        ),
+      );
     }
   }
 
-  void _navigateToNextScreen() {
+  Future<void> _navigateToNextScreen() async {
+    if (_isNavigating) return;
     // Validate email before proceeding
     final email = _emailController.text.trim();
     if (email.isEmpty) {
       CustomToastService.showError(
         title: TranslationUtils.tr('create_account_error'),
-        message: TranslationUtils.tr('create_account_screen_please_enter_your_email_address'),
+        message: TranslationUtils.tr(
+          'create_account_screen_please_enter_your_email_address',
+        ),
       );
       return;
     }
@@ -477,7 +494,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     if (!_isValidEmail(email)) {
       CustomToastService.showError(
         title: TranslationUtils.tr('create_account_error'),
-        message: TranslationUtils.tr('create_account_screen_please_check_email_email_is_not'),
+        message: TranslationUtils.tr(
+          'create_account_screen_please_check_email_email_is_not',
+        ),
       );
       return;
     }
@@ -509,14 +528,18 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       );
     }
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder:
-            (context) =>
-                LegalDocumentsScreen(registrationData: registrationData),
-      ),
-    );
+    _isNavigating = true;
+    try {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              LegalDocumentsScreen(registrationData: registrationData),
+        ),
+      );
+    } finally {
+      _isNavigating = false;
+    }
   }
 
   // ==================== NAME VALIDATION HELPERS ====================
@@ -530,7 +553,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     return !allowed.hasMatch(value);
   }
 
-
   void _showLoadingDialog(String message) {
     CommonLoadingWidget(isFullScreen: true);
   }
@@ -542,7 +564,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   void _showError(String message) {
-    CustomToastService.showError(title: TranslationUtils.tr('create_account_error'), message: message);
+    CustomToastService.showError(
+      title: TranslationUtils.tr('create_account_error'),
+      message: message,
+    );
   }
 
   // ==================== DATE & COUNTRY SELECTION ====================
@@ -585,7 +610,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
         inputDecoration: InputDecoration(
           labelText: TranslationUtils.tr('common_search'),
-          hintText: TranslationUtils.tr('kyc_details_screen_start_typing_to_search'),
+          hintText: TranslationUtils.tr(
+            'kyc_details_screen_start_typing_to_search',
+          ),
           prefixIcon: Icon(Icons.search, color: AppColors.textGrey),
           border: OutlineInputBorder(
             borderSide: BorderSide(color: AppColors.border),
@@ -632,47 +659,44 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   void _showTradingExperiencePopup() {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            backgroundColor: AppColors.cardBackground,
-            title: Text(
-              _languageService.tr("register_trading_experience"),
-              style: TextStyle(color: AppColors.textPrimary),
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children:
-                  _tradingExperienceOptions.map((option) {
-                    return ListTile(
-                      title: Text(
-                        option,
-                        style: TextStyle(color: AppColors.textPrimary),
-                      ),
-                      onTap: () {
-                        Navigator.of(context).pop();
-                        setState(() {
-                          _selectedTradingExperience = option;
-                          _tradingExperienceController.text = option;
-                          _validateForm();
-                        });
-                      },
-                      trailing:
-                          _selectedTradingExperience == option
-                              ? Icon(Icons.check, color: AppColors.primary)
-                              : null,
-                    );
-                  }).toList(),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(
-                  _languageService.tr("cancel"),
-                  style: TextStyle(color: AppColors.primary),
-                ),
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.cardBackground,
+        title: Text(
+          _languageService.tr("register_trading_experience"),
+          style: TextStyle(color: AppColors.textPrimary),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: _tradingExperienceOptions.map((option) {
+            return ListTile(
+              title: Text(
+                option,
+                style: TextStyle(color: AppColors.textPrimary),
               ),
-            ],
+              onTap: () {
+                Navigator.of(context).pop();
+                setState(() {
+                  _selectedTradingExperience = option;
+                  _tradingExperienceController.text = option;
+                  _validateForm();
+                });
+              },
+              trailing: _selectedTradingExperience == option
+                  ? Icon(Icons.check, color: AppColors.primary)
+                  : null,
+            );
+          }).toList(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(
+              _languageService.tr("cancel"),
+              style: TextStyle(color: AppColors.primary),
+            ),
           ),
+        ],
+      ),
     );
   }
 
@@ -739,15 +763,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           controller: _firstNameController,
           label: _languageService.tr("register_first_name"),
           showInvalidCharsError: _firstNameHasInvalidChars,
-          validator:
-              (value) => _validateRequired(value, 'validation_name_required'),
+          validator: (value) =>
+              _validateRequired(value, 'validation_name_required'),
         ),
         _buildNameTextField(
           controller: _lastNameController,
           label: _languageService.tr("register_last_name"),
           showInvalidCharsError: _lastNameHasInvalidChars,
-          validator:
-              (value) => _validateRequired(value, 'validation_name_required'),
+          validator: (value) =>
+              _validateRequired(value, 'validation_name_required'),
         ),
         // _buildDateOfBirthField(),
         _buildCountryField(),
@@ -848,10 +872,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         keyboardType: keyboardType,
         validator: validator,
         suffixIcon: suffixIcon,
-        inputFormatters:
-            maxLength != null
-                ? [LengthLimitingTextInputFormatter(maxLength)]
-                : null,
+        inputFormatters: maxLength != null
+            ? [LengthLimitingTextInputFormatter(maxLength)]
+            : null,
       ),
     );
   }
@@ -891,42 +914,37 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             labelText: label,
             keyboardType: keyboardType ?? TextInputType.text,
             validator: validator,
-            inputFormatters:
-                maxLength != null
-                    ? [LengthLimitingTextInputFormatter(maxLength)]
-                    : null,
+            inputFormatters: maxLength != null
+                ? [LengthLimitingTextInputFormatter(maxLength)]
+                : null,
             decoration: InputDecoration(
               labelText: label,
               labelStyle: TextStyle(color: AppColors.textGrey),
-              floatingLabelStyle:
-                  showInvalidCharsError
-                      ? TextStyle(color: AppColors.error)
-                      : TextStyle(color: AppColors.primary),
+              floatingLabelStyle: showInvalidCharsError
+                  ? TextStyle(color: AppColors.error)
+                  : TextStyle(color: AppColors.primary),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(
-                  color:
-                      showInvalidCharsError
-                          ? AppColors.error
-                          : AppColors.border,
+                  color: showInvalidCharsError
+                      ? AppColors.error
+                      : AppColors.border,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(
-                  color:
-                      showInvalidCharsError
-                          ? AppColors.error
-                          : AppColors.border,
+                  color: showInvalidCharsError
+                      ? AppColors.error
+                      : AppColors.border,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(
-                  color:
-                      showInvalidCharsError
-                          ? AppColors.error
-                          : AppColors.primary,
+                  color: showInvalidCharsError
+                      ? AppColors.error
+                      : AppColors.primary,
                   width: 2,
                 ),
               ),
@@ -967,10 +985,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         readOnly: true,
         onTap: _selectDate,
         controller: TextEditingController(
-          text:
-              _selectedDate == null
-                  ? ''
-                  : DateFormat('dd MMM yyyy').format(_selectedDate!),
+          text: _selectedDate == null
+              ? ''
+              : DateFormat('dd MMM yyyy').format(_selectedDate!),
         ),
         labelText: _languageService.tr("register_date_of_birth"),
         suffixIcon: InkWell(
@@ -984,11 +1001,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             ),
           ),
         ),
-        validator:
-            (value) =>
-                _selectedDate == null
-                    ? _languageService.tr('validation_date_required')
-                    : null,
+        validator: (value) => _selectedDate == null
+            ? _languageService.tr('validation_date_required')
+            : null,
       ),
     );
   }
@@ -1072,11 +1087,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             ),
           ),
         ),
-        validator:
-            (value) =>
-                _selectedTradingExperience.isEmpty
-                    ? _languageService.tr('validation_experience_required')
-                    : null,
+        validator: (value) => _selectedTradingExperience.isEmpty
+            ? _languageService.tr('validation_experience_required')
+            : null,
       ),
     );
   }
@@ -1131,10 +1144,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         height: 46.h,
         text: _languageService.tr("onboarding_next"),
         onPressed: _isFormValid ? _navigateToNextScreen : null,
-        backgroundColor:
-            AppColors.isDarkMode ? AppColors.primary : AppColors.primary,
-        foregroundColor:
-            _isFormValid ? AppColors.whiteColor : AppColors.textGrey,
+        backgroundColor: AppColors.isDarkMode
+            ? AppColors.primary
+            : AppColors.primary,
+        foregroundColor: _isFormValid
+            ? AppColors.whiteColor
+            : AppColors.textGrey,
       ),
     );
   }
@@ -1150,9 +1165,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             TextSpan(
               text: _languageService.tr("register_log_in"),
               style: AppTextStyles.link,
-              recognizer:
-                  TapGestureRecognizer()
-                    ..onTap = () => Get.toNamed(AppPages.LOGIN),
+              recognizer: TapGestureRecognizer()
+                ..onTap = () => Get.toNamed(AppPages.LOGIN),
             ),
           ],
         ),
@@ -1260,7 +1274,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       return _languageService.tr('validation_required');
     }
     if (!_isValidEmail(value)) {
-      return TranslationUtils.tr('create_account_screen_please_check_email_email_is_not');
+      return TranslationUtils.tr(
+        'create_account_screen_please_check_email_email_is_not',
+      );
     }
     return null;
   }

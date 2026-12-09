@@ -30,6 +30,7 @@ class LegalDocumentsScreen extends StatefulWidget {
 class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
   bool _isAgreementChecked = false;
   bool _isFormValid = false;
+  bool _isSubmitting = false;
   final LanguageService languageService = Get.find<LanguageService>();
   AuthController authController = Get.find<AuthController>();
   @override
@@ -46,10 +47,14 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
     });
   }
 
-  void _submitDocuments() {
-    if (_isFormValid) {
-      // Make registration API call
-      _createAccount();
+  Future<void> _submitDocuments() async {
+    if (_isFormValid && !_isSubmitting) {
+      setState(() => _isSubmitting = true);
+      try {
+        await _createAccount();
+      } finally {
+        if (mounted) setState(() => _isSubmitting = false);
+      }
       // print("object json is ${jsonEncode(widget.registrationData)}");
       // print(
       //   "object json is ${(jsonEncode(widget.registrationData).runtimeType)}",
@@ -244,9 +249,21 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       child: RTLHelper.rtlButton(
         height: 46.h,
         text: languageService.tr("common_submit"),
-        onPressed: _isFormValid ? _submitDocuments : null,
+        icon: _isSubmitting
+            ? SizedBox(
+                width: 16.w,
+                height: 16.w,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.textGrey,
+                ),
+              )
+            : null,
+        onPressed: _isFormValid && !_isSubmitting ? _submitDocuments : null,
         backgroundColor: AppColors.primary,
-        foregroundColor: _isFormValid ? AppColors.whiteColor : AppColors.textGrey,
+        foregroundColor: _isFormValid
+            ? AppColors.whiteColor
+            : AppColors.textGrey,
       ),
     );
   }
@@ -265,15 +282,18 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       } else {
         // Registration failed - error is already shown by controller
         // but we can also show it here if needed
-        final errorMessage =
-            authController.errorMessage.isNotEmpty
-                ? authController.errorMessage
-                : 'Registration failed. Please check your information and try again.';
+        final errorMessage = authController.errorMessage.isNotEmpty
+            ? authController.errorMessage
+            : TranslationUtils.tr('legal_documents_screen_registration_failed_check_info');
         _showError(errorMessage);
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('legal_documents_screen_registration_failed', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs('legal_documents_screen_registration_failed', {
+          'e': '$e',
+        }),
+      );
     }
   }
 
@@ -282,7 +302,11 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       _showOtpVerificationBottomSheet();
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs('create_account_screen_failed_to_send_otp', {
+          'e': '$e',
+        }),
+      );
     }
   }
 
@@ -295,7 +319,9 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
           'register'; // Set to register to resend OTP
 
       // Show loading
-      _showLoadingDialog(TranslationUtils.tr('legal_documents_screen_resending_otp'));
+      _showLoadingDialog(
+        TranslationUtils.tr('legal_documents_screen_resending_otp'),
+      );
 
       // Call register API to resend OTP
       final registrationSuccess = await authController.register(
@@ -311,19 +337,24 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
         // Show success message
         CustomToastService.showSuccess(
           title: TranslationUtils.tr('create_account_success'),
-          message: TranslationUtils.tr('legal_documents_screen_otp_resent_successfully_please_check_your'),
+          message: TranslationUtils.tr(
+            'legal_documents_screen_otp_resent_successfully_please_check_your',
+          ),
         );
       } else {
         // Show error if resend failed
-        final errorMessage =
-            authController.errorMessage.isNotEmpty
-                ? authController.errorMessage
-                : 'Failed to resend OTP. Please try again.';
+        final errorMessage = authController.errorMessage.isNotEmpty
+            ? authController.errorMessage
+            : TranslationUtils.tr('legal_documents_screen_failed_to_resend_otp_try_again');
         _showError(errorMessage);
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('legal_documents_screen_failed_to_resend_otp', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs('legal_documents_screen_failed_to_resend_otp', {
+          'e': '$e',
+        }),
+      );
     }
   }
 
@@ -338,24 +369,23 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       backgroundColor: Colors.transparent,
       isDismissible: false, // Prevent accidental dismissal
       enableDrag: false, // Prevent dragging down
-      builder:
-          (context) => OtpModal(
-            email: widget.registrationData['email'],
-            isEmailVerification: true,
-            otpLength: 6,
-            onModalReady: (clearFields) {
-              // Store the clearFields function for later use
-              _clearOtpFields = clearFields;
-            },
-            onOtpSubmitted: (otp) async {
-              // Handle OTP verification
-              await _verifyOtpAndCompleteRegistration(otp, context);
-            },
-            onResendOtp: () async {
-              // Handle resending OTP - don't close modal, just resend
-              await _resendOTP(context);
-            },
-          ),
+      builder: (context) => OtpModal(
+        email: widget.registrationData['email'],
+        isEmailVerification: true,
+        otpLength: 6,
+        onModalReady: (clearFields) {
+          // Store the clearFields function for later use
+          _clearOtpFields = clearFields;
+        },
+        onOtpSubmitted: (otp) async {
+          // Handle OTP verification
+          await _verifyOtpAndCompleteRegistration(otp, context);
+        },
+        onResendOtp: () async {
+          // Handle resending OTP - don't close modal, just resend
+          await _resendOTP(context);
+        },
+      ),
     );
   }
 
@@ -365,7 +395,9 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
     BuildContext modalContext,
   ) async {
     try {
-      _showLoadingDialog(TranslationUtils.tr('create_account_screen_verifying_otp'));
+      _showLoadingDialog(
+        TranslationUtils.tr('create_account_screen_verifying_otp'),
+      );
       widget.registrationData["register_event_type"] = "verifyOtp";
       widget.registrationData["otp"] = otp;
 
@@ -396,15 +428,19 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
         // Clear OTP fields so user can try again
         _clearOtpFields?.call();
 
-        final errorMessage =
-            authController.errorMessage.isNotEmpty
-                ? authController.errorMessage
-                : 'OTP verification failed. Please try again.';
+        final errorMessage = authController.errorMessage.isNotEmpty
+            ? authController.errorMessage
+            : TranslationUtils.tr('legal_documents_screen_otp_verification_failed_try_again');
         _showError(errorMessage);
       }
     } catch (e) {
       _hideLoadingDialog();
-      _showError(TranslationUtils.trArgs('create_account_screen_otp_verification_failed', {'e': '$e'}));
+      _showError(
+        TranslationUtils.trArgs(
+          'create_account_screen_otp_verification_failed',
+          {'e': '$e'},
+        ),
+      );
       // Modal stays open on error
     }
   }
@@ -455,7 +491,9 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
       builder: (ctx) {
         return AlertDialog(
           backgroundColor: AppColors.cardBackground,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
           title: Text(
             languageService.tr('biometric_not_enabled_title'),
             style: TextStyle(
@@ -465,9 +503,7 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
           ),
           content: Text(
             languageService.tr('biometric_not_enabled_message'),
-            style: TextStyle(
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
           actions: [
             TextButton(
@@ -536,6 +572,9 @@ class _LegalDocumentsScreenState extends State<LegalDocumentsScreen> {
   }
 
   void _showError(String message) {
-    CustomToastService.showError(title: TranslationUtils.tr('create_account_error'), message: message);
+    CustomToastService.showError(
+      title: TranslationUtils.tr('create_account_error'),
+      message: message,
+    );
   }
 }
