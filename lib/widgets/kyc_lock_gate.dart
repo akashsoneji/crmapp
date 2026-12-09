@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:crm_app/constants/api_const.dart';
+import 'package:crm_app/controllers/auth_controller.dart';
 import 'package:crm_app/routes/app_pages.dart';
 import 'package:crm_app/services/api_service.dart';
 import 'package:crm_app/services/app_settings_service.dart';
@@ -31,7 +32,11 @@ class _KycLockGateState extends State<KycLockGate> {
   void initState() {
     super.initState();
     _checking = _lockEnabledOrUnknown();
-    if (_checking) _check();
+    if (_checking) {
+      _check();
+    } else {
+      _openComplianceIfDue();
+    }
   }
 
   bool _lockEnabledOrUnknown() {
@@ -45,10 +50,30 @@ class _KycLockGateState extends State<KycLockGate> {
     final mustComplete = await _isKycRequiredAndIncomplete();
     if (!mounted) return;
     if (mustComplete) {
-      Get.offAllNamed(AppPages.KYC_INTRO);
+      Get.offAllNamed(AppPages.COMPLIANCE_WIZARD);
       return;
     }
     setState(() => _checking = false);
+    _openComplianceIfDue();
+  }
+
+  /// The broker's compliance form, when due, opens over the dashboard on
+  /// every way in (splash, register, social login…).
+  Future<void> _openComplianceIfDue() async {
+    try {
+      if (!Get.isRegistered<AuthController>()) return;
+      final profile = await Get.find<AuthController>().getProfile();
+      if (!mounted) return;
+      if (profile?.data.user.mustSubmitRegulation ?? false) {
+        Get.toNamed(AppPages.COMPLIANCE_WIZARD);
+      }
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'KycLockGate: compliance check failed',
+        error: e,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   Future<bool> _isKycRequiredAndIncomplete() async {

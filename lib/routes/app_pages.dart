@@ -66,11 +66,8 @@ import '../controllers/finance/trader_transfer_controller.dart';
 import '../screens/home/more/finance/internal_transfer_screen.dart';
 import '../screens/home/more/finance/wallet_screen.dart';
 import '../screens/home/more/finance/withdrawal_screen.dart';
-import '../screens/home/more/kyc_verification_screen.dart';
-import '../screens/home/kyc/kyc_intro_screen.dart';
-import '../screens/home/kyc/kyc_details_screen.dart';
-import '../screens/home/kyc/kyc_docs_screen.dart';
 import '../screens/home/kyc/kyc_success_screen.dart';
+import '../screens/home/kyc/unified_compliance_wizard_screen.dart';
 import '../screens/home/more/finance/transaction_history_screen.dart';
 import '../screens/home/trading_home_screen.dart';
 import '../screens/home/order_confirmation_screen.dart';
@@ -141,6 +138,7 @@ class AppPages {
   static const KYC_DETAILS = _Paths.KYC_DETAILS;
   static const KYC_DOCS = _Paths.KYC_DOCS;
   static const KYC_SUCCESS = _Paths.KYC_SUCCESS;
+  static const COMPLIANCE_WIZARD = _Paths.COMPLIANCE_WIZARD;
   static const CHAT_WITH_US = _Paths.CHAT_WITH_US;
   static const CHOOSE_ACCOUNT = _Paths.CHOOSE_ACCOUNT;
   static const CREATE_APP_ACCOUNT = _Paths.CREATE_APP_ACCOUNT;
@@ -344,17 +342,28 @@ class AppPages {
       name: _Paths.TRANSACTION_HISTORY,
       page: () => const TransactionHistoryScreen(),
     ),
+    // The old KYC screens are retired: their routes open the unified wizard.
     GetPage(
       name: _Paths.KYC_VERIFICATION,
-      page: () => const KycVerificationScreen(),
+      page: () => const UnifiedComplianceWizardScreen(),
     ),
     GetPage(
       name: _Paths.KYC_INTRO,
-      page: () => KycIntroScreen(stageCompletion: Get.arguments),
+      page: () => const UnifiedComplianceWizardScreen(),
     ),
-    GetPage(name: _Paths.KYC_DETAILS, page: () => const KycDetailsScreen()),
-    GetPage(name: _Paths.KYC_DOCS, page: () => const KycDocsScreen()),
+    GetPage(
+      name: _Paths.KYC_DETAILS,
+      page: () => const UnifiedComplianceWizardScreen(),
+    ),
+    GetPage(
+      name: _Paths.KYC_DOCS,
+      page: () => const UnifiedComplianceWizardScreen(),
+    ),
     GetPage(name: _Paths.KYC_SUCCESS, page: () => const KycSuccessScreen()),
+    GetPage(
+      name: _Paths.COMPLIANCE_WIZARD,
+      page: () => const UnifiedComplianceWizardScreen(),
+    ),
     GetPage(name: _Paths.CHAT_WITH_US, page: () => ChatWithUsScreen()),
     GetPage(name: _Paths.OPEN_ACCOUNT, page: () => const OpenAccountScreen()),
 

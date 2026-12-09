@@ -50,18 +50,8 @@ class KYCController extends GetxController {
     ),
   ];
 
-  bool get _mustSubmitRegulation {
-    if (!Get.isRegistered<AuthController>()) return false;
-    final user = Get.find<AuthController>().profileData?.data.user;
-    return user?.mustSubmitRegulation ?? false;
-  }
-
   void showDocumentSelection() {
-    if (_mustSubmitRegulation) {
-      Get.to(() => const UnifiedComplianceWizardScreen());
-      return;
-    }
-    showBottomSheet.value = true;
+    Get.to(() => const UnifiedComplianceWizardScreen());
   }
 
   void hideDocumentSelection() {

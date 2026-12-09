@@ -80,6 +80,9 @@ class User {
   final String regulationReviewStatus;
   final String regulationReviewNotes;
 
+  /// `profile_complete`: the KYC profile step (personal details + address) is saved.
+  final bool profileComplete;
+
   String get fullName => '$firstName $lastName'.trim();
 
   User({
@@ -103,6 +106,7 @@ class User {
     this.regulatedBrokerEnabled = 0,
     this.regulationReviewStatus = '',
     this.regulationReviewNotes = '',
+    this.profileComplete = false,
   });
 
   bool get isRegulationRejected =>
@@ -155,6 +159,10 @@ class User {
       regulationReviewStatus:
           (json['regulation_review_status'] ?? '').toString(),
       regulationReviewNotes: (json['regulation_review_notes'] ?? '').toString(),
+      profileComplete: const {
+        'true',
+        '1',
+      }.contains(json['profile_complete']?.toString().toLowerCase()),
     );
   }
 
@@ -205,6 +213,7 @@ class User {
       'regulation_submitted': regulationSubmitted,
       'regulation_required': regulationRequired,
       'regulated_broker_enabled': regulatedBrokerEnabled,
+      'profile_complete': profileComplete,
     };
   }
 
@@ -266,6 +275,7 @@ class User {
     regulationRequired: regulationRequired ?? this.regulationRequired,
     regulatedBrokerEnabled:
         regulatedBrokerEnabled ?? this.regulatedBrokerEnabled,
+    profileComplete: profileComplete,
   );
 }
 

@@ -1048,7 +1048,7 @@ class _TermsAndKycCard extends StatelessWidget {
                 TextButton(
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
                   onPressed: () async {
-                    await Get.toNamed(AppPages.KYC_VERIFICATION);
+                    await Get.toNamed(AppPages.COMPLIANCE_WIZARD);
                     controller.loadSafetySettings();
                   },
                   child: Text(

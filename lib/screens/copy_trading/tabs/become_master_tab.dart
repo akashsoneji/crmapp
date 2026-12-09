@@ -157,7 +157,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                                 .value
                                 ?.data
                                 ?.stageCompletion;
-                        await Get.toNamed(AppPages.KYC_INTRO, arguments: stage);
+                        await Get.toNamed(AppPages.COMPLIANCE_WIZARD, arguments: stage);
                         moreController?.loadMoreScreenData();
                       }
                     },
@@ -178,7 +178,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                                 .value
                                 ?.data
                                 ?.stageCompletion;
-                        await Get.toNamed(AppPages.KYC_INTRO, arguments: stage);
+                        await Get.toNamed(AppPages.COMPLIANCE_WIZARD, arguments: stage);
                         moreController?.loadMoreScreenData();
                       }
                     },
@@ -199,7 +199,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                                 .value
                                 ?.data
                                 ?.stageCompletion;
-                        await Get.toNamed(AppPages.KYC_INTRO, arguments: stage);
+                        await Get.toNamed(AppPages.COMPLIANCE_WIZARD, arguments: stage);
                         moreController?.loadMoreScreenData();
                       }
                     },
@@ -244,7 +244,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                             .value
                             ?.data
                             ?.stageCompletion;
-                    await Get.toNamed(AppPages.KYC_INTRO, arguments: stage);
+                    await Get.toNamed(AppPages.COMPLIANCE_WIZARD, arguments: stage);
                     moreController?.loadMoreScreenData();
                   },
                   child: Container(
@@ -502,7 +502,7 @@ class _BecomeMasterTabState extends State<BecomeMasterTab> {
                                               ?.data
                                               ?.stageCompletion;
                                       await Get.toNamed(
-                                        AppPages.KYC_INTRO,
+                                        AppPages.COMPLIANCE_WIZARD,
                                         arguments: stage,
                                       );
                                       moreController?.loadMoreScreenData();

@@ -96,6 +96,8 @@ class ApiConstants {
   /// MobileSDK; refresh syncs the applicant status after the SDK closes.
   static const String sumsubToken = '${ajax}kyc/sumsub/token';
   static const String sumsubRefresh = '${ajax}kyc/sumsub/refresh';
+  static const String shuftiStart = '${ajax}kyc/shufti/start';
+  static const String shuftiStatus = '${ajax}kyc/shufti/status';
   static const String checkMobile = '${ajax}auth/google/check-mobile';
   static const String getWalletData = '${ajax}internaltransfer';
   static const String getWalletDetailsNew = '${ajax}wallet';

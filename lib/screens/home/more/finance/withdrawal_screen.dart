@@ -1989,7 +1989,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  Get.toNamed(AppPages.KYC_INTRO);
+                  Get.toNamed(AppPages.COMPLIANCE_WIZARD);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,

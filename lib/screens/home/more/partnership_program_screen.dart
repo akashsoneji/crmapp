@@ -117,7 +117,7 @@ class _PartnershipProgramScreenState extends State<PartnershipProgramScreen> {
                 final model = controller.dashboardModel.value;
                 final stage = model?.data?.stageCompletion;
                 // Navigate to KYC intro and refresh data when returning
-                await Get.toNamed(AppPages.KYC_INTRO, arguments: stage);
+                await Get.toNamed(AppPages.COMPLIANCE_WIZARD, arguments: stage);
                 // Refresh data when returning from KYC screens
                 controller.loadMoreScreenData();
                 // Handle personal information
