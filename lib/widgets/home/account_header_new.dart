@@ -15,6 +15,7 @@ import 'package:crm_app/utils/currency_format.dart';
 import 'package:crm_app/widgets/home/sheets/account_select_sheet_new.dart';
 
 import 'package:crm_app/services/language_service.dart';
+
 /// Purple gradient account header used by the trading tabs in the new design.
 ///
 /// Shows the same value as [AccountHeaderWidget] (floating P&L when given,
@@ -99,11 +100,13 @@ class _AccountSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Logout deletes the controller while this screen is still animating out.
+    if (!Get.isRegistered<AccountController>()) return const SizedBox.shrink();
     final accountController = Get.find<AccountController>();
     final DashboardController? dashboardController =
         Get.isRegistered<DashboardController>()
-            ? Get.find<DashboardController>()
-            : null;
+        ? Get.find<DashboardController>()
+        : null;
     final onHeader = AppColors.onColoredBackground;
 
     return Obx(() {
@@ -120,8 +123,9 @@ class _AccountSummary extends StatelessWidget {
       }
 
       final double? realTimeEquity = accountInfo?.equity;
-      final double? apiEquity =
-          primaryAccount != null ? double.tryParse(primaryAccount.equity) : null;
+      final double? apiEquity = primaryAccount != null
+          ? double.tryParse(primaryAccount.equity)
+          : null;
       final double displayEquity = realTimeEquity ?? (apiEquity ?? 0.0);
 
       final bool isFetchingAccounts =
@@ -129,7 +133,10 @@ class _AccountSummary extends StatelessWidget {
       if (primaryAccount == null && isFetchingAccounts) {
         return Row(
           children: [
-            LoadingAnimationWidget.fourRotatingDots(color: onHeader, size: 20.w),
+            LoadingAnimationWidget.fourRotatingDots(
+              color: onHeader,
+              size: 20.w,
+            ),
             SizedBox(width: 8.w),
             Text(
               TranslationUtils.tr('account_header_widget_loading_account'),
@@ -160,10 +167,9 @@ class _AccountSummary extends StatelessWidget {
           (!isWebSocketConnected || !hasAccountInfo) &&
           displayEquity == 0.0;
 
-      final String amountText =
-          useFloatingProfit
-              ? CurrencyFormat.signedAmount(floatingProfit!, primaryAccount)
-              : CurrencyFormat.amount(displayEquity, primaryAccount);
+      final String amountText = useFloatingProfit
+          ? CurrencyFormat.signedAmount(floatingProfit!, primaryAccount)
+          : CurrencyFormat.amount(displayEquity, primaryAccount);
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +202,13 @@ class _AccountSummary extends StatelessWidget {
           ),
           Semantics(
             button: true,
-            label: TranslationUtils.trArgs('account_header_new_switch_account', {'meta_account_number': '${primaryAccount?.metaAccountNumber ?? ''}'}),
+            label: TranslationUtils.trArgs(
+              'account_header_new_switch_account',
+              {
+                'meta_account_number':
+                    '${primaryAccount?.metaAccountNumber ?? ''}',
+              },
+            ),
             excludeSemantics: true,
             child: InkWell(
               onTap: () {
@@ -245,10 +257,9 @@ class _AccountTypeBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 6.w, vertical: 1.h),
       decoration: BoxDecoration(
-        color:
-            isDemo
-                ? AppColors.homeHeaderPillBackground
-                : AppColors.homeBadgeRealBackground,
+        color: isDemo
+            ? AppColors.homeHeaderPillBackground
+            : AppColors.homeBadgeRealBackground,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Text(
@@ -256,10 +267,9 @@ class _AccountTypeBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: 9.sp,
           fontWeight: FontWeight.w700,
-          color:
-              isDemo
-                  ? AppColors.onColoredBackground
-                  : AppColors.homeBadgeRealText,
+          color: isDemo
+              ? AppColors.onColoredBackground
+              : AppColors.homeBadgeRealText,
         ),
       ),
     );
